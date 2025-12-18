@@ -1,0 +1,3354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <!-- ✅ Google Translate API -->
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-en="Palm Tana System" data-ar="منصة طناء النخيل">منصة طناء النخيل</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- ✅ نمط نظام اللغة الموحد -->
+  <link rel="stylesheet" href="./css/language-system.css">
+  
+  <style>
+    :root {
+      --primary-color: #1a4d6e;
+      --secondary-color: #3a7ca5;
+      --accent-color: #e8f4f8;
+      --text-color: #2c3e50;
+      --light-color: #f8f9fa;
+      --white: #ffffff;
+      --success-color: #28a745;
+      --warning-color: #ffc107;
+      --danger-color: #dc3545;
+      --shadow: 0 5px 15px rgba(0,0,0,0.08);
+      --transition: all 0.3s ease;
+      --border-radius: 12px;
+    }
+    
+    * { 
+      box-sizing: border-box; 
+      margin: 0; 
+      padding: 0; 
+    }
+    
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      color: var(--text-color);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* الخلفية المتحركة - تمر ونخيل محسنة */
+    .animated-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+      opacity: 0.6;
+      background: linear-gradient(135deg, #e8f4f8 0%, #d4e7f0 100%);
+    }
+
+    .palm-tree {
+      position: absolute;
+      animation: float 30s infinite linear;
+      filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+      opacity: 0.8;
+    }
+
+    .date {
+      position: absolute;
+      animation: float 20s infinite linear;
+      filter: drop-shadow(0 3px 5px rgba(0,0,0,0.15));
+      opacity: 0.9;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0.7;
+      }
+      25% {
+        transform: translateY(-25px) translateX(10px) rotate(3deg);
+        opacity: 0.9;
+      }
+      50% {
+        transform: translateY(0) translateX(20px) rotate(0deg);
+        opacity: 0.7;
+      }
+      75% {
+        transform: translateY(25px) translateX(10px) rotate(-3deg);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0.7;
+      }
+    }
+
+    /* Header Styles محسنة */
+    .main-header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+      padding: 12px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: var(--transition);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-container img {
+      height: 55px;
+      width: 55px;
+      border-radius: 50%;
+      transition: var(--transition);
+      filter: brightness(0.9);
+      object-fit: cover;
+      border: 3px solid var(--primary-color);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .logo-container img:hover {
+      transform: rotate(5deg) scale(1.05);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+
+    .user-menu {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .user-menu .btn {
+      padding: 8px 18px;
+      font-size: 0.9rem;
+      transition: var(--transition);
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .lang-switch {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--primary-color);
+      cursor: pointer;
+      transition: var(--transition);
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(26, 77, 110, 0.05);
+      position: relative;
+      z-index: 100;
+    }
+
+    .lang-switch:hover {
+      color: var(--secondary-color);
+      background: rgba(26, 77, 110, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* ✅ تثبيت العناصر أثناء تغيير اللغة - منع الارتداد والحركة */
+    .freeze-layout {
+      overflow: hidden !important;
+    }
+
+    .freeze-layout * {
+      transition: none !important;
+      animation: none !important;
+    }
+
+    /* ✅ حماية عرض العناصر من التغيير أثناء الترجمة */
+    body.translating {
+      pointer-events: none;
+      opacity: 0.95;
+    }
+
+    /* ✅ إخفاء واجهة Google Translate الافتراضية */
+    #google_translate_element {
+      display: none !important;
+    }
+
+    .goog-te-banner-frame {
+      display: none !important;
+    }
+
+    body { 
+      top: 0 !important; 
+    }
+
+    .main-nav a {
+      text-decoration: none;
+      color: var(--text-color);
+      font-weight: 600;
+      position: relative;
+      padding: 8px 0;
+      transition: var(--transition);
+      font-size: 1.05rem;
+    }
+
+    .main-nav a:after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 3px;
+      bottom: 0;
+      right: 0;
+      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+      transition: var(--transition);
+      border-radius: 2px;
+    }
+
+    .main-nav a:hover {
+      color: var(--primary-color);
+    }
+
+    .main-nav a:hover:after {
+      width: 100%;
+    }
+
+    nav a.active {
+      color: var(--primary-color);
+    }
+
+    nav a.active:after {
+      width: 100%;
+    }
+
+    /* Hero Section محسنة */
+    .hero {
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      height: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      text-align: center;
+      padding: 30px;
+      margin-top: 10px;
+      overflow: hidden;
+      position: relative;
+      border-radius: 0 0 30px 30px;
+    }
+
+    .hero:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,192C1248,192,1344,128,1392,96L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 850px;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+      animation: fadeIn 1.5s ease;
+      font-weight: 700;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      opacity: 0.95;
+      animation: fadeIn 2s ease;
+      font-weight: 400;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* Platform Divider - Mission & Vision */
+    .platform-divider {
+      background: linear-gradient(135deg, var(--accent-color) 0%, #d4e7f0 100%);
+      padding: 60px 20px;
+      margin: 40px 0;
+    }
+
+    .divider-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .divider-card {
+      flex: 1;
+      text-align: center;
+      padding: 30px;
+      border-left: 5px solid var(--primary-color);
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+    }
+
+    .divider-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    .divider-icon {
+      font-size: 2.5rem;
+      color: var(--primary-color);
+      margin-bottom: 15px;
+    }
+
+    .divider-card h3 {
+      color: var(--primary-color);
+      margin-bottom: 10px;
+      font-weight: 700;
+      font-size: 1.3rem;
+    }
+
+    .divider-card p {
+      color: #666;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .divider-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 2px solid rgba(26, 77, 110, 0.1);
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--primary-color);
+      font-weight: 600;
+      text-align: start;
+    }
+
+    .feature-item i {
+      min-width: 20px;
+      color: var(--secondary-color);
+    }
+
+    .divider-line {
+      width: 3px;
+      height: 100px;
+      background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+      border-radius: 2px;
+      margin: 0 20px;
+    }
+
+    @media (max-width: 768px) {
+      .divider-content {
+        flex-direction: column;
+        gap: 20px;
+      }
+      .divider-line {
+        width: 80px;
+        height: 3px;
+        margin: 0;
+      }
+    }
+
+    /* Slideshow Container - Full Width */
+    .slideshow-section {
+      width: 100%;
+      max-width: 734px;
+      height: 520px;
+      margin: 40px auto;
+      background: linear-gradient(135deg, #e8f4f8 0%, #d4e7f0 100%);
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+    }
+
+    .slideshow-container {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      background: transparent;
+      border-radius: 0;
+      box-shadow: none;
+      overflow: hidden;
+      border: none;
+    }
+
+    /* Horizontal scroll animation - 3 images, right to left */
+    @keyframes horizontalScroll {
+      0% {
+        transform: translateX(734px);
+        opacity: 0;
+      }
+      5% {
+        opacity: 1;
+      }
+      30% {
+        transform: translateX(0);
+      }
+      65% {
+        transform: translateX(0);
+      }
+      70% {
+        opacity: 1;
+      }
+      75% {
+        transform: translateX(-734px);
+        opacity: 0;
+      }
+      100% {
+        transform: translateX(-734px);
+        opacity: 0;
+      }
+    }
+
+    .slide {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    .slide:nth-child(1) {
+      animation: horizontalScroll 60s infinite;
+      animation-delay: 0s;
+    }
+
+    .slide:nth-child(2) {
+      animation: horizontalScroll 60s infinite;
+      animation-delay: -20s;
+    }
+
+    .slide:nth-child(3) {
+      animation: horizontalScroll 60s infinite;
+      animation-delay: -40s;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: transparent;
+      padding: 20px;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.15));
+    }
+    
+    .slide:hover img {
+      filter: drop-shadow(0 12px 24px rgba(0,0,0,0.25));
+    }
+
+    .slide-text-content {
+      width: 100%;
+      height: 120px;
+      background: linear-gradient(135deg, #1a4d6e 0%, #2a7ca5 100%);
+      color: white;
+      padding: 25px 40px;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .slide-text-content h2 {
+      font-size: 1.6rem;
+      margin: 0 0 8px 0;
+      font-weight: 700;
+      color: white;
+      line-height: 1.3;
+    }
+
+    .slide-text-content p {
+      font-size: 0.95rem;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.4;
+    }
+
+    .slide-dots {
+      position: absolute;
+      bottom: 30px;
+      left: 40px;
+      display: none;
+      gap: 12px;
+      z-index: 10;
+      background: transparent;
+      padding: 0;
+      border-radius: 0;
+      backdrop-filter: none;
+    }
+
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .dot:hover {
+      background: rgba(255, 255, 255, 0.8);
+      transform: scale(1.15);
+    }
+
+    .dot.active {
+      background: rgba(255, 255, 255, 1);
+      transform: scale(1.25);
+      box-shadow: 0 0 12px rgba(26, 77, 110, 0.6);
+      border: 2px solid rgba(26, 77, 110, 0.5);
+    }
+
+    /* Text Display Section - Hidden */
+    .text-display-section {
+      display: none !important;
+    }
+
+    .text-display-content {
+      display: none !important;
+    }
+
+    .text-display-content h1 {
+      display: none !important;
+    }
+
+    .text-display-content p {
+      display: none !important;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section {
+      padding: 80px 20px;
+      max-width: 1200px;
+      margin: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section h2 {
+      margin-bottom: 50px;
+      color: var(--primary-color);
+      text-align: center;
+      position: relative;
+      padding-bottom: 20px;
+      font-weight: 700;
+      font-size: 2.2rem;
+    }
+
+    .section h2:after {
+      content: '';
+      position: absolute;
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+      bottom: 0;
+      right: 50%;
+      transform: translateX(50%);
+      border-radius: 2px;
+    }
+
+    .features {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 20px;
+      justify-content: center;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+
+    .card {
+      background: var(--white);
+      padding: 20px 20px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      text-align: center;
+      flex: 0 0 auto;
+      width: 220px;
+      min-width: 220px;
+      transition: var(--transition);
+      border-top: 5px solid transparent;
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .card:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+
+    .card:hover:before {
+      transform: scaleX(1);
+    }
+
+    .feature-img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, var(--accent-color) 0%, #d4e7f0 100%);
+      padding: 10px;
+      transition: var(--transition);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      margin-left: auto;
+      margin-right: auto;
+      border: 3px solid var(--primary-color);
+    }
+
+    .card:hover .feature-img {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      color: var(--primary-color);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .card p {
+      color: #555;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .page-title {
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      color: var(--white);
+      padding: 25px 0;
+      margin-top: 40px;
+      position: relative;
+      z-index: 1;
+      border-radius: 20px 20px 0 0;
+    }
+
+    .page-title h1 {
+      font-size: 1.8rem;
+      font-weight: bold;
+      margin: 0;
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--white);
+      margin-top: 40px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 -5px 15px rgba(0,0,0,0.05);
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 25px;
+      margin: 25px 0;
+    }
+
+    .footer-links a {
+      color: var(--text-color);
+      text-decoration: none;
+      transition: var(--transition);
+      font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      color: var(--secondary-color);
+      transform: translateY(-2px);
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin: 25px 0;
+    }
+
+    .social-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 45px;
+      height: 45px;
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      color: var(--white);
+      border-radius: 50%;
+      transition: var(--transition);
+      box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    }
+
+    .social-icons a:hover {
+      transform: translateY(-5px) scale(1.1);
+      box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      width: 55px;
+      height: 55px;
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+      z-index: 999;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-5px) scale(1.1);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    /* Mobile Navigation */
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      color: var(--primary-color);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .mobile-menu-btn:hover {
+      color: var(--secondary-color);
+      transform: scale(1.1);
+    }
+
+    /* Price Prediction Card محسن */
+    .prediction-card {
+      background: linear-gradient(135deg, #e8f4f8 0%, #d4e7f0 100%);
+      border-left: 5px solid var(--primary-color);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      margin-bottom: 40px;
+      box-shadow: var(--shadow);
+    }
+
+    .prediction-value {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: var(--primary-color);
+      text-align: center;
+      margin: 10px 0;
+    }
+
+    /* Chat Widget محسن */
+    .chat-widget {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      z-index: 1000;
+    }
+
+    .chat-button {
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      color: white;
+      border: none;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .chat-button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    /* AI Assistant محسن بشكل كبير */
+    .ai-assistant {
+      position: fixed;
+      bottom: 110px;
+      left: 30px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+      width: 380px;
+      height: 500px;
+      display: none;
+      z-index: 1001;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .ai-assistant.active {
+      display: flex;
+      flex-direction: column;
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .ai-header {
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      color: white;
+      padding: 18px 20px;
+      border-radius: 20px 20px 0 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .ai-header h5 {
+      margin: 0;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ai-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .message {
+      max-width: 80%;
+      padding: 12px 16px;
+      border-radius: 18px;
+      line-height: 1.5;
+      position: relative;
+      animation: messageAppear 0.3s ease;
+    }
+
+    @keyframes messageAppear {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .user-message {
+      align-self: flex-end;
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      color: white;
+      border-bottom-right-radius: 5px;
+    }
+
+    .assistant-message {
+      align-self: flex-start;
+      background: #f1f1f1;
+      color: #333;
+      border-bottom-left-radius: 5px;
+    }
+
+    .message-time {
+      font-size: 0.7rem;
+      opacity: 0.7;
+      margin-top: 5px;
+      text-align: right;
+    }
+
+    .chat-input-container {
+      padding: 15px;
+      border-top: 1px solid #eee;
+      background: #f9f9f9;
+    }
+
+    .typing-indicator {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 10px 15px;
+      color: #666;
+      font-style: italic;
+    }
+
+    .typing-dots {
+      display: flex;
+      gap: 3px;
+    }
+
+    .typing-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #999;
+      animation: typing 1.4s infinite ease-in-out;
+    }
+
+    .typing-dot:nth-child(1) { animation-delay: 0s; }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes typing {
+      0%, 60%, 100% { transform: translateY(0); }
+      30% { transform: translateY(-5px); }
+    }
+
+    /* Toast Notifications */
+    .toast-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1055;
+    }
+
+    /* تحسينات إضافية للخريطة وقائمة المزارع */
+    .map-container {
+      position: relative;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+    
+    .map-controls {
+      background: var(--white);
+      padding: 25px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 25px;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+    
+    .farm-list {
+      background: var(--white);
+      padding: 25px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      max-height: 520px;
+      overflow-y: auto;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+    
+    .farm-item {
+      padding: 18px;
+      border-bottom: 1px solid #eee;
+      cursor: pointer;
+      transition: var(--transition);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      background: #f9f9f9;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .farm-item:hover {
+      background: var(--accent-color);
+      transform: translateX(-5px);
+      box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+    }
+    
+    .farm-name {
+      font-weight: bold;
+      color: var(--primary-color);
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .farm-details {
+      font-size: 0.95rem;
+      color: #666;
+    }
+    
+    .farm-details div {
+      margin-bottom: 6px;
+    }
+    
+    .farm-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      margin-left: 5px;
+    }
+    
+    .badge-sale {
+      background-color: var(--danger-color);
+      color: white;
+    }
+    
+    .badge-rent {
+      background-color: var(--success-color);
+      color: white;
+    }
+    
+    .badge-auction {
+      background-color: var(--warning-color);
+      color: #333;
+    }
+    
+    .farm-price {
+      font-weight: bold;
+      color: var(--primary-color);
+      font-size: 1.15rem;
+    }
+    
+    .farm-location {
+      color: var(--secondary-color);
+    }
+    
+    .search-box {
+      position: relative;
+    }
+    
+    .search-box i {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #999;
+    }
+    
+    .filter-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    
+    .filter-btn {
+      border: 1px solid #ddd;
+      background: white;
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      transition: var(--transition);
+      cursor: pointer;
+      font-weight: 500;
+    }
+    
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      color: white;
+      border-color: var(--primary-color);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    }
+    
+    .filter-btn:hover:not(.active) {
+      background: #f1f1f1;
+      transform: translateY(-2px);
+    }
+    
+    .no-results {
+      text-align: center;
+      padding: 30px;
+      color: #999;
+    }
+    
+    .loading-spinner {
+      text-align: center;
+      padding: 30px;
+    }
+    
+    .spinner-border {
+      width: 3rem;
+      height: 3rem;
+    }
+
+    /* أنماط الخريطة */
+    #map {
+      width: 100%;
+      height: 520px;
+      border-radius: 10px;
+    }
+
+    /* تنسيقات متجاوبة إضافية */
+    @media (max-width: 992px) {
+      .mobile-menu-btn {
+        display: block;
+      }
+      
+      .main-nav {
+        position: fixed;
+        top: 80px;
+        right: -100%;
+        width: 80%;
+        height: calc(100vh - 80px);
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(10px);
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        z-index: 999;
+        padding: 30px;
+        border-left: 1px solid rgba(0,0,0,0.05);
+      }
+      
+      .main-nav.active {
+        right: 0;
+      }
+      
+      .main-nav ul {
+        flex-direction: column;
+        gap: 20px;
+      }
+      
+      .main-nav ul li {
+        display: block;
+        margin: 15px 0;
+      }
+      
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      
+      .hero p {
+        font-size: 1.1rem;
+      }
+
+      .animated-background {
+        opacity: 0.4;
+      }
+
+      .ai-assistant {
+        width: 320px;
+        left: 15px;
+        height: 450px;
+      }
+
+      #map {
+        height: 400px;
+      }
+
+      .farm-list {
+        max-height: 350px;
+        margin-top: 25px;
+      }
+      
+      .hero {
+        height: 320px;
+      }
+      
+      .section h2 {
+        font-size: 1.9rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        height: 280px;
+      }
+      
+      .section {
+        padding: 60px 15px;
+      }
+      
+      .card {
+        flex: 1 1 100%;
+        max-width: 100%;
+      }
+
+      #map {
+        height: 350px;
+      }
+
+      .filter-options {
+        justify-content: center;
+      }
+      
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+      
+      .ai-assistant {
+        width: 300px;
+        left: 10px;
+        height: 420px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero {
+        height: 240px;
+      }
+      
+      .hero h1 {
+        font-size: 1.6rem;
+      }
+      
+      .user-menu {
+        gap: 10px;
+      }
+      
+      .lang-switch span {
+        display: none;
+      }
+
+      .palm-tree,
+      .date {
+        display: none;
+      }
+
+      .ai-assistant {
+        width: 280px;
+        left: 10px;
+        height: 400px;
+        bottom: 90px;
+      }
+
+      #map {
+        height: 300px;
+      }
+      
+      .chat-button {
+        width: 55px;
+        height: 55px;
+        bottom: 20px;
+        left: 20px;
+      }
+      
+      .back-to-top {
+        width: 50px;
+        height: 50px;
+        bottom: 20px;
+        left: 20px;
+      }
+    }
+
+    /* تصميم القائمة التفاعلية للمساعد الذكي */
+    .assistant-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .menu-item {
+      padding: 10px 15px;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: right;
+    }
+
+    .menu-item:hover {
+      background: var(--accent-color);
+      transform: translateX(-5px);
+    }
+
+    .price-list {
+      margin-top: 10px;
+      padding: 10px;
+      background: #f9f9f9;
+      border-radius: 10px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .price-item {
+      padding: 8px;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .price-item:last-child {
+      border-bottom: none;
+    }
+
+    .contact-info {
+      margin-top: 20px;
+    }
+
+    .contact-item {
+      padding: 12px 0;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .contact-item:last-child {
+      border-bottom: none;
+    }
+
+    .contact-item i {
+      width: 20px;
+      color: var(--primary-color);
+    }
+
+    .farm-contact, .farm-owner {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+  <!-- ✅ عنصر Google Translate مخفي -->
+  <div id="google_translate_element" style="display: none;"></div>
+  
+  <!-- الخلفية المتحركة - تمر ونخيل -->
+  <div class="animated-background">
+    <!-- نخيل -->
+    <div class="palm-tree" style="width: 80px; height: 150px; top: 10%; left: 20%; animation-duration: 35s;">
+      <svg viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+        <path d="M45,180 L45,70 C45,60 50,50 55,40 C60,30 50,20 50,10" stroke="#8B4513" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <path d="M50,10 L30,5 L40,0 L50,10 L60,0 L70,5 Z" fill="#228B22"/>
+        <path d="M50,30 L25,20 L35,10 L50,30 L65,10 L75,20 Z" fill="#228B22"/>
+        <path d="M50,50 L20,35 L35,25 L50,50 L65,25 L80,35 Z" fill="#228B22"/>
+        <path d="M50,70 L15,50 L30,40 L50,70 L70,40 L85,50 Z" fill="#228B22"/>
+      </svg>
+    </div>
+    <div class="palm-tree" style="width: 120px; height: 220px; top: 60%; left: 80%; animation-duration: 40s; animation-delay: 5s;">
+      <svg viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+        <path d="M45,180 L45,70 C45,60 50,50 55,40 C60,30 50,20 50,10" stroke="#8B4513" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <path d="M50,10 L30,5 L40,0 L50,10 L60,0 L70,5 Z" fill="#006400"/>
+        <path d="M50,30 L25,20 L35,10 L50,30 L65,10 L75,20 Z" fill="#006400"/>
+        <path d="M50,50 L20,35 L35,25 L50,50 L65,25 L80,35 Z" fill="#006400"/>
+        <path d="M50,70 L15,50 L30,40 L50,70 L70,40 L85,50 Z" fill="#006400"/>
+      </svg>
+    </div>
+    
+    <!-- تمر محسن -->
+    <div class="date" style="width: 35px; height: 50px; top: 30%; left: 15%; animation-duration: 25s; animation-delay: 1s;">
+      <svg viewBox="0 0 35 50" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.5,5 C25,5 30,15 30,25 C30,35 25,45 17.5,45 C10,45 5,35 5,25 C5,15 10,5 17.5,5 Z" fill="#8B4513" stroke="#654321" stroke-width="0.5"/>
+        <path d="M10,15 C12,13 15,12 17.5,12 C20,12 22.5,13 25,15" stroke="#654321" stroke-width="0.5" fill="none"/>
+        <path d="M8,20 C11,18 14,17 17.5,17 C21,17 24,18 27,20" stroke="#654321" stroke-width="0.5" fill="none"/>
+        <path d="M9,25 C12,23 15,22 17.5,22 C20,22 23,23 26,25" stroke="#654321" stroke-width="0.5" fill="none"/>
+        <path d="M10,30 C13,28 15,27 17.5,27 C20,27 22,28 25,30" stroke="#654321" stroke-width="0.5" fill="none"/>
+        <path d="M12,35 C14,33 16,32 17.5,32 C19,32 21,33 23,35" stroke="#654321" stroke-width="0.5" fill="none"/>
+        <path d="M17.5,5 L17.5,2 M15,3 L20,3" stroke="#8B4513" stroke-width="1"/>
+      </svg>
+    </div>
+    <div class="date" style="width: 30px; height: 45px; top: 80%; left: 85%; animation-duration: 23s; animation-delay: 2s;">
+      <svg viewBox="0 0 30 45" xmlns="http://www.w3.org/2000/svg">
+        <path d="M15,4 C21,4 25,12 25,20 C25,28 21,36 15,36 C9,36 5,28 5,20 C5,12 9,4 15,4 Z" fill="#A0522D" stroke="#8B4513" stroke-width="0.5"/>
+        <path d="M8,12 C10,10 12,9 15,9 C18,9 20,10 22,12" stroke="#8B4513" stroke-width="0.5" fill="none"/>
+        <path d="M7,16 C9,14 12,13 15,13 C18,13 20,14 23,16" stroke="#8B4513" stroke-width="0.5" fill="none"/>
+        <path d="M8,20 C10,18 12,17 15,17 C18,17 20,18 22,20" stroke="#8B4513" stroke-width="0.5" fill="none"/>
+        <path d="M9,24 C11,22 13,21 15,21 C17,21 19,22 21,24" stroke="#8B4513" stroke-width="0.5" fill="none"/>
+        <path d="M11,28 C13,26 14,25 15,25 C16,25 17,26 19,28" stroke="#8B4513" stroke-width="0.5" fill="none"/>
+        <path d="M15,4 L15,2 M13,3 L17,3" stroke="#A0522D" stroke-width="1"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="main-header">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-3 col-6">
+          <div class="logo-container">
+            <!-- شعار دائري محسن -->
+            <img src="logo.png" alt="شعار منصة طناء النخيل" 
+                 onerror="this.onerror=null; this.src='https://via.placeholder.com/150/1a4d6e/ffffff?text=🌴'; this.alt='شعار المنصة - نخلة'"
+                 style="padding: 5px; border-radius:8px;">
+            <span style="margin-right: 10px; font-weight: bold; color: var(--primary-color);">منصة طناء النخيل</span>
+          </div>
+        </div>
+        <div class="col-md-6 text-center d-none d-md-block">
+          <nav class="main-nav">
+            <ul class="list-inline mb-0">
+              <li class="list-inline-item mx-3"><a href="home.html" class="active" data-en="Home" data-ar="الرئيسية">الرئيسية</a></li>
+              <li class="list-inline-item mx-3"><a href="about.html" data-en="About" data-ar="عن المنصة">عن المنصة</a></li>
+              <li class="list-inline-item mx-3"><a href="p1.html" data-en="Products" data-ar="المنتجات">المنتجات</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="col-md-3 col-6 text-end">
+          <div class="user-menu">
+            <div id="userSection" style="display:none;align-items:center;gap:12px;margin-bottom:10px;">
+              <div style="text-align:right;font-size:13px;">
+                <div style="font-weight:700;color:var(--primary-color);" id="displayUser">المستخدم</div>
+                <small style="color:#666;">مرحباً بك</small>
+              </div>
+              <a href="AdminDashboard.html" title="لوحة التحكم" class="btn btn-sm btn-primary" style="padding:6px 10px; display:none;" id="homeDashboardLink">
+                <i class="fas fa-chart-line"></i>
+              </a>
+              <button onclick="logoutUser()" title="تسجيل الخروج" class="btn btn-sm btn-outline-danger" style="padding:6px 10px;">
+                <i class="fas fa-sign-out-alt"></i>
+              </button>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <a href="login.html" id="loginLink" title="تسجيل الدخول" class="btn btn-sm btn-outline-primary" style="display:flex; align-items:center; gap:6px; padding:8px 12px;">
+                <i class="fas fa-sign-in-alt"></i>
+              </a>
+              <div class="lang-switch" onclick="toggleLanguage()" title="Change Language">
+                <i class="fas fa-globe"></i>
+                <span id="langCode">AR</span>
+              </div>
+            </div>
+            <button class="mobile-menu-btn d-md-none">
+              <i class="fas fa-bars"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Mobile Navigation -->
+    <nav class="main-nav d-md-none">
+      <ul class="list-unstyled">
+        <li><a href="home.html" class="active" data-en="Home" data-ar="الرئيسية">الرئيسية</a></li>
+        <li><a href="about.html" data-en="About" data-ar="عن المنصة">عن المنصة</a></li>
+        <li><a href="p1.html" data-en="Products" data-ar="المنتجات">المنتجات</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <!-- Slideshow Section -->
+  <section class="slideshow-section" style="display: flex;">
+    <div class="slideshow-container">
+      <div class="slide active">
+        <img src="topic1.png" alt="Palm Trees" loading="eager">
+      </div>
+      <div class="slide">
+        <img src="topic2.png" alt="Date Palm Management" loading="lazy">
+      </div>
+      <div class="slide">
+        <img src="topic3.png" alt="Smart Analytics" loading="lazy">
+      </div>
+      
+      <!-- Dots for slide navigation -->
+      <div class="slide-dots">
+        <span class="dot active" onclick="currentSlide(0)"></span>
+        <span class="dot" onclick="currentSlide(1)"></span>
+        <span class="dot" onclick="currentSlide(2)"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Text Display Section -->
+  <section class="text-display-section" style="display: none;">
+    <div class="text-display-content">
+      <h1 data-en="Smart Date Palm Rental & Management Platform" data-ar="منصة طناء النخيل الذكية">
+        منصة طناء النخيل الذكية
+      </h1>
+      <p data-en="The first smart platform for renting and managing date palms with predictive analytics and AI assistance" data-ar="أول منصة ذكية لتأجير وإدارة نخيل التمر مع تحليلات تنبؤية ومساعد ذكي">
+        أول منصة ذكية لتأجير وإدارة نخيل التمر مع تحليلات تنبؤية ومساعد ذكي
+      </p>
+    </div>
+  </section>
+
+  <!-- Divider Section with Features -->
+  <div class="platform-divider">
+    <div class="divider-content">
+      <!-- Mission Card with Features -->
+      <div class="divider-card">
+        <div class="divider-icon">
+          <i class="fas fa-star"></i>
+        </div>
+        <h3 data-en="Platform Features" data-ar="مميزات المنصة">مميزات المنصة</h3>
+        <p data-en="Discover the powerful features that make Palm Tana Platform the best choice for date palm rental and management" data-ar="اكتشف المميزات القوية التي تجعل منصة طناء النخيل الخيار الأفضل لتأجير وإدارة نخيل التمر">اكتشف المميزات القوية التي تجعل منصة طناء النخيل الخيار الأفضل لتأجير وإدارة نخيل التمر</p>
+        <!-- Features Grid -->
+        <div class="divider-features">
+          <div class="feature-item">
+            <i class="fas fa-mobile-alt fa-lg"></i>
+            <span data-en="User-Friendly Interface" data-ar="واجهة سهلة الاستخدام">واجهة سهلة الاستخدام</span>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-chart-line fa-lg"></i>
+            <span data-en="Predictive Analytics" data-ar="تحليلات تنبؤية">تحليلات تنبؤية</span>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-robot fa-lg"></i>
+            <span data-en="AI Assistant" data-ar="مساعد ذكي">مساعد ذكي</span>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-handshake fa-lg"></i>
+            <span data-en="Rental Management" data-ar="إدارة التأجير">إدارة التأجير</span>
+          </div>
+        </div>
+      </div>
+      <div class="divider-line"></div>
+      <!-- Vision Card with How It Works -->
+      <div class="divider-card">
+        <div class="divider-icon">
+          <i class="fas fa-graduation-cap"></i>
+        </div>
+        <h3 data-en="How to Use" data-ar="كيفية الاستخدام">كيفية الاستخدام</h3>
+        <p data-en="Follow these simple steps to get started with renting and managing your date palms on our platform" data-ar="اتبع هذه الخطوات البسيطة للبدء في تأجير وإدارة نخيلك على منصتنا">اتبع هذه الخطوات البسيطة للبدء في تأجير وإدارة نخيلك على منصتنا</p>
+        <!-- How It Works Grid -->
+        <div class="divider-features">
+          <div class="feature-item">
+            <i class="fas fa-user-plus fa-lg"></i>
+            <span data-en="Register" data-ar="التسجيل">التسجيل</span>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-search fa-lg"></i>
+            <span data-en="Browse & Select" data-ar="استعراض واختيار">استعراض واختيار</span>
+          </div>
+          <div class="feature-item">
+            <i class="fas fa-handshake fa-lg"></i>
+            <span data-en="Rent & Manage" data-ar="تأجير وإدارة">تأجير وإدارة</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Price Prediction Section -->
+  <section class="section">
+    <h2 data-en="Smart Price Prediction" data-ar="توقع أسعار ذكي">توقع أسعار ذكي</h2>
+    <div class="prediction-card">
+      <div class="card-body">
+        <h4 class="card-title"><i class="fas fa-calculator me-2"></i> <span data-ar="توقع سعر الطناء" data-en="Rent Price Prediction">توقع سعر الطناء</span></h4>
+        <form id="predictionForm" class="row g-3">
+          <div class="col-md-3">
+            <label class="form-label" data-ar="العمر (سنوات)" data-en="Age (years)">العمر (سنوات)</label>
+            <input type="number" class="form-control" id="palmAge" min="1" max="100" value="5" required>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label" data-ar="الحالة الصحية" data-en="Health Status">الحالة الصحية</label>
+            <select class="form-select" id="palmHealth" required>
+              <option value="excellent" data-ar="ممتازة" data-en="Excellent">ممتازة</option>
+              <option value="good" selected data-ar="جيدة" data-en="Good">جيدة</option>
+              <option value="average" data-ar="متوسطة" data-en="Average">متوسطة</option>
+              <option value="poor" data-ar="ضعيفة" data-en="Poor">ضعيفة</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label" data-ar="نوع النخيل" data-en="Palm Type">نوع النخيل</label>
+            <select class="form-select" id="palmType" required>
+              <option value="fardh" data-ar="الفرض" data-en="Fardh">الفرض</option>
+              <option value="khalas" data-ar="الخلاص" data-en="Khalas">الخلاص</option>
+              <option value="mabsali" data-ar="المبسلي" data-en="Mabsali">المبسلي</option>
+              <option value="naghal" data-ar="النغال" data-en="Naghal">النغال</option>
+              <option value="other" selected data-ar="أخرى" data-en="Other">أخرى</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label" data-ar="المحافظة" data-en="Governorate">المحافظة</label>
+            <select class="form-select" id="governorate" required>
+              <option value="مسقط" data-ar="مسقط" data-en="Muscat">مسقط</option>
+              <option value="الداخلية" data-ar="الداخلية" data-en="Ad Dakhiliyah">الداخلية</option>
+              <option value="الظاهرة" data-ar="الظاهرة" data-en="Ad Dhahirah">الظاهرة</option>
+              <option value="الباطنة شمال" data-ar="الباطنة شمال" data-en="Al Batinah North">الباطنة شمال</option>
+              <option value="الباطنة جنوب" data-ar="الباطنة جنوب" data-en="Al Batinah South">الباطنة جنوب</option>
+              <option value="الشرقية شمال" data-ar="الشرقية شمال" data-en="Ash Sharqiyah North">الشرقية شمال</option>
+              <option value="الشرقية جنوب" data-ar="الشرقية جنوب" data-en="Ash Sharqiyah South">الشرقية جنوب</option>
+              <option value="الوسطى" data-ar="الوسطى" data-en="Al Wusta">الوسطى</option>
+              <option value="ظفار" data-ar="ظفار" data-en="Dhofar">ظفار</option>
+            </select>
+          </div>
+          <div class="col-12 text-center">
+            <button type="submit" class="btn btn-primary btn-lg">
+              <i class="fas fa-calculator me-2"></i> <span data-ar="حساب التوقع" data-en="Calculate Prediction">حساب التوقع</span>
+            </button>
+          </div>
+        </form>
+        <div class="text-center mt-4" id="predictionResult" style="display: none;">
+          <h3 class="prediction-value" id="predictionValue">0 ريال عماني</h3>
+          <p class="text-muted" data-ar="التوقع الشهري لسعر الطناء" data-en="Monthly rent price prediction">التوقع الشهري لسعر الطناء</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- Farm Map Section -->
+  <section class="section">
+    <h2 data-en="Farm Locations" data-ar="مواقع المزارع">مواقع المزارع</h2>
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8">
+          <div class="map-container">
+            <div id="map"></div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="map-controls">
+            <h4 data-en="Search Farms" data-ar="بحث في المزارع">بحث في المزارع</h4>
+            <div class="search-box">
+              <input type="text" class="form-control" id="searchFarmsInput">
+              <i class="fas fa-search"></i>
+            </div>
+            
+            <div class="filter-options">
+              <div class="filter-btn active" data-filter="all" data-ar="الكل" data-en="All">الكل</div>
+              <div class="filter-btn" data-filter="for-sale" data-ar="للبيع" data-en="For Sale">للبيع</div>
+              <div class="filter-btn" data-filter="for-rent" data-ar="للطناء" data-en="For Rent">للطناء</div>
+              <div class="filter-btn" data-filter="auction" data-ar="مزاد" data-en="Auction">مزاد</div>
+            </div>
+          </div>
+          
+          <div class="farm-list">
+            <h4 data-en="Farms List" data-ar="قائمة المزارع">قائمة المزارع</h4>
+            <div id="farmsContainer">
+              <div class="loading-spinner">
+                <div class="spinner-border text-primary" role="status">
+                  <span class="visually-hidden">جاري التحميل...</span>
+                </div>
+                <p class="mt-2">جاري تحميل البيانات...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Page Title -->
+  <section class="page-title">
+    <div class="container">
+      <h1 data-en="© 2025 Palm Tana System - All Rights Reserved" data-ar="© 2025 منصة طناء النخيل - جميع الحقوق محفوظة">© 2025 منصة طناء النخيل - جميع الحقوق محفوظة</h1>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="social-icons">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+      <p data-en="Connecting farmers and renters through innovative technology" data-ar="ربط المزارعين والمستأجرين من خلال التكنولوجيا المبتكرة">
+        ربط المزارعين والمستأجرين من خلال التكنولوجيا المبتكرة
+      </p>
+    </div>
+  </footer>
+
+  <!-- AI Assistant محسن -->
+  <div class="ai-assistant" id="aiAssistant">
+    <div class="ai-header">
+      <h5><i class="fas fa-robot me-2"></i> <span data-ar="المساعد الذكي" data-en="AI Assistant">المساعد الذكي</span></h5>
+      <button class="btn btn-sm btn-light" onclick="closeAIAssistant()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="ai-body">
+      <div class="chat-messages" id="chatMessages">
+        <div class="message assistant-message">
+          <div data-ar="مرحباً بك في منصة طناء النخيل! أنا مساعدك الذكي. كيف يمكنني مساعدتك اليوم؟" data-en="Welcome to Palm Tana Platform! I'm your AI assistant. How can I help you today?">
+            مرحباً بك في منصة طناء النخيل! أنا مساعدك الذكي. كيف يمكنني مساعدتك اليوم؟
+          </div>
+          <div class="message-time" id="welcomeTime"></div>
+        </div>
+      </div>
+      <div class="chat-input-container">
+        <div class="input-group">
+          <input type="text" id="chatInput" class="form-control" placeholder="اكتب سؤالك هنا..." data-ar-placeholder="اكتب سؤالك هنا..." data-en-placeholder="Type your question here...">
+          <button class="btn btn-primary" onclick="sendMessage()" id="sendMessageBtn">
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chat Widget -->
+  <div class="chat-widget">
+    <button class="chat-button" onclick="toggleAIAssistant()">
+      <i class="fas fa-robot"></i>
+    </button>
+  </div>
+
+  <!-- Back to Top Button -->
+  <div class="back-to-top" id="backToTop">
+    <i class="fas fa-chevron-up"></i>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    // ✅ خريطة المحافظات العمانية لإسناد الإحداثيات تلقائيًا
+    const governorateCoords = {
+      "مسقط": [23.5859, 58.4059],
+      "الداخلية": [22.9333, 57.5333],
+      "الظاهرة": [23.2250, 56.5170],
+      "الباطنة شمال": [24.3400, 56.7300],
+      "الباطنة جنوب": [23.3940, 57.4240],
+      "الشرقية شمال": [22.7000, 58.5333],
+      "الشرقية جنوب": [22.5667, 59.5289],
+      "الوسطى": [20.5000, 56.5000],
+      "ظفار": [17.0151, 54.1420]
+    };
+
+    function getGovernorateCoords(gov) {
+      return governorateCoords[gov] || [23.6100, 58.5400];
+    }
+
+    let map, markers = [];
+    let allProducts = [];
+    let currentFilter = "all";
+
+    // ✅ تعديل الدالة initializeMap لقراءة المنتجات من قاعدة البيانات والتحقق من وجود العنصر
+    async function initializeMap() {
+      // التحقق من وجود عنصر الخريطة
+      const mapElement = document.getElementById('map');
+      if (!mapElement) {
+        console.error("❌ عنصر الخريطة (#map) غير موجود في الصفحة");
+        return;
+      }
+
+      try {
+        map = L.map('map').setView([23.6100, 58.5400], 7);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        const res = await fetch("http://localhost:3333/api/products");
+        allProducts = await res.json();
+
+        if (!Array.isArray(allProducts) || allProducts.length === 0) {
+          document.getElementById("farmsContainer").innerHTML = `
+            <div class="no-results">
+              <i class="fas fa-tree fa-3x mb-3 text-muted"></i>
+              <p data-ar="لا توجد مزارع متاحة حالياً" data-en="No farms available at the moment">لا توجد مزارع متاحة حالياً</p>
+            </div>
+          `;
+          return;
+        }
+
+        displayFilteredProducts();
+        
+        // إضافة وظيفة البحث
+        document.getElementById('searchFarmsInput').addEventListener('input', function() {
+          displayFilteredProducts();
+        });
+        
+        // إضافة وظائف التصفية
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+          btn.addEventListener('click', function() {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            currentFilter = this.getAttribute('data-filter');
+            displayFilteredProducts();
+          });
+        });
+        
+      } catch (err) {
+        console.error("❌ فشل تحميل المنتجات:", err);
+        document.getElementById("farmsContainer").innerHTML = `
+          <div class="no-results text-danger">
+            <i class="fas fa-exclamation-triangle fa-2x mb-3"></i>
+            <p data-ar="تعذر الاتصال بقاعدة البيانات" data-en="Failed to connect to database">تعذر الاتصال بقاعدة البيانات</p>
+            <button class="btn btn-sm btn-primary mt-2" onclick="initializeMap()" data-ar="إعادة المحاولة" data-en="Try Again">إعادة المحاولة</button>
+          </div>
+        `;
+      }
+    }
+
+    // ✅ عرض المنتجات المصفاة حسب البحث والتصنيف
+    function displayFilteredProducts() {
+      const searchTerm = document.getElementById('searchFarmsInput').value.toLowerCase();
+      
+      let filteredProducts = allProducts.filter(product => {
+        // التصفية حسب البحث
+        const matchesSearch = !searchTerm || 
+          (product.name && product.name.toLowerCase().includes(searchTerm)) ||
+          (product.governorate && product.governorate.toLowerCase().includes(searchTerm)) ||
+          (product.wilayat && product.wilayat.toLowerCase().includes(searchTerm));
+        
+        // التصفية حسب النوع
+        const matchesFilter = currentFilter === "all" || product.category === currentFilter;
+        
+        return matchesSearch && matchesFilter;
+      });
+      
+      // تحديث الخريطة
+      updateMapMarkers(filteredProducts);
+      
+      // تحديث القائمة
+      updateFarmsList(filteredProducts);
+    }
+
+    // ✅ تحديث العلامات على الخريطة
+    function updateMapMarkers(products) {
+      // إزالة العلامات القديمة
+      markers.forEach(marker => map.removeLayer(marker));
+      markers = [];
+      
+      // إضافة علامات جديدة
+      products.forEach((product, index) => {
+        const coords = getGovernorateCoords(product.governorate);
+        const markerColor = getMarkerColor(product.category);
+        
+        const markerIcon = L.divIcon({
+          className: 'custom-marker',
+          html: `<div style="background-color: ${markerColor}; width: 25px; height: 25px; border-radius: 50%; border: 3px solid white; box-shadow: 0 0 5px rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; color: white; font-size: 12px;">
+                  <i class="${getCategoryIcon(product.category)}"></i>
+                </div>`,
+          iconSize: [25, 25],
+          iconAnchor: [12, 12]
+        });
+        
+        const marker = L.marker(coords, {icon: markerIcon}).addTo(map);
+        
+        const currentLang = document.documentElement.lang;
+        const viewDetailsText = currentLang === 'ar' ? 'عرض التفاصيل' : 'View Details';
+        
+        marker.bindPopup(`
+          <div style="min-width: 250px;">
+            <h6 class="mb-2">${product.name || 'غير محدد'}</h6>
+            <p class="mb-1"><strong>💰 ${currentLang === 'ar' ? 'السعر:' : 'Price:'}</strong> ${product.price || "غير محدد"} ${currentLang === 'ar' ? 'ريال عماني' : 'OMR'}</p>
+            <p class="mb-1"><strong>📍 ${currentLang === 'ar' ? 'الموقع:' : 'Location:'}</strong> ${product.governorate || "غير محدد"} / ${product.wilayat || "-"}</p>
+            <p class="mb-1"><strong>📞 ${currentLang === 'ar' ? 'رقم التواصل:' : 'Contact:'}</strong> ${product.phone || "غير متوفر"}</p>
+            <p class="mb-1"><strong>👤 ${currentLang === 'ar' ? 'المالك:' : 'Owner:'}</strong> ${product.owner || "غير محدد"}</p>
+            <p class="mb-1"><strong>🏷️ ${currentLang === 'ar' ? 'التصنيف:' : 'Category:'}</strong> ${translateCategory(product.category)}</p>
+            <div class="text-center mt-2">
+              <button class="btn btn-sm btn-primary" onclick="viewProductDetails(${index})">${viewDetailsText}</button>
+            </div>
+          </div>
+        `);
+        
+        markers.push(marker);
+      });
+      
+      // ضبط عرض الخريطة ليشمل جميع العلامات
+      if (products.length > 0) {
+        const group = new L.featureGroup(markers);
+        map.fitBounds(group.getBounds().pad(0.1));
+      }
+    }
+
+    // ✅ تحديث قائمة المزارع
+    function updateFarmsList(products) {
+      const container = document.getElementById("farmsContainer");
+      
+      if (products.length === 0) {
+        container.innerHTML = `
+          <div class="no-results">
+            <i class="fas fa-search fa-2x mb-3 text-muted"></i>
+            <p data-ar="لا توجد نتائج مطابقة للبحث" data-en="No matching results found">لا توجد نتائج مطابقة للبحث</p>
+          </div>
+        `;
+        return;
+      }
+      
+      container.innerHTML = '';
+      
+      const currentLang = document.documentElement.lang;
+      const priceText = currentLang === 'ar' ? 'ريال عماني' : 'OMR';
+      const locationText = currentLang === 'ar' ? 'الموقع:' : 'Location:';
+      const contactText = currentLang === 'ar' ? 'التواصل:' : 'Contact:';
+      const ownerText = currentLang === 'ar' ? 'المالك:' : 'Owner:';
+      
+      products.forEach((product, index) => {
+        const item = document.createElement('div');
+        item.className = 'farm-item';
+        
+        const badgeClass = getBadgeClass(product.category);
+        const badgeText = translateCategory(product.category);
+        const currentLang = document.documentElement.lang;
+        const currentUser = localStorage.getItem('currentUser') || localStorage.getItem('username');
+        const isAuction = product.category === 'for-auction' && product.start_price;
+        
+        // زر التفاصيل
+        const detailsBtn = `<button class="btn btn-sm btn-outline-primary" onclick="event.stopPropagation(); viewProductDetails(${index})" title="${currentLang === 'ar' ? 'عرض التفاصيل' : 'View Details'}"><i class="fas fa-eye"></i> ${currentLang === 'ar' ? 'التفاصيل' : 'Details'}</button>`;
+        
+        // زر طلب الإيجار
+        let rentBtn = '';
+        if (product.category === 'for-rent' && currentUser && currentUser !== product.owner) {
+          rentBtn = `<button class="btn btn-sm btn-success" onclick="event.stopPropagation(); showRentModal(${product.id})" title="${currentLang === 'ar' ? 'طلب إيجار' : 'Rent Request'}"><i class="fas fa-handshake"></i> ${currentLang === 'ar' ? 'إيجار' : 'Rent'}</button>`;
+        }
+        
+        // زر طلب الشراء
+        let buyBtn = '';
+        if (product.category === 'for-sale' && currentUser && currentUser !== product.owner) {
+          buyBtn = `<button class="btn btn-sm btn-warning" onclick="event.stopPropagation(); submitPurchaseRequest(${product.id})" title="${currentLang === 'ar' ? 'طلب شراء' : 'Buy Now'}"><i class="fas fa-shopping-cart"></i> ${currentLang === 'ar' ? 'شراء' : 'Buy'}</button>`;
+        }
+        
+        // زر المزايدة
+        let bidBtn = '';
+        if (isAuction && product.end_date > Date.now()) {
+          bidBtn = `<button class="btn btn-sm btn-info" onclick="event.stopPropagation(); showBidModal(${product.id})" title="${currentLang === 'ar' ? 'مزايدة' : 'Bid'}"><i class="fas fa-gavel"></i> ${currentLang === 'ar' ? 'مزايدة' : 'Bid'}</button>`;
+        }
+        
+        item.innerHTML = `
+          <div class="farm-name">
+            ${product.name || 'غير محدد'}
+            <span class="farm-badge ${badgeClass}">${badgeText}</span>
+          </div>
+          <div class="farm-details">
+            <div class="farm-price">💰 ${product.price || "غير محدد"} ${priceText}</div>
+            <div class="farm-location">📍 ${locationText} ${product.governorate || "غير محدد"} / ${product.wilayat || "-"}</div>
+            <div class="farm-contact">📞 ${contactText} ${product.phone || "غير متوفر"}</div>
+            <div class="farm-owner">👤 ${ownerText} ${product.owner || "غير محدد"}</div>
+            <div>📅 ${formatDate(product.created_at || product.createdAt)}</div>
+          </div>
+          <div style="display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap;">
+            ${detailsBtn}
+            ${rentBtn}
+            ${buyBtn}
+            ${bidBtn}
+          </div>
+        `;
+        
+        item.style.cursor = 'pointer';
+        item.onclick = (e) => {
+          // لا نفتح الخريطة إذا تم النقر على زر
+          if (e.target.closest('button')) return;
+          const coords = getGovernorateCoords(product.governorate);
+          map.setView(coords, 10);
+          if (markers[index]) markers[index].openPopup();
+        };
+        
+        container.appendChild(item);
+      });
+    }
+
+    // ✅ عرض تفاصيل المنتج
+    function viewProductDetails(index) {
+      const product = allProducts[index];
+      const currentLang = document.documentElement.lang;
+      
+      const productName = currentLang === 'ar' ? 'الاسم:' : 'Name:';
+      const productPrice = currentLang === 'ar' ? 'السعر:' : 'Price:';
+      const productLocation = currentLang === 'ar' ? 'الموقع:' : 'Location:';
+      const productContact = currentLang === 'ar' ? 'رقم التواصل:' : 'Contact:';
+      const productOwner = currentLang === 'ar' ? 'المالك:' : 'Owner:';
+      const productCategory = currentLang === 'ar' ? 'التصنيف:' : 'Category:';
+      const productDescription = currentLang === 'ar' ? 'الوصف:' : 'Description:';
+      
+      alert(`
+        ${currentLang === 'ar' ? 'تفاصيل المنتج:' : 'Product Details:'}
+        
+        ${productName} ${product.name || (currentLang === 'ar' ? 'غير محدد' : 'Not specified')}
+        ${productPrice} ${product.price || (currentLang === 'ar' ? 'غير محدد' : 'Not specified')} ${currentLang === 'ar' ? 'ريال عماني' : 'OMR'}
+        ${productLocation} ${product.governorate || (currentLang === 'ar' ? 'غير محدد' : 'Not specified')} / ${product.wilayat || "-"}
+        ${productContact} ${product.phone || (currentLang === 'ar' ? 'غير متوفر' : 'Not available')}
+        ${productOwner} ${product.owner || (currentLang === 'ar' ? 'غير محدد' : 'Not specified')}
+        ${productCategory} ${translateCategory(product.category)}
+        ${product.description ? `${productDescription} ${product.description}` : ''}
+      `);
+    }
+
+    // ✅ دوال مساعدة
+    function translateCategory(cat) {
+      const types = {
+        "for-sale": { ar: "للبيع", en: "For Sale" },
+        "for-rent": { ar: "للطناء", en: "For Rent" },
+        "auction": { ar: "مزاد", en: "Auction" }
+      };
+      const currentLang = document.documentElement.lang;
+      return types[cat] ? types[cat][currentLang] : (currentLang === 'ar' ? "غير محدد" : "Not specified");
+    }
+    
+    function getMarkerColor(category) {
+      const colors = {
+        "for-sale": "#dc3545",
+        "for-rent": "#28a745",
+        "auction": "#ffc107"
+      };
+      return colors[category] || "#1a4d6e";
+    }
+    
+    function getCategoryIcon(category) {
+      const icons = {
+        "for-sale": "fas fa-shopping-cart",
+        "for-rent": "fas fa-handshake",
+        "auction": "fas fa-gavel"
+      };
+      return icons[category] || "fas fa-tree";
+    }
+    
+    function getBadgeClass(category) {
+      const classes = {
+        "for-sale": "badge-sale",
+        "for-rent": "badge-rent",
+        "auction": "badge-auction"
+      };
+      return classes[category] || "";
+    }
+    
+    function formatDate(dateString) {
+      // ✅ معالجة شاملة للتواريخ غير المحددة
+      if (!dateString || dateString === 'null' || dateString === null || dateString === undefined) {
+        return document.documentElement.lang === 'ar' ? "غير محدد" : "Not specified";
+      }
+      
+      try {
+        const date = new Date(dateString);
+        
+        // التحقق من أن التاريخ صحيح
+        if (isNaN(date.getTime())) {
+          return document.documentElement.lang === 'ar' ? "غير محدد" : "Not specified";
+        }
+        
+        const lang = document.documentElement.lang;
+        const formattedDate = date.toLocaleDateString(lang === 'ar' ? 'ar-SA' : 'en-US', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric'
+        });
+        
+        return formattedDate || (lang === 'ar' ? "غير محدد" : "Not specified");
+      } catch (error) {
+        console.warn("⚠️ خطأ في معالجة التاريخ:", dateString, error);
+        return document.documentElement.lang === 'ar' ? "غير محدد" : "Not specified";
+      }
+    }
+
+    // ✅ دالة عرض نموذج طلب الإيجار
+    function showRentModal(productId) {
+      const currentLang = document.documentElement.lang;
+      const product = allProducts.find(p => p.id === productId);
+      
+      if (!product) {
+        showToast(currentLang === 'ar' ? 'المنتج غير متوفر' : 'Product not available', 'error');
+        return;
+      }
+      
+      if (!localStorage.getItem('currentUser')) {
+        showToast(currentLang === 'ar' ? 'يرجى تسجيل الدخول أولاً' : 'Please login first', 'warning');
+        window.location.href = 'login.html';
+        return;
+      }
+      
+      const message = currentLang === 'ar' 
+        ? `هل تريد طلب إيجار: ${product.name} بسعر ${product.price} ريال عماني؟`
+        : `Do you want to request rent for: ${product.name} at ${product.price} OMR?`;
+      
+      if (confirm(message)) {
+        submitRentRequest(productId);
+      }
+    }
+
+    // ✅ دالة إرسال طلب الإيجار
+    function submitRentRequest(productId) {
+      const currentLang = document.documentElement.lang;
+      const currentUser = localStorage.getItem('currentUser') || localStorage.getItem('username');
+      
+      const requestData = {
+        product_id: productId,
+        renter: currentUser,
+        status: 'pending',
+        created_at: new Date().toISOString()
+      };
+      
+      fetch('http://127.0.0.1:3333/api/rent', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(requestData)
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.ok) {
+          showToast(currentLang === 'ar' ? 'تم إرسال طلب الإيجار بنجاح' : 'Rent request sent successfully', 'success');
+        } else {
+          showToast(data.error || (currentLang === 'ar' ? 'حدث خطأ في الإرسال' : 'Error occurred'), 'error');
+        }
+      })
+      .catch(err => {
+        console.error('Error:', err);
+        showToast(currentLang === 'ar' ? 'خطأ في الاتصال' : 'Connection error', 'error');
+      });
+    }
+
+    // ✅ دالة إرسال طلب الشراء
+    function submitPurchaseRequest(productId) {
+      const currentLang = document.documentElement.lang;
+      const currentUser = localStorage.getItem('currentUser') || localStorage.getItem('username');
+      const product = allProducts.find(p => p.id === productId);
+      
+      if (!product) {
+        showToast(currentLang === 'ar' ? 'المنتج غير متوفر' : 'Product not available', 'error');
+        return;
+      }
+      
+      if (!currentUser) {
+        showToast(currentLang === 'ar' ? 'يرجى تسجيل الدخول أولاً' : 'Please login first', 'warning');
+        window.location.href = 'login.html';
+        return;
+      }
+      
+      const message = currentLang === 'ar' 
+        ? `هل تريد شراء: ${product.name} بسعر ${product.price} ريال عماني؟`
+        : `Do you want to buy: ${product.name} at ${product.price} OMR?`;
+      
+      if (confirm(message)) {
+        const purchaseData = {
+          product_id: productId,
+          buyer: currentUser,
+          amount: product.price,
+          status: 'pending',
+          created_at: new Date().toISOString()
+        };
+        
+        fetch('http://127.0.0.1:3333/api/purchase', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(purchaseData)
+        })
+        .then(res => res.json())
+        .then(data => {
+          if (data.ok) {
+            showToast(currentLang === 'ar' ? 'تم إرسال طلب الشراء بنجاح' : 'Purchase request sent successfully', 'success');
+          } else {
+            showToast(data.error || (currentLang === 'ar' ? 'حدث خطأ في الإرسال' : 'Error occurred'), 'error');
+          }
+        })
+        .catch(err => {
+          console.error('Error:', err);
+          showToast(currentLang === 'ar' ? 'خطأ في الاتصال' : 'Connection error', 'error');
+        });
+      }
+    }
+
+    // ✅ دالة عرض نموذج المزايدة
+    function showBidModal(productId) {
+      const currentLang = document.documentElement.lang;
+      const product = allProducts.find(p => p.id === productId);
+      
+      if (!product) {
+        showToast(currentLang === 'ar' ? 'المنتج غير متوفر' : 'Product not available', 'error');
+        return;
+      }
+      
+      if (!localStorage.getItem('currentUser')) {
+        showToast(currentLang === 'ar' ? 'يرجى تسجيل الدخول أولاً' : 'Please login first', 'warning');
+        window.location.href = 'login.html';
+        return;
+      }
+      
+      const amount = prompt(
+        currentLang === 'ar' 
+          ? `الحد الأدنى للمزايدة: ${product.min_bid_increment || 100} ريال عماني` 
+          : `Minimum bid: ${product.min_bid_increment || 100} OMR`,
+        product.min_bid_increment || 100
+      );
+      
+      if (amount && !isNaN(amount) && amount > 0) {
+        submitBid(productId, parseFloat(amount));
+      }
+    }
+
+    // ✅ دالة إرسال المزايدة
+    function submitBid(productId, amount) {
+      const currentLang = document.documentElement.lang;
+      const currentUser = localStorage.getItem('currentUser') || localStorage.getItem('username');
+      
+      const bidData = {
+        product_id: productId,
+        bidder: currentUser,
+        amount: amount,
+        created_at: new Date().toISOString()
+      };
+      
+      fetch('http://127.0.0.1:3333/api/bids', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(bidData)
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.ok) {
+          showToast(currentLang === 'ar' ? `تم تقديم المزايدة بنجاح: ${amount} ريال عماني` : `Bid placed successfully: ${amount} OMR`, 'success');
+        } else {
+          showToast(data.error || (currentLang === 'ar' ? 'حدث خطأ في المزايدة' : 'Bid error'), 'error');
+        }
+      })
+      .catch(err => {
+        console.error('Error:', err);
+        showToast(currentLang === 'ar' ? 'خطأ في الاتصال' : 'Connection error', 'error');
+      });
+    }
+
+    // ✅ نظام اللغة المحسن بشكل كامل
+    const translations = {
+      ar: {
+        // التنقل
+        'Home': 'الرئيسية',
+        'About': 'عن المنصة',
+        'Products': 'المنتجات',
+        'Contact': 'اتصل بنا',
+        'Farm Map': 'خريطة المزارع',
+        
+        // الأقسام
+        'Platform Features': 'مميزات المنصة',
+        'Smart Price Prediction': 'توقع أسعار ذكي',
+        'Farm Locations': 'مواقع المزارع',
+        'How It Works': 'كيفية الاستخدام',
+        
+        // النصوص
+        'User-Friendly Interface': 'واجهة سهلة الاستخدام',
+        'Predictive Analytics': 'تحليلات تنبؤية',
+        'Rental Management': 'إدارة التأجير',
+        'AI Assistant': 'مساعد ذكي',
+        'Simple and intuitive design accessible to everyone.': 'تصميم بسيط وبديهي يمكن لأي شخص استخدامه.',
+        'AI-powered forecasts based on historical data and market trends.': 'تنبؤات ذكية بناءً على البيانات التاريخية واتجاهات السوق.',
+        'Comprehensive system to manage and track all rental operations.': 'نظام متكامل لإدارة وتتبع جميع عمليات التأجير.',
+        '24/7 intelligent assistant to answer all your questions.': 'مساعد ذكي يعمل على مدار الساعة للإجابة على جميع استفساراتك.',
+        
+        // توقع الأسعار
+        'Rent Price Prediction': 'توقع سعر الطناء',
+        'Age (years)': 'العمر (سنوات)',
+        'Health Status': 'الحالة الصحية',
+        'Palm Type': 'نوع النخيل',
+        'Governorate': 'المحافظة',
+        'Calculate Prediction': 'حساب التوقع',
+        'Monthly rent price prediction': 'التوقع الشهري لسعر الطناء',
+        
+        // حالات النخيل
+        'Excellent': 'ممتازة',
+        'Good': 'جيدة',
+        'Average': 'متوسطة',
+        'Poor': 'ضعيفة',
+        
+        // أنواع النخيل
+        'Fardh': 'الفرض',
+        'Khalas': 'الخلاص',
+        'Mabsali': 'المبسلي',
+        'Naghal': 'النغال',
+        'Other': 'أخرى',
+        
+        // كيف يعمل النظام
+        'Register': 'التسجيل',
+        'Browse & Select': 'استعراض واختيار',
+        'Rent & Manage': 'تأجير وإدارة',
+        'Create an account as a farmer or renter in minutes': 'إنشاء حساب كمزارع أو مستأجر خلال دقائق',
+        'Find and select date palms for rent with advanced filters': 'ابحث واختر نخيل التمر للتأجير مع فلاتر متقدمة',
+        'Complete rental process and manage your palms efficiently': 'أكمل عملية التأجير وأدر نخيلك بكفاءة',
+        
+        // المساعد الذكي
+        'AI Assistant': 'المساعد الذكي',
+        'Welcome to Palm Tana Platform! I\'m your AI assistant. How can I help you today?': 'مرحباً بك في منصة طناء النخيل! أنا مساعدك الذكي. كيف يمكنني مساعدتك اليوم؟',
+        'Type your question here...': 'اكتب سؤالك هنا...',
+        'You': 'أنت',
+        
+        // خريطة المزارع
+        'Search Farms': 'بحث في المزارع',
+        'Farms List': 'قائمة المزارع',
+        'All': 'الكل',
+        'For Sale': 'للبيع',
+        'For Rent': 'للطناء',
+        'Auction': 'مزاد',
+        'No farms available at the moment': 'لا توجد مزارع متاحة حالياً',
+        'Failed to connect to database': 'تعذر الاتصال بقاعدة البيانات',
+        'Try Again': 'إعادة المحاولة',
+        'No matching results found': 'لا توجد نتائج مطابقة للبحث',
+        'Price:': 'السعر:',
+        'Location:': 'الموقع:',
+        'Contact:': 'رقم التواصل:',
+        'Owner:': 'المالك:',
+        'Category:': 'التصنيف:',
+        'View Details': 'عرض التفاصيل',
+        'Product Details:': 'تفاصيل المنتج:',
+        'Name:': 'الاسم:',
+        'Description:': 'الوصف:',
+        'Not available': 'غير متوفر',
+        
+        // تسجيل الدخول
+        'Login': 'تسجيل الدخول',
+        
+        // Footer
+        'Connecting farmers and renters through innovative technology': 'ربط المزارعين والمستأجرين من خلال التكنولوجيا المبتكرة',
+        '© 2025 Palm Tana System - All Rights Reserved': '© 2025 منصة طناء النخيل - جميع الحقوق محفوظة'
+      },
+      en: {
+        // التنقل
+        'الرئيسية': 'Home',
+        'عن المنصة': 'About',
+        'المنتجات': 'Products',
+        'اتصل بنا': 'Contact',
+        'خريطة المزارع': 'Farm Map',
+        
+        // الأقسام
+        'مميزات المنصة': 'Platform Features',
+        'توقع أسعار ذكي': 'Smart Price Prediction',
+        'مواقع المزارع': 'Farm Locations',
+        'كيفية الاستخدام': 'How It Works',
+        
+        // النصوص
+        'واجهة سهلة الاستخدام': 'User-Friendly Interface',
+        'تحليلات تنبؤية': 'Predictive Analytics',
+        'إدارة التأجير': 'Rental Management',
+        'مساعد ذكي': 'AI Assistant',
+        'تصميم بسيط وبديهي يمكن لأي شخص استخدامه.': 'Simple and intuitive design accessible to everyone.',
+        'تنبؤات ذكية بناءً على البيانات التاريخية واتجاهات السوق.': 'AI-powered forecasts based on historical data and market trends.',
+        'نظام متكامل لإدارة وتتبع جميع عمليات التأجير.': 'Comprehensive system to manage and track all rental operations.',
+        'مساعد ذكي يعمل على مدار الساعة للإجابة على جميع استفساراتك.': '24/7 intelligent assistant to answer all your questions.',
+        
+        // توقع الأسعار
+        'توقع سعر الطناء': 'Rent Price Prediction',
+        'العمر (سنوات)': 'Age (years)',
+        'الحالة الصحية': 'Health Status',
+        'نوع النخيل': 'Palm Type',
+        'المحافظة': 'Governorate',
+        'حساب التوقع': 'Calculate Prediction',
+        'التوقع الشهري لسعر الطناء': 'Monthly rent price prediction',
+        
+        // حالات النخيل
+        'ممتازة': 'Excellent',
+        'جيدة': 'Good',
+        'متوسطة': 'Average',
+        'ضعيفة': 'Poor',
+        
+        // أنواع النخيل
+        'الفرض': 'Fardh',
+        'الخلاص': 'Khalas',
+        'المبسلي': 'Mabsali',
+        'النغال': 'Naghal',
+        'أخرى': 'Other',
+        
+        // كيف يعمل النظام
+        'التسجيل': 'Register',
+        'استعراض واختيار': 'Browse & Select',
+        'تأجير وإدارة': 'Rent & Manage',
+        'إنشاء حساب كمزارع أو مستأجر خلال دقائق': 'Create an account as a farmer or renter in minutes',
+        'ابحث واختر نخيل التمر للتأجير مع فلاتر متقدمة': 'Find and select date palms for rent with advanced filters',
+        'أكمل عملية التأجير وأدر نخيلك بكفاءة': 'Complete rental process and manage your palms efficiently',
+        
+        // المساعد الذكي
+        'المساعد الذكي': 'AI Assistant',
+        'مرحباً بك في منصة طناء النخيل! أنا مساعدك الذكي. كيف يمكنني مساعدتك اليوم؟': 'Welcome to Palm Tana Platform! I\'m your AI assistant. How can I help you today?',
+        'اكتب سؤالك هنا...': 'Type your question here...',
+        'أنت': 'You',
+        
+        // خريطة المزارع
+        'بحث في المزارع': 'Search Farms',
+        'قائمة المزارع': 'Farms List',
+        'الكل': 'All',
+        'للبيع': 'For Sale',
+        'للطناء': 'For Rent',
+        'مزاد': 'Auction',
+        'لا توجد مزارع متاحة حالياً': 'No farms available at the moment',
+        'تعذر الاتصال بقاعدة البيانات': 'Failed to connect to database',
+        'إعادة المحاولة': 'Try Again',
+        'لا توجد نتائج مطابقة للبحث': 'No matching results found',
+        'السعر:': 'Price:',
+        'الموقع:': 'Location:',
+        'رقم التواصل:': 'Contact:',
+        'المالك:': 'Owner:',
+        'التصنيف:': 'Category:',
+        'عرض التفاصيل': 'View Details',
+        'تفاصيل المنتج:': 'Product Details:',
+        'الاسم:': 'Name:',
+        'الوصف:': 'Description:',
+        'غير متوفر': 'Not available',
+        
+        // تسجيل الدخول
+        'تسجيل الدخول': 'Login',
+        
+        // Footer
+        'ربط المزارعين والمستأجرين من خلال التكنولوجيا المبتكرة': 'Connecting farmers and renters through innovative technology',
+        '© 2025 منصة طناء النخيل - جميع الحقوق محفوظة': '© 2025 Palm Tana System - All Rights Reserved'
+      }
+    };
+
+    // ✅ دالة موحدة لتغيير اللغة (تستدعي النظام الموحد)
+    function toggleLanguage() {
+      // محاولة استخدام النظام الموحد
+      if (typeof languageSwitcher !== 'undefined' && languageSwitcher) {
+        languageSwitcher.toggle();
+        console.log('✅ Language toggled via unified system');
+      } else {
+        console.warn('⚠️ Unified language switcher not initialized, using fallback');
+        // Fallback to direct language change
+        const currentLang = document.documentElement.lang;
+        const newLang = currentLang === 'ar' ? 'en' : 'ar';
+        
+        // تحديث خصائص المستند
+        document.documentElement.lang = newLang;
+        document.documentElement.dir = newLang === 'ar' ? 'rtl' : 'ltr';
+        
+        // تحديث النصوص
+        updatePageLanguage(newLang);
+        
+        // تحديث كود اللغة
+        document.getElementById('langCode').textContent = newLang === 'ar' ? 'AR' : 'EN';
+        
+        // حفظ التفضيل
+        localStorage.setItem('preferredLanguage', newLang);
+        localStorage.setItem('platformLanguage', newLang);
+        
+        // تحديث قائمة المزارع
+        if (typeof displayFilteredProducts === 'function') {
+          displayFilteredProducts();
+        }
+        
+        // إظهار إشعار
+        showToast(newLang === 'ar' ? 'تم تغيير اللغة إلى العربية' : 'Language changed to English', 'success');
+      }
+    }
+
+    // دالة محسنة لتحديث لغة الصفحة
+    function updatePageLanguage(lang) {
+      // تحديث العناصر ذات البيانات المترجمة
+      document.querySelectorAll('[data-en], [data-ar]').forEach(element => {
+        const key = element.getAttribute(lang === 'ar' ? 'data-ar' : 'data-en');
+        if (key) {
+          element.textContent = key;
+        }
+      });
+      
+      // تحديث العناصر التي تحتوي على نص مترجم مباشرة
+      Object.keys(translations[lang]).forEach(key => {
+        const elements = document.querySelectorAll(`:contains("${key}")`);
+        elements.forEach(element => {
+          if (element.textContent.trim() === key) {
+            element.textContent = translations[lang][key];
+          }
+        });
+      });
+      
+      // تحديث العناصر الخاصة مثل placeholders
+      document.querySelectorAll('[data-en-placeholder], [data-ar-placeholder]').forEach(element => {
+        if (lang === 'ar') {
+          element.placeholder = element.getAttribute('data-ar-placeholder') || element.placeholder;
+        } else {
+          element.placeholder = element.getAttribute('data-en-placeholder') || element.placeholder;
+        }
+      });
+      
+      // تحديث خيارات select
+      document.querySelectorAll('option').forEach(option => {
+        if (option.hasAttribute('data-ar') && option.hasAttribute('data-en')) {
+          option.textContent = lang === 'ar' ? option.getAttribute('data-ar') : option.getAttribute('data-en');
+        }
+      });
+      
+      // تحديث أزرار التصفية
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.hasAttribute('data-ar') && btn.hasAttribute('data-en')) {
+          btn.textContent = lang === 'ar' ? btn.getAttribute('data-ar') : btn.getAttribute('data-en');
+        }
+      });
+
+      // تحديث أزرار لوحة التحكم والخروج
+      const dashboardBtn = document.querySelector('#userSection a[href="AdminDashboard.html"]');
+      if(dashboardBtn) {
+        dashboardBtn.title = lang === 'ar' ? 'لوحة التحكم' : 'Dashboard';
+      }
+      
+      const logoutBtn = document.querySelector('#userSection button[onclick="logoutUser()"]');
+      if(logoutBtn) {
+        logoutBtn.title = lang === 'ar' ? 'تسجيل الخروج' : 'Logout';
+      }
+      
+      // ✅ تحديث نصوص منصة طناء النخيل في الـ slideshow
+      const textH1 = document.querySelector('.text-display-content h1');
+      if (textH1) {
+        if (lang === 'ar') {
+          textH1.textContent = 'منصة طناء النخيل الذكية';
+        } else {
+          textH1.textContent = 'Smart Date Palm Rental & Management Platform';
+        }
+      }
+      
+      const textP = document.querySelector('.text-display-content p');
+      if (textP) {
+        if (lang === 'ar') {
+          textP.textContent = 'أول منصة ذكية لتأجير وإدارة نخيل التمر مع تحليلات تنبؤية ومساعد ذكي';
+        } else {
+          textP.textContent = 'The first smart platform for renting and managing date palms with predictive analytics and AI assistance';
+        }
+      }
+      
+      // ✅ تحديث نصوص الشرائح المدمجة (Integrated Slide Text)
+      const slideTitles = document.querySelectorAll('.slide-text-content h2');
+      const slideDescriptions = document.querySelectorAll('.slide-text-content p');
+      
+      slideTitles.forEach((title, index) => {
+        const arText = title.getAttribute('data-ar');
+        const enText = title.getAttribute('data-en');
+        title.textContent = lang === 'ar' ? arText : enText;
+      });
+      
+      slideDescriptions.forEach((desc, index) => {
+        const arText = desc.getAttribute('data-ar');
+        const enText = desc.getAttribute('data-en');
+        desc.textContent = lang === 'ar' ? arText : enText;
+      });
+    }
+
+    // تحديث لغة المساعد الذكي
+    function updateChatLanguage(lang) {
+      const chatInput = document.getElementById('chatInput');
+      if (chatInput) {
+        chatInput.placeholder = lang === 'ar' ? 'اكتب سؤالك هنا...' : 'Type your question here...';
+      }
+      
+      // تحديث الرسالة الترحيبية إذا كانت موجودة
+      const welcomeMessage = document.querySelector('.assistant-message div');
+      if (welcomeMessage && welcomeMessage.hasAttribute('data-ar') && welcomeMessage.hasAttribute('data-en')) {
+        welcomeMessage.textContent = lang === 'ar' ? welcomeMessage.getAttribute('data-ar') : welcomeMessage.getAttribute('data-en');
+      }
+    }
+
+    // ✅ إصلاح زر حساب التوقع
+    // معايير توقع سعر الطناء في عمان - محدثة
+    const rentPredictionFactors = {
+      age: {
+        "1-3": 0.5,
+        "4-7": 0.8,
+        "8-15": 1.2,
+        "16-25": 1.5,
+        "26+": 1.2
+      },
+      health: {
+        "excellent": 1.3,
+        "good": 1.0,
+        "average": 0.7,
+        "poor": 0.4
+      },
+      type: {
+        "fardh": 1.4,
+        "khalas": 1.6,
+        "mabsali": 1.3,
+        "naghal": 1.2,
+        "other": 1.0
+      },
+      // المناطق الجبلية أعلى سعراً من المناطق الساحلية
+      location: {
+        // المناطق الجبلية (أعلى سعر)
+        "الداخلية": 1.4,
+        "الظاهرة": 1.3,
+        "مسقط": 1.5, // العاصمة
+        
+        // المناطق الساحلية (متوسط سعر)
+        "الباطنة شمال": 1.0,
+        "الباطنة جنوب": 1.0,
+        "الشرقية شمال": 0.9,
+        "الشرقية جنوب": 0.9,
+        "ظفار": 0.9,
+        
+        // المناطق النائية (أقل سعر)
+        "الوسطى": 0.8
+      },
+      basePrice: 50 // السعر الأساسي للطناء (ريال عماني)
+    };
+
+    // Price Prediction System
+    function calculateRentPrediction(age, health, palmType, governorate) {
+      let ageFactor = 1.0;
+      if (age <= 3) ageFactor = rentPredictionFactors.age["1-3"];
+      else if (age <= 7) ageFactor = rentPredictionFactors.age["4-7"];
+      else if (age <= 15) ageFactor = rentPredictionFactors.age["8-15"];
+      else if (age <= 25) ageFactor = rentPredictionFactors.age["16-25"];
+      else ageFactor = rentPredictionFactors.age["26+"];
+
+      const healthFactor = rentPredictionFactors.health[health];
+      const typeFactor = rentPredictionFactors.type[palmType];
+      const locationFactor = rentPredictionFactors.location[governorate] || 1.0;
+
+      const prediction = rentPredictionFactors.basePrice * ageFactor * healthFactor * typeFactor * locationFactor;
+      return Math.round(prediction * 10) / 10;
+    }
+
+    // Price Prediction Form Handler - تم إصلاحه
+    document.getElementById('predictionForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const age = parseInt(document.getElementById('palmAge').value);
+      const health = document.getElementById('palmHealth').value;
+      const palmType = document.getElementById('palmType').value;
+      const governorate = document.getElementById('governorate').value;
+
+      const prediction = calculateRentPrediction(age, health, palmType, governorate);
+      
+      document.getElementById('predictionValue').textContent = `${prediction} ريال عماني`;
+      document.getElementById('predictionResult').style.display = 'block';
+      
+      showToast(`تم حساب توقع السعر بنجاح: ${prediction} ريال عماني`, 'success');
+    });
+
+    // ✅ المساعد الذكي المحسن مع القائمة التفاعلية
+    let chatHistory = [];
+    let isTyping = false;
+    let currentMenu = null;
+
+    function toggleAIAssistant() {
+      const assistant = document.getElementById('aiAssistant');
+      assistant.classList.toggle('active');
+      
+      // ضبط وقت الترحيب عند فتح المساعد
+      if (assistant.classList.contains('active')) {
+        document.getElementById('welcomeTime').textContent = getCurrentTime();
+        // تمرير التركيز إلى حقل الإدخال
+        setTimeout(() => {
+          document.getElementById('chatInput').focus();
+        }, 300);
+      }
+    }
+
+    function closeAIAssistant() {
+      document.getElementById('aiAssistant').classList.remove('active');
+    }
+
+    async function sendMessage() {
+      const input = document.getElementById('chatInput');
+      const message = input.value.trim();
+      
+      if (!message || isTyping) return;
+
+      // إضافة رسالة المستخدم
+      addChatMessage('user', message);
+      input.value = '';
+      
+      // تعطيل زر الإرسال أثناء المعالجة
+      document.getElementById('sendMessageBtn').disabled = true;
+      isTyping = true;
+
+      // عرض مؤشر الكتابة
+      showTypingIndicator();
+
+      // توليد رد المساعد
+      try {
+        const response = await generateAIResponse(message);
+        // محاكاة وقت المعالجة
+        setTimeout(() => {
+          removeTypingIndicator();
+          addChatMessage('assistant', response);
+          isTyping = false;
+          document.getElementById('sendMessageBtn').disabled = false;
+        }, 1500);
+      } catch (error) {
+        removeTypingIndicator();
+        addChatMessage('assistant', 'عذراً، حدث خطأ في معالجة طلبك. يرجى المحاولة مرة أخرى.');
+        isTyping = false;
+        document.getElementById('sendMessageBtn').disabled = false;
+      }
+    }
+
+    // إضافة رسالة إلى الدردشة
+    function addChatMessage(sender, message) {
+      const chatMessages = document.getElementById('chatMessages');
+      const messageDiv = document.createElement('div');
+      messageDiv.className = `message ${sender === 'user' ? 'user-message' : 'assistant-message'}`;
+      
+      const messageContent = document.createElement('div');
+      
+      // إذا كان الرد يحتوي على HTML (مثل القوائم)
+      if (typeof message === 'string' && message.includes('<')) {
+        messageContent.innerHTML = message;
+      } else {
+        messageContent.textContent = message;
+      }
+      
+      const messageTime = document.createElement('div');
+      messageTime.className = 'message-time';
+      messageTime.textContent = getCurrentTime();
+      
+      messageDiv.appendChild(messageContent);
+      messageDiv.appendChild(messageTime);
+      chatMessages.appendChild(messageDiv);
+      
+      // التمرير إلى الأسفل
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      
+      // حفظ في السجل
+      chatHistory.push({ sender, message, time: getCurrentTime() });
+    }
+
+    // عرض مؤشر الكتابة
+    function showTypingIndicator() {
+      const chatMessages = document.getElementById('chatMessages');
+      const typingDiv = document.createElement('div');
+      typingDiv.className = 'message assistant-message typing-indicator';
+      typingDiv.id = 'typingIndicator';
+      
+      const currentLang = document.documentElement.lang;
+      const typingText = currentLang === 'ar' ? 'يكتب...' : 'Typing...';
+      
+      typingDiv.innerHTML = `
+        <div>${typingText}</div>
+        <div class="typing-dots">
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+        </div>
+      `;
+      
+      chatMessages.appendChild(typingDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    // إزالة مؤشر الكتابة
+    function removeTypingIndicator() {
+      const typingIndicator = document.getElementById('typingIndicator');
+      if (typingIndicator) {
+        typingIndicator.remove();
+      }
+    }
+
+    // الحصول على الوقت الحالي
+    function getCurrentTime() {
+      const now = new Date();
+      return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    // توليد رد المساعد الذكي مع القائمة التفاعلية
+    async function generateAIResponse(message) {
+      const currentLang = document.documentElement.lang;
+      const lowerMessage = message.toLowerCase();
+      
+      // إذا كان المستخدم يريد العودة إلى القائمة الرئيسية
+      if (lowerMessage.includes('0') || lowerMessage.includes('رجوع') || lowerMessage.includes('back')) {
+        currentMenu = null;
+        return currentLang === 'ar' 
+          ? 'تم العودة إلى القائمة الرئيسية. اختر من الخيارات التالية:<br><div class="assistant-menu"><div class="menu-item" onclick="handleMenuSelection(\'1\')">1. معلومات عن الأسعار</div><div class="menu-item" onclick="handleMenuSelection(\'2\')">2. أمراض النخيل وعلاجها</div><div class="menu-item" onclick="handleMenuSelection(\'3\')">3. نصائح للزراعة والعناية</div><div class="menu-item" onclick="handleMenuSelection(\'4\')">4. كيفية استخدام المنصة</div></div>' 
+          : 'Returned to main menu. Choose from the following options:<br><div class="assistant-menu"><div class="menu-item" onclick="handleMenuSelection(\'1\')">1. Price Information</div><div class="menu-item" onclick="handleMenuSelection(\'2\')">2. Palm Diseases and Treatment</div><div class="menu-item" onclick="handleMenuSelection(\'3\')">3. Cultivation and Care Tips</div><div class="menu-item" onclick="handleMenuSelection(\'4\')">4. How to Use the Platform</div></div>';
+      }
+      
+      // معالجة اختيارات القائمة
+      if (currentMenu === 'prices') {
+        if (lowerMessage.includes('1')) {
+          return currentLang === 'ar' 
+            ? `أسعار الطناء حسب المحافظة (ريال عماني شهرياً):<br>
+               <div class="price-list">
+                 <div class="price-item"><span>مسقط:</span><span>70-90 ريال</span></div>
+                 <div class="price-item"><span>الداخلية:</span><span>65-85 ريال</span></div>
+                 <div class="price-item"><span>الظاهرة:</span><span>60-80 ريال</span></div>
+                 <div class="price-item"><span>الباطنة شمال:</span><span>55-75 ريال</span></div>
+                 <div class="price-item"><span>الباطنة جنوب:</span><span>50-70 ريال</span></div>
+                 <div class="price-item"><span>الشرقية شمال:</span><span>45-65 ريال</span></div>
+                 <div class="price-item"><span>الشرقية جنوب:</span><span>40-60 ريال</span></div>
+                 <div class="price-item"><span>الوسطى:</span><span>35-55 ريال</span></div>
+                 <div class="price-item"><span>ظفار:</span><span>40-65 ريال</span></div>
+               </div>
+               <br>اكتب 0 للعودة إلى القائمة الرئيسية`
+            : `Rental prices by governorate (OMR monthly):<br>
+               <div class="price-list">
+                 <div class="price-item"><span>Muscat:</span><span>70-90 OMR</span></div>
+                 <div class="price-item"><span>Ad Dakhiliyah:</span><span>65-85 OMR</span></div>
+                 <div class="price-item"><span>Ad Dhahirah:</span><span>60-80 OMR</span></div>
+                 <div class="price-item"><span>Al Batinah North:</span><span>55-75 OMR</span></div>
+                 <div class="price-item"><span>Al Batinah South:</span><span>50-70 OMR</span></div>
+                 <div class="price-item"><span>Ash Sharqiyah North:</span><span>45-65 OMR</span></div>
+                 <div class="price-item"><span>Ash Sharqiyah South:</span><span>40-60 OMR</span></div>
+                 <div class="price-item"><span>Al Wusta:</span><span>35-55 OMR</span></div>
+                 <div class="price-item"><span>Dhofar:</span><span>40-65 OMR</span></div>
+               </div>
+               <br>Type 0 to return to main menu`;
+        }
+      }
+      
+      // إذا كان المستخدم يطلب معلومات عن الأسعار
+      if (lowerMessage.includes('سعر') || lowerMessage.includes('price') || lowerMessage.includes('1')) {
+        currentMenu = 'prices';
+        return currentLang === 'ar' 
+          ? 'للعرض التفصيلي للأسعار، اختر:<br><div class="assistant-menu"><div class="menu-item" onclick="handleMenuSelection(\'1\')">1. عرض الأسعار حسب المحافظة</div></div><br>اكتب 0 للعودة إلى القائمة الرئيسية' 
+          : 'For detailed price information, choose:<br><div class="assistant-menu"><div class="menu-item" onclick="handleMenuSelection(\'1\')">1. View prices by governorate</div></div><br>Type 0 to return to main menu';
+      }
+      
+      // إذا كان المستخدم يطلب معلومات عن الأمراض
+      if (lowerMessage.includes('مرض') || lowerMessage.includes('disease') || lowerMessage.includes('2')) {
+        currentMenu = 'diseases';
+        return currentLang === 'ar' 
+          ? `أمراض النخيل الشائعة وعلاجها:<br>
+             <div class="assistant-menu">
+               <div class="menu-item" onclick="handleMenuSelection(\'2a\')">• سوسة النخيل الحمراء</div>
+               <div class="menu-item" onclick="handleMenuSelection(\'2b\')">• عفن الطرف</div>
+               <div class="menu-item" onclick="handleMenuSelection(\'2c\')">• تبقع الأوراق</div>
+               <div class="menu-item" onclick="handleMenuSelection(\'2d\')">• الذبول</div>
+             </div>
+             <br>اكتب 0 للعودة إلى القائمة الرئيسية` 
+          : `Common palm diseases and treatment:<br>
+             <div class="assistant-menu">
+               <div class="menu-item" onclick="handleMenuSelection(\'2a\')">• Red Palm Weevil</div>
+               <div class="menu-item" onclick="handleMenuSelection(\'2b\')">• Terminal Rot</div>
+               <div class="menu-item" onclick="handleMenuSelection(\'2c\')">• Leaf Spot</div>
+               <div class="menu-item" onclick="handleMenuSelection(\'2d\')">• Wilting</div>
+             </div>
+             <br>Type 0 to return to main menu`;
+      }
+      
+      // إذا كان المستخدم يطلب نصائح للزراعة
+      if (lowerMessage.includes('زراعة') || lowerMessage.includes('نصيحة') || lowerMessage.includes('cultivation') || lowerMessage.includes('3')) {
+        return currentLang === 'ar' 
+          ? `نصائح للزراعة والعناية بالنخيل:<br>
+             • اختر موقعاً مشمساً جيد التصريف<br>
+             • ازرع في تربة رملية طينية<br>
+             • اسقِ بانتظام خاصة في الصيف<br>
+             • استخدم الأسمدة العضوية<br>
+             • قم بالتقليم السنوي للأوراق الميتة<br>
+             • احمِ النخيل من الآفات والأمراض<br>
+             <br>اكتب 0 للعودة إلى القائمة الرئيسية` 
+          : `Palm cultivation and care tips:<br>
+             • Choose a sunny, well-drained location<br>
+             • Plant in sandy loam soil<br>
+             • Water regularly, especially in summer<br>
+             • Use organic fertilizers<br>
+             • Perform annual pruning of dead leaves<br>
+             • Protect palms from pests and diseases<br>
+             <br>Type 0 to return to main menu`;
+      }
+      
+      // إذا كان المستخدم يطلب مساعدة في استخدام المنصة
+      if (lowerMessage.includes('استخدام') || lowerMessage.includes('منصة') || lowerMessage.includes('platform') || lowerMessage.includes('4')) {
+        return currentLang === 'ar' 
+          ? `كيفية استخدام المنصة:<br>
+             <div class="assistant-menu">
+               <div class="menu-item" onclick="handleMenuSelection(\'4a\')">• التسجيل وإنشاء الحساب</div>
+               <div class="menu-item" onclick="handleMenuSelection(\'4b\')">• إضافة منتج جديد</div>
+               <div class="menu-item" onclick="handleMenuSelection(\'4c\')">• البحث عن النخيل للتأجير</div>
+               <div class="menu-item" onclick="handleMenuSelection(\'4d\')">• استخدام أداة توقع الأسعار</div>
+             </div>
+             <br>اكتب 0 للعودة إلى القائمة الرئيسية` 
+          : `How to use the platform:<br>
+             <div class="assistant-menu">
+               <div class="menu-item" onclick="handleMenuSelection(\'4a\')">• Registration and account creation</div>
+               <div class="menu-item" onclick="handleMenuSelection(\'4b\')">• Adding a new product</div>
+               <div class="menu-item" onclick="handleMenuSelection(\'4c\')">• Searching for palms to rent</div>
+               <div class="menu-item" onclick="handleMenuSelection(\'4d\')">• Using the price prediction tool</div>
+             </div>
+             <br>Type 0 to return to main menu`;
+      }
+      
+      // القائمة الرئيسية
+      if (!currentMenu) {
+        return currentLang === 'ar' 
+          ? 'مرحباً! أنا مساعدك الذكي في منصة طناء النخيل. اختر من الخيارات التالية:<br><div class="assistant-menu"><div class="menu-item" onclick="handleMenuSelection(\'1\')">1. معلومات عن الأسعار</div><div class="menu-item" onclick="handleMenuSelection(\'2\')">2. أمراض النخيل وعلاجها</div><div class="menu-item" onclick="handleMenuSelection(\'3\')">3. نصائح للزراعة والعناية</div><div class="menu-item" onclick="handleMenuSelection(\'4\')">4. كيفية استخدام المنصة</div></div>' 
+          : 'Hello! I\'m your AI assistant at Palm Tana Platform. Choose from the following options:<br><div class="assistant-menu"><div class="menu-item" onclick="handleMenuSelection(\'1\')">1. Price Information</div><div class="menu-item" onclick="handleMenuSelection(\'2\')">2. Palm Diseases and Treatment</div><div class="menu-item" onclick="handleMenuSelection(\'3\')">3. Cultivation and Care Tips</div><div class="menu-item" onclick="handleMenuSelection(\'4\')">4. How to Use the Platform</div></div>';
+      }
+      
+      // الرد الافتراضي
+      return currentLang === 'ar' 
+        ? 'شكراً لاستفسارك! يمكنني مساعدتك في معلومات عن الأسعار، أمراض النخيل، نصائح الزراعة، واستخدام المنصة. اختر من القائمة أعلاه أو اكتب سؤالك المحدد.' 
+        : 'Thank you for your inquiry! I can help you with price information, palm diseases, cultivation tips, and platform usage. Choose from the menu above or type your specific question.';
+    }
+
+    // معالجة اختيار القائمة
+    function handleMenuSelection(choice) {
+      document.getElementById('chatInput').value = choice;
+      sendMessage();
+    }
+
+    // السماح بإرسال الرسالة بالضغط على Enter
+    document.getElementById('chatInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        sendMessage();
+      }
+    });
+
+    // ✅ باقي دوال الصفحة
+    // Mobile menu toggle
+    document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+      document.querySelector('.main-nav').classList.toggle('active');
+    });
+
+    // Back to top button
+    window.addEventListener('scroll', function() {
+      const backToTop = document.getElementById('backToTop');
+      if (window.pageYOffset > 300) {
+        backToTop.classList.add('show');
+      } else {
+        backToTop.classList.remove('show');
+      }
+    });
+
+    document.getElementById('backToTop').addEventListener('click', function() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+
+    // Close mobile menu when clicking on a link
+    document.querySelectorAll('.main-nav a').forEach(link => {
+      link.addEventListener('click', function() {
+        document.querySelector('.main-nav').classList.remove('active');
+      });
+    });
+
+    // Header scroll effect
+    window.addEventListener('scroll', function() {
+      const header = document.querySelector('.main-header');
+      if (window.pageYOffset > 50) {
+        header.style.padding = '8px 0';
+        document.querySelector('.logo-container img').style.height = '40px';
+        document.querySelector('.logo-container img').style.width = '40px';
+      } else {
+        header.style.padding = '12px 0';
+        document.querySelector('.logo-container img').style.height = '55px';
+        document.querySelector('.logo-container img').style.width = '55px';
+      }
+    });
+
+    // Toast Notifications
+    function showToast(message, type = 'info') {
+      const toastContainer = document.querySelector('.toast-container');
+      const toastId = 'toast-' + Date.now();
+      
+      const toastHTML = `
+        <div id="${toastId}" class="toast align-items-center text-bg-${type} border-0" role="alert">
+          <div class="d-flex">
+            <div class="toast-body">${message}</div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+          </div>
+        </div>
+      `;
+      
+      toastContainer.insertAdjacentHTML('beforeend', toastHTML);
+      const toastElement = document.getElementById(toastId);
+      const toast = new bootstrap.Toast(toastElement);
+      toast.show();
+      
+      toastElement.addEventListener('hidden.bs.toast', () => {
+        toastElement.remove();
+      });
+    }
+
+    // ✅ عند تحميل الصفحة
+    document.addEventListener("DOMContentLoaded", () => {
+      // تحميل اللغة المفضلة
+      const savedLang = localStorage.getItem('preferredLanguage') || 'ar';
+      if (savedLang !== document.documentElement.lang) {
+        document.documentElement.lang = savedLang;
+        document.documentElement.dir = savedLang === 'ar' ? 'rtl' : 'ltr';
+        updatePageLanguage(savedLang);
+      }
+      
+      // ✅ تحديث كود اللغة
+      const langCode = document.getElementById('langCode');
+      if (langCode) langCode.textContent = savedLang === 'ar' ? 'AR' : 'EN';
+      
+      // ✅ تهيئة الخريطة وعرض البيانات
+      setTimeout(() => {
+        initializeMap();
+      }, 100);
+      
+      // ✅ تحديث عرض المستخدم
+      updateUserDisplay();
+      
+      // Show welcome message
+      setTimeout(() => {
+        const currentLang = document.documentElement.lang;
+        const loggedUser = localStorage.getItem("loggedInUser");
+        showToast(currentLang === 'ar' ? 
+          `مرحباً بك ${loggedUser ? loggedUser : ''} في منصة طناء النخيل!` : 
+          `Welcome ${loggedUser ? loggedUser : ''} to Palm Tana Platform!`, 'success');
+      }, 1000);
+    });
+
+    // ✅ دالة موحدة لتحديث عرض المستخدم
+    function updateUserDisplay() {
+      const loggedInUser = localStorage.getItem("loggedInUser");
+      const loginLink = document.getElementById("loginLink");
+      const userSection = document.getElementById('userSection');
+      const dashboardLink = document.getElementById('homeDashboardLink');
+      
+      if (loggedInUser) {
+        // المستخدم مسجل دخول
+        if (loginLink) loginLink.style.display = "none";
+        if (userSection) {
+          userSection.style.display = 'flex';
+          const displayUserEl = document.getElementById('displayUser');
+          if (displayUserEl) displayUserEl.textContent = loggedInUser;
+        }
+        
+        // إخفاء زر لوحة التحكم للمستخدمين غير الإداريين
+        if (dashboardLink) {
+          dashboardLink.style.display = (loggedInUser === 'admin') ? 'inline-block' : 'none';
+        }
+      } else {
+        // المستخدم لم يسجل دخول
+        if (loginLink) loginLink.style.display = "block";
+        if (userSection) userSection.style.display = 'none';
+      }
+    }
+
+    function logoutUser() {
+      localStorage.removeItem("loggedInUser");
+      window.location.href = "home.html";
+    }
+
+    // ✅ تحديث اسم المستخدم عند تحميل الصفحة
+    window.addEventListener('load', () => {
+      updateUserDisplay();
+      const preferredLanguage = localStorage.getItem('preferredLanguage') || 'ar';
+      if (document.documentElement.lang !== preferredLanguage) {
+        document.documentElement.lang = preferredLanguage;
+        document.documentElement.dir = preferredLanguage === 'ar' ? 'rtl' : 'ltr';
+        updatePageLanguage(preferredLanguage);
+      }
+    });
+
+    // ✅ تحديث المستخدم عند كل عودة للصفحة من صفحة أخرى
+    window.addEventListener('focus', () => {
+      updateUserDisplay();
+    });
+
+    // ✅ Slideshow Functions
+    let currentSlideIndex = 0;
+    const slideDuration = 15000; // 15 ثانية لكل صورة
+    const textDisplayDuration = 60000; // 60 ثانية للنص
+    let slideshowMode = 'images'; // 'images' or 'text'
+    let imageCount = 0;
+
+    function showSlide(index) {
+      try {
+        const slideshowContainer = document.querySelector('.slideshow-container');
+        if (!slideshowContainer) {
+          console.error('[SLIDESHOW] Error: slideshow-container not found');
+          return;
+        }
+        
+        const slides = slideshowContainer.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        
+        if (slides.length === 0) {
+          console.error('[SLIDESHOW] Error: no slides found');
+          return;
+        }
+        
+        console.log(`[SLIDESHOW] Showing slide ${index} (total: ${slides.length})`);
+        
+        // Validate index
+        if (index >= slides.length) {
+          currentSlideIndex = 0;
+        } else if (index < 0) {
+          currentSlideIndex = slides.length - 1;
+        } else {
+          currentSlideIndex = index;
+        }
+        
+        // Hide all slides and dots
+        slides.forEach((slide, i) => {
+          slide.classList.remove('active');
+          slide.style.opacity = '0';
+          if (i === currentSlideIndex) {
+            slide.classList.add('active');
+            slide.style.opacity = '1';
+            const img = slide.querySelector('img');
+            if (img) console.log(`[SLIDESHOW] Image src: ${img.src}`);
+          }
+        });
+        
+        dots.forEach((dot, i) => {
+          dot.classList.remove('active');
+          if (i === currentSlideIndex) {
+            dot.classList.add('active');
+          }
+        });
+        
+      } catch(e) {
+        console.error('[SLIDESHOW] Error in showSlide:', e);
+      }
+    }
+
+    function currentSlide(index) {
+      console.log(`[SLIDESHOW] Manual navigation to slide ${index}`);
+      clearInterval(window.slideshowTimer);
+      showSlide(index);
+      startSlideshow();
+    }
+
+    function nextSlide() {
+      if (slideshowMode === 'images') {
+        showSlide(currentSlideIndex + 1);
+      }
+    }
+
+    function switchToTextDisplay() {
+      console.log('[SLIDESHOW] Switching to text display mode');
+      slideshowMode = 'text';
+      const slideshowSection = document.querySelector('.slideshow-section');
+      const textSection = document.querySelector('.text-display-section');
+      
+      if (slideshowSection) {
+        slideshowSection.style.display = 'none';
+        console.log('[SLIDESHOW] Hidden slideshow section');
+      }
+      if (textSection) {
+        textSection.style.display = 'flex';
+        console.log('[SLIDESHOW] Shown text section');
+      }
+      
+      // After text duration, switch back to images
+      setTimeout(() => {
+        switchToSlideshowDisplay();
+      }, textDisplayDuration);
+    }
+
+    function switchToSlideshowDisplay() {
+      console.log('[SLIDESHOW] Switching back to slideshow mode');
+      slideshowMode = 'images';
+      imageCount = 0;
+      const slideshowSection = document.querySelector('.slideshow-section');
+      const textSection = document.querySelector('.text-display-section');
+      
+      if (slideshowSection) {
+        slideshowSection.style.display = 'flex';
+        console.log('[SLIDESHOW] Shown slideshow section');
+      }
+      if (textSection) {
+        textSection.style.display = 'none';
+        console.log('[SLIDESHOW] Hidden text section');
+      }
+      
+      currentSlideIndex = 0;
+      showSlide(0);
+      startSlideshow();
+    }
+
+    function startSlideshow() {
+      console.log('[SLIDESHOW] Starting slideshow');
+      clearInterval(window.slideshowTimer);
+      
+      imageCount = 0;
+      const totalImages = 3;
+      
+      // Show first slide immediately
+      showSlide(0);
+      
+      window.slideshowTimer = setInterval(() => {
+        if (slideshowMode === 'images') {
+          imageCount++;
+          console.log(`[SLIDESHOW] Image count: ${imageCount}/${totalImages}`);
+          nextSlide();
+          
+          // After showing all images (3 images shown), switch to text
+          if (imageCount >= totalImages) {
+            console.log('[SLIDESHOW] All images shown, switching to text');
+            clearInterval(window.slideshowTimer);
+            switchToTextDisplay();
+          }
+        }
+      }, slideDuration);
+    }
+
+    // Initialize slideshow
+    function initSlideshow() {
+      console.log('[SLIDESHOW] Initializing slideshow');
+      try {
+        const slideshowSection = document.querySelector('.slideshow-section');
+        const textSection = document.querySelector('.text-display-section');
+        const slideshowContainer = document.querySelector('.slideshow-container');
+        const slides = document.querySelectorAll('.slideshow-container .slide');
+        
+        console.log(`[SLIDESHOW] DOM Check: slides=${slides.length}, slideshow=${slideshowSection ? 'yes' : 'no'}, text=${textSection ? 'yes' : 'no'}`);
+        
+        if (slides.length === 0) {
+          console.error('[SLIDESHOW] No slides found in DOM');
+          return;
+        }
+        
+        // Debug: Log all image sources
+        slides.forEach((slide, i) => {
+          const img = slide.querySelector('img');
+          if (img) {
+            console.log(`[SLIDESHOW] Slide ${i}: img.src="${img.src}", img.alt="${img.alt}"`);
+          }
+        });
+        
+        if (slideshowSection) slideshowSection.style.display = 'flex';
+        if (textSection) textSection.style.display = 'none';
+        
+        // Show first slide immediately
+        showSlide(0);
+        
+        // Start the interval
+        startSlideshow();
+        
+        console.log('[SLIDESHOW] Initialization complete');
+      } catch(e) {
+        console.error('[SLIDESHOW] Error initializing:', e);
+      }
+    }
+
+    // Start slideshow when page loads
+    console.log('[SLIDESHOW] Script loaded, readyState:', document.readyState);
+    
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => {
+        console.log('[SLIDESHOW] DOMContentLoaded fired');
+        initSlideshow();
+      });
+    } else {
+      console.log('[SLIDESHOW] DOM already loaded, initializing');
+      initSlideshow();
+    }
+
+    // Fallback initialization on window load
+    window.addEventListener('load', () => {
+      console.log('[SLIDESHOW] Window load event fired');
+      if (!window.slideshowTimer) {
+        console.log('[SLIDESHOW] Timer not started, initializing');
+        initSlideshow();
+      }
+    });
+    
+    // Extra fallback with setTimeout
+    setTimeout(() => {
+      console.log('[SLIDESHOW] setTimeout fallback check');
+      if (!window.slideshowTimer && document.querySelector('.slideshow-container')) {
+        console.log('[SLIDESHOW] Timer still not started, initializing via setTimeout');
+        initSlideshow();
+      }
+    }, 500);
+
+    // ✅ دالة تهيئة Google Translate
+    function googleTranslateElementInit() {
+      try {
+        new google.translate.TranslateElement({
+          pageLanguage: 'ar',
+          includedLanguages: 'ar,en',
+          layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+          autoDisplay: false,
+          gaTrack: true,
+          gaId: 'UA-XXXXX-X'
+        }, 'google_translate_element');
+        console.log('✅ Google Translate initialized successfully');
+      } catch (error) {
+        console.warn('⚠️ Error initializing Google Translate:', error);
+      }
+    }
+
+    // ✅ الاستماع لحدث تغيير اللغة من النظام الموحد
+    window.addEventListener('languageChanged', (e) => {
+      console.log('🌍 Language changed event received:', e.detail);
+      const lang = e.detail.lang;
+      
+      // تحديث الخريطة والبيانات الديناميكية
+      if (typeof displayFilteredProducts === 'function') {
+        displayFilteredProducts();
+      }
+      
+      // تحديث المساعد الذكي
+      if (typeof updateChatLanguage === 'function') {
+        updateChatLanguage(lang);
+      }
+    });
+  </script>
+
+  <!-- ✅ نظام اللغة الموحد -->
+  <script src="./js/language-switcher.js"></script>
+</body>
+</html>

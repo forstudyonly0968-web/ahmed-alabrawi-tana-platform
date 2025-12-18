@@ -1,0 +1,2829 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tana Platform Admin Panel</title>
+
+  <!-- Bootstrap & Icons & Charts -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    :root{
+      --brand:#1a73e8;
+      --brand-2:#185abc;
+      --brand-soft:#e8f0fe;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --card-shadow:0 6px 20px rgba(0,0,0,.06);
+      --radius:14px;
+    }
+    body{
+      font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,"Tajawal",sans-serif;
+      background:#f7f9fc;
+      color:var(--text);
+    }
+    .app{display:flex;min-height:100vh}
+    .sidebar{
+      width:260px;
+      background:#fff;
+      border-right:1px solid #eef2f7;
+      position:fixed;
+      left:0;top:0;bottom:0;
+      z-index:1000;
+      padding:18px 16px;
+      overflow-y:auto;
+      box-shadow:2px 0 12px rgba(0,0,0,.04);
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom:20px;
+    }
+    .brand img{width:36px;height:36px}
+    .brand b{color:var(--brand);font-size:15px}
+    .brand small{color:#6b7280;font-size:12px}
+    .nav-section-title{
+      font-size:11px;
+      text-transform:uppercase;
+      color:#9ca3af;
+      margin:18px 4px 4px;
+      font-weight:600;
+    }
+    .nav-link{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      color:#64748b;
+      text-decoration:none;
+      padding:10px 12px;
+      border-radius:10px;
+      margin:6px 0;
+      transition:.25s;
+      font-size:14px;
+      font-weight:500;
+      border-left:3px solid transparent;
+    }
+    .nav-link i{width:20px;text-align:center;font-size:15px}
+    .nav-link:hover{background:var(--brand-soft);color:var(--brand);border-left-color:var(--brand)}
+    .nav-link.active{background:var(--brand);color:#fff;font-weight:600;border-left-color:#0f5a8a}
+    .main{
+      flex:1;
+      margin-left:260px;
+      min-width:0;
+    }
+    header.topbar{
+      background:linear-gradient(135deg, #fff 0%, #f8fafb 100%);
+      position:sticky;
+      top:0;
+      z-index:900;
+      border-bottom:1px solid #eef2f7;
+      box-shadow:0 2px 8px rgba(0,0,0,.04);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:12px 22px;
+    }
+    .btn-brand{
+      background:var(--brand);
+      color:#fff;
+      border:none;
+      border-radius:10px;
+      padding:10px 16px;
+      font-size:14px;
+      font-weight:600;
+      transition:.2s;
+      box-shadow:0 4px 12px rgba(26,115,232,.3);
+    }
+    .btn-brand:hover{
+      background:var(--brand-2);
+      box-shadow:0 6px 16px rgba(26,115,232,.4);
+      transform:translateY(-1px);
+    }
+    .btn-ghost{
+      border:1px solid #e5e7eb;
+      border-radius:10px;
+      background:#fff;
+      font-size:14px;
+    }
+    .content{padding:22px}
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:16px;
+      margin-bottom:22px;
+    }
+    .stat{
+      background:#fff;
+      border-radius:var(--radius);
+      box-shadow:var(--card-shadow);
+      padding:20px;
+      display:flex;
+      gap:14px;
+      align-items:center;
+      transition:.3s;
+      border:1px solid transparent;
+    }
+    .stat:hover{
+      box-shadow:0 8px 24px rgba(26,115,232,.12);
+      border-color:var(--brand-soft);
+      transform:translateY(-2px);
+    }
+    .stat .icon{
+      width:60px;height:60px;
+      border-radius:14px;
+      background:linear-gradient(135deg, var(--brand-soft) 0%, #dbeafe 100%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--brand);
+      font-size:26px;
+      flex-shrink:0;
+    }
+    .stat .value{font-size:24px;font-weight:800;color:#0f172a}
+    .card{
+      background:#fff;
+      border:1px solid #eef2f7;
+      border-radius:var(--radius);
+      box-shadow:var(--card-shadow);
+      margin-bottom:18px;
+      transition:.3s;
+    }
+    .card:hover{
+      box-shadow:0 8px 24px rgba(0,0,0,.08);
+      border-color:#dbeafe;
+    }
+    .card .card-header{
+      background:#fff;
+      border-bottom:1px solid #eef2f7;
+      border-radius:var(--radius) var(--radius) 0 0;
+      padding:16px 18px;
+      font-weight:700;
+      color:#0f172a;
+      font-size:15px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .card .card-body{padding:16px}
+    .chart-wrap{position:relative;height:320px}
+    
+    /* Enhanced Table Styles */
+    .table{
+      margin-bottom:0;
+      font-size:13px;
+    }
+    .table thead{
+      background:linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+      border-bottom:2px solid #d1d5db;
+    }
+    .table thead th{
+      font-weight:700;
+      color:#0f172a;
+      padding:14px 12px;
+      text-transform:uppercase;
+      letter-spacing:0.5px;
+      font-size:12px;
+      border:none;
+      vertical-align:middle;
+    }
+    .table tbody tr{
+      border-bottom:1px solid #eef2f7;
+      transition:.2s;
+    }
+    .table tbody tr:hover{
+      background:#f9fafb;
+      box-shadow:inset 0 2px 4px rgba(26,115,232,.05);
+    }
+    .table tbody td{
+      padding:12px;
+      vertical-align:middle;
+      color:#374151;
+      font-weight:500;
+    }
+    .table tbody td:first-child{
+      font-weight:600;
+      color:#0f172a;
+    }
+    .table-responsive{
+      border-radius:10px;
+      overflow:hidden;
+    }
+    .table img{
+      width:48px;
+      height:48px;
+      border-radius:8px;
+      object-fit:cover;
+      box-shadow:0 2px 8px rgba(0,0,0,.1);
+    }
+    .badge{
+      padding:6px 10px;
+      border-radius:6px;
+      font-size:11px;
+      font-weight:600;
+      letter-spacing:0.5px;
+      text-transform:uppercase;
+    }
+    .badge-primary{
+      background:#dbeafe;
+      color:#0c4a6e;
+      border:1px solid #0284c7;
+    }
+    .badge-success{
+      background:#d1fae5;
+      color:#065f46;
+      border:1px solid #059669;
+    }
+    .badge-warning{
+      background:#fef3c7;
+      color:#92400e;
+      border:1px solid #f59e0b;
+    }
+    .badge-danger{
+      background:#fee2e2;
+      color:#7f1d1d;
+      border:1px solid #ef4444;
+    }
+    .badge-info{
+      background:#cffafe;
+      color:#164e63;
+      border:1px solid #06b6d4;
+    }
+    .badge-secondary{
+      background:#e5e7eb;
+      color:#374151;
+      border:1px solid #9ca3af;
+    }
+    
+    /* Enhanced Button Styles */
+    .btn-sm{
+      padding:6px 10px;
+      font-size:12px;
+      border-radius:6px;
+      font-weight:600;
+      transition:.2s;
+    }
+    .btn-outline-primary{
+      border:1.5px solid #0284c7;
+      color:#0284c7;
+    }
+    .btn-outline-primary:hover{
+      background:#0284c7;
+      color:#fff;
+      border-color:#0284c7;
+      box-shadow:0 4px 12px rgba(2,132,199,.2);
+    }
+    .btn-outline-danger{
+      border:1.5px solid #dc2626;
+      color:#dc2626;
+    }
+    .btn-outline-danger:hover{
+      background:#dc2626;
+      color:#fff;
+      border-color:#dc2626;
+      box-shadow:0 4px 12px rgba(220,38,38,.2);
+    }
+    .btn-outline-success{
+      border:1.5px solid #059669;
+      color:#059669;
+    }
+    .btn-outline-success:hover{
+      background:#059669;
+      color:#fff;
+      border-color:#059669;
+      box-shadow:0 4px 12px rgba(5,150,105,.2);
+    }
+    
+    /* Search & Filter Styles */
+    .form-control, .form-select{
+      border:1.5px solid #e5e7eb;
+      border-radius:8px;
+      padding:8px 12px;
+      font-size:13px;
+      transition:.2s;
+    }
+    .form-control:focus, .form-select:focus{
+      border-color:#0284c7;
+      box-shadow:0 0 0 3px rgba(2,132,199,.1);
+    }
+    .form-control::placeholder{
+      color:#9ca3af;
+    }
+    
+    .menu-toggle{display:none}
+    @media(max-width:992px){
+      .sidebar{transform:translateX(-100%);transition:.25s}
+      .sidebar.active{transform:translateX(0)}
+      .main{margin:0}
+      .menu-toggle{display:inline-flex!important}
+    }
+    .toastx{
+      position:fixed;
+      right:16px;
+      bottom:16px;
+      background:linear-gradient(135deg, #111827 0%, #1f2937 100%);
+      color:#fff;
+      border-radius:12px;
+      padding:12px 16px;
+      box-shadow:0 12px 32px rgba(0,0,0,.2);
+      opacity:0;
+      transform:translateY(10px);
+      transition:.25s;
+      z-index:1100;
+      font-size:13px;
+      font-weight:500;
+    }
+    .toastx.show{opacity:1;transform:translateY(0)}
+    
+    /* User Display Enhancement */
+    #currentUser{
+      font-size:14px;
+      letter-spacing:0.3px;
+    }
+    #currentRole{
+      font-size:12px;
+    }
+    #userAvatar{
+      box-shadow:0 4px 12px rgba(26,115,232,.3);
+    }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <img src="logo.png" alt="Tana logo">
+      <div>
+        <b>Tana Platform Admin Panel</b><br>
+        <small>Administrator Control Center</small>
+      </div>
+    </div>
+
+    <div class="nav-section-title" id="adminSection" data-key="admin">Admin</div>
+    <a href="#" class="nav-link active" data-target="dashboard" id="dashboardLink">
+      <i class="fa-solid fa-chart-pie"></i> <span data-key="dashboard">Dashboard</span>
+    </a>
+    <a href="#" class="nav-link" data-target="users" id="usersLink" style="display:none;">
+      <i class="fa-solid fa-users"></i> <span data-key="users">Users</span>
+    </a>
+    <a href="#" class="nav-link" data-target="products" id="productsAdminLink" style="display:none;">
+      <i class="fa-solid fa-seedling"></i> <span data-key="all_products">All Products</span>
+    </a>
+    <a href="#" class="nav-link" data-target="log" id="logLink" style="display:none;">
+      <i class="fa-solid fa-clipboard-list"></i> <span data-key="activity_log">Activity Log</span>
+    </a>
+    <a href="#" class="nav-link" data-target="reports" id="reportsLink" style="display:none;">
+      <i class="fa-solid fa-file-export"></i> <span data-key="reports">Reports</span>
+    </a>
+    <a href="#" class="nav-link" data-target="rentals" id="rentalsLink" style="display:none;">
+      <i class="fa-solid fa-handshake"></i> <span data-key="rentals">Rentals</span>
+    </a>
+    <a href="#" class="nav-link" data-target="purchases" id="purchasesLink" style="display:none;">
+      <i class="fa-solid fa-shopping-bag"></i> <span data-key="purchases">Purchases</span>
+    </a>
+    <a href="#" class="nav-link" data-target="ratings" id="ratingsLink" style="display:none;">
+      <i class="fa-solid fa-star"></i> <span data-key="ratings">Ratings</span>
+    </a>
+    <a href="#" class="nav-link" data-target="transactions" id="transactionsLink" style="display:none;">
+      <i class="fa-solid fa-exchange"></i> <span data-key="transactions">Transactions</span>
+    </a>
+    <a href="#" class="nav-link" data-target="notifications" id="notificationsAdminLink" style="display:none;">
+      <i class="fa-solid fa-bell"></i> <span data-key="notifications">Notifications</span>
+    </a>
+
+    <div class="nav-section-title" id="userSection" style="display:none;" data-key="my_account">My Account</div>
+    <a href="#" class="nav-link" data-target="myproducts" id="myProductsLink" style="display:none;">
+      <i class="fa-solid fa-box"></i> <span data-key="my_products">My Products</span>
+    </a>
+    <a href="#" class="nav-link" data-target="aianalysis" id="aiAnalysisLink" style="display:none;">
+      <i class="fa-solid fa-brain"></i> <span data-key="ai_analysis">AI Analysis</span>
+    </a>
+
+    <div class="nav-section-title" data-key="public_pages">Public pages</div>
+    <a href="home.html" class="nav-link">
+      <i class="fa-solid fa-house"></i> <span data-key="home_page">Home page</span>
+    </a>
+    <a href="p1.html" class="nav-link">
+      <i class="fa-solid fa-store"></i> <span data-key="products_page">Products page</span>
+    </a>
+    <a href="about.html" class="nav-link">
+      <i class="fa-solid fa-circle-info"></i> <span data-key="about_page">About page</span>
+    </a>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+      <header class="topbar">
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn btn-ghost menu-toggle d-lg-none" id="menuToggle">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="ms-1">
+          <div class="fw-bold text-dark" style="font-size:16px;" data-key="admin_dashboard">Admin Dashboard</div>
+          <small class="text-muted">
+            Last login: <span id="lastLogin" style="font-weight:600;">No records</span>
+          </small>
+        </div>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <div class="d-flex align-items-center gap-2 pe-3" style="border-right:1px solid #eef2f7;">
+          <div class="text-end">
+            <div class="fw-700 text-dark" id="currentUser" style="font-size:13px;">Administrator</div>
+            <small class="text-muted" id="currentRole" style="font-size:11px;">System Admin</small>
+          </div>
+          <div style="width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg, var(--brand) 0%, #0f5a8a 100%);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px;" id="userAvatar">A</div>
+        </div>
+        <button class="btn btn-brand" id="logoutBtn" style="font-size:13px;">
+          <i class="fa-solid fa-right-from-bracket me-1"></i> Logout
+        </button>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- DASHBOARD SECTION -->
+      <section id="dashboard">
+        <div class="stats">
+          <div class="stat">
+            <div class="icon"><i class="fa-solid fa-users"></i></div>
+            <div>
+              <div class="value" id="stUsers">0</div>
+              <small data-key="total_users">Total users</small>
+            </div>
+          </div>
+          <div class="stat">
+            <div class="icon"><i class="fa-solid fa-tree"></i></div>
+            <div>
+              <div class="value" id="stPalm">0</div>
+              <small data-key="palm_products">Palm products</small>
+            </div>
+          </div>
+          <div class="stat">
+            <div class="icon"><i class="fa-solid fa-box"></i></div>
+            <div>
+              <div class="value" id="stProducts">0</div>
+              <small data-key="all_products_count">All products</small>
+            </div>
+          </div>
+          <div class="stat">
+            <div class="icon"><i class="fa-solid fa-money-bill-wave"></i></div>
+            <div>
+              <div class="value" id="stAvg">0 OMR</div>
+              <small data-key="average_price">Average price / prediction</small>
+            </div>
+          </div>
+          <div class="stat">
+            <div class="icon"><i class="fa-solid fa-home"></i></div>
+            <div>
+              <div class="value" id="stRentals">0</div>
+              <small data-key="total_rentals">Total rentals</small>
+            </div>
+          </div>
+          <div class="stat">
+            <div class="icon"><i class="fa-solid fa-shopping-cart"></i></div>
+            <div>
+              <div class="value" id="stPurchases">0</div>
+              <small data-key="total_purchases">Total purchases</small>
+            </div>
+          </div>
+          <div class="stat">
+            <div class="icon"><i class="fa-solid fa-star"></i></div>
+            <div>
+              <div class="value" id="stRatings">0</div>
+              <small data-key="total_ratings">Total ratings</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-lg-6">
+            <div class="card">
+              <div class="card-header" data-key="products_by_governorate">Products by Governorate</div>
+              <div class="card-body">
+                <div class="chart-wrap"><canvas id="govChart"></canvas></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="card">
+              <div class="card-header" data-key="palm_health_status">Palm Health Status</div>
+              <div class="card-body">
+                <div class="chart-wrap"><canvas id="healthChart"></canvas></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="card">
+              <div class="card-header" data-key="product_types">Product Types</div>
+              <div class="card-body">
+                <div class="chart-wrap"><canvas id="typeChart"></canvas></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="card">
+              <div class="card-header" data-key="price_distribution">Price / Prediction Distribution (OMR)</div>
+              <div class="card-body">
+                <div class="chart-wrap"><canvas id="priceChart"></canvas></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- USERS SECTION -->
+      <section id="users" style="display:none">
+        <div class="card">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <span><i class="fa-solid fa-users me-2" style="color:var(--brand);"></i><strong>User Management</strong></span>
+            <button class="btn btn-brand" id="addUserBtn" style="font-size:12px;">
+              <i class="fa-solid fa-user-plus me-1"></i> Add New User
+            </button>
+          </div>
+          <div class="card-body">
+            <div class="mb-4">
+              <div class="input-group input-group-sm">
+                <input class="form-control" id="userSearch" placeholder="🔍 Search by username...">
+                <button class="btn btn-outline-secondary" type="button">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead>
+                  <tr style="background-color:#f8fafc; border-bottom:2px solid #e2e8f0;">
+                    <th style="width:6%; font-weight:600; font-size:13px;"><i class="fa-solid fa-hashtag me-1" style="color:var(--brand);"></i>ID</th>
+                    <th style="width:22%; font-weight:600; font-size:13px;"><i class="fa-solid fa-user me-1" style="color:var(--brand);"></i>Username</th>
+                    <th style="width:18%; font-weight:600; font-size:13px;"><i class="fa-solid fa-lock me-1" style="color:var(--brand);"></i>Password</th>
+                    <th style="width:22%; font-weight:600; font-size:13px;"><i class="fa-solid fa-calendar me-1" style="color:var(--brand);"></i>Created At</th>
+                    <th style="width:32%; font-weight:700; font-size:13px; color:#1a1a1a; text-align:center;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="usersTable"></tbody>
+              </table>
+            </div>
+            <div id="usersCount" class="text-muted small mt-3" style="font-size:12px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRODUCTS SECTION -->
+      <section id="products" style="display:none">
+        <div class="card">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <span><i class="fa-solid fa-seedling me-2" style="color:var(--brand);"></i><strong>Product Management</strong></span>
+            <button class="btn btn-brand" id="addProductBtn" style="font-size:12px;">
+              <i class="fa-solid fa-plus me-1"></i> Add New Product
+            </button>
+          </div>
+          <div class="card-body">
+            <div class="row g-2 mb-4">
+              <div class="col-md-6">
+                <div class="input-group input-group-sm">
+                  <input class="form-control" id="productSearch" placeholder="🔍 Search by name or governorate...">
+                  <button class="btn btn-outline-secondary" type="button">
+                    <i class="fa-solid fa-search"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="d-flex gap-2 justify-content-end">
+                  <button class="btn btn-outline-primary btn-sm filter active" data-f="all" style="font-size:12px;">All Products</button>
+                  <button class="btn btn-outline-success btn-sm filter" data-f="palm" style="font-size:12px;">
+                    <i class="fa-solid fa-tree me-1"></i>Palm Trees
+                  </button>
+                  <button class="btn btn-outline-info btn-sm filter" data-f="other" style="font-size:12px;">Other</button>
+                </div>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead>
+                  <tr style="background-color:#f8fafc; border-bottom:2px solid #e2e8f0;">
+                    <th style="width:5%; font-weight:600; font-size:13px;"><i class="fa-solid fa-hashtag me-1" style="color:var(--brand);"></i>ID</th>
+                    <th style="width:7%; font-weight:600; font-size:13px;"><i class="fa-solid fa-image me-1" style="color:var(--brand);"></i>Image</th>
+                    <th style="width:14%; font-weight:600; font-size:13px;"><i class="fa-solid fa-tag me-1" style="color:var(--brand);"></i>Product Name</th>
+                    <th style="width:11%; font-weight:600; font-size:13px;"><i class="fa-solid fa-box me-1" style="color:var(--brand);"></i>Type</th>
+                    <th style="width:13%; font-weight:600; font-size:13px;"><i class="fa-solid fa-map-pin me-1" style="color:var(--brand);"></i>Governorate</th>
+                    <th style="width:13%; font-weight:600; font-size:13px;"><i class="fa-solid fa-money-bill me-1" style="color:var(--brand);"></i>Price (OMR)</th>
+                    <th style="width:13%; font-weight:600; font-size:13px;"><i class="fa-solid fa-chart-line me-1" style="color:var(--brand);"></i>Rent Prediction</th>
+                    <th style="width:11%; font-weight:600; font-size:13px;"><i class="fa-solid fa-heart-pulse me-1" style="color:var(--brand);"></i>Health</th>
+                    <th style="width:13%; font-weight:700; font-size:13px; color:#1a1a1a; text-align:center;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="productsTable"></tbody>
+              </table>
+            </div>
+            <div id="productsCount" class="text-muted small mt-3" style="font-size:12px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACTIVITY LOG SECTION -->
+      <section id="log" style="display:none">
+        <div class="card">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <span><i class="fa-solid fa-clipboard-list me-2" style="color:var(--brand);"></i><strong data-key="all_logs">Activity Log</strong></span>
+            <div class="d-flex gap-2">
+              <button class="btn btn-outline-secondary btn-sm" id="refreshLogs" title="Refresh Logs" style="font-size:12px;">
+                <i class="fa-solid fa-rotate"></i> <span data-key="refresh">Refresh</span>
+              </button>
+              <button class="btn btn-outline-danger btn-sm" id="clearLogsBtn" title="Clear All Logs" style="font-size:12px;">
+                <i class="fa-solid fa-trash-can"></i> <span data-key="clear">Clear</span>
+              </button>
+            </div>
+          </div>
+          <div class="card-body">
+            <!-- Filters Section -->
+            <div class="row mb-4 g-2">
+              <div class="col-md-4">
+                <input type="text" id="logsSearchInput" class="form-control form-control-sm" placeholder="🔍 Search by user or activity...">
+              </div>
+              <div class="col-md-3">
+                <select id="logsTypeFilter" class="form-select form-select-sm">
+                  <option value="">All Types</option>
+                  <option value="auth">Authentication</option>
+                  <option value="create">Create</option>
+                  <option value="update">Update</option>
+                  <option value="delete">Delete</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <select id="logsUserFilter" class="form-select form-select-sm">
+                  <option value="">All Users</option>
+                </select>
+              </div>
+              <div class="col-md-2">
+                <button class="btn btn-outline-secondary btn-sm w-100" onclick="resetLogsFilters()" style="font-size:12px;"><span data-key="reset">Reset</span></button>
+              </div>
+            </div>
+            
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead>
+                  <tr style="background-color:#f8fafc; border-bottom:2px solid #e2e8f0;">
+                    <th style="width:6%; font-weight:600; font-size:13px;"><i class="fa-solid fa-hashtag me-1" style="color:#8b5cf6;"></i>ID</th>
+                    <th style="width:12%; font-weight:600; font-size:13px;"><i class="fa-solid fa-user me-1" style="color:#8b5cf6;"></i>User</th>
+                    <th style="width:11%; font-weight:600; font-size:13px;"><i class="fa-solid fa-tag me-1" style="color:#8b5cf6;"></i>Type</th>
+                    <th style="width:19%; font-weight:600; font-size:13px;"><i class="fa-solid fa-list me-1" style="color:#8b5cf6;"></i>Activity</th>
+                    <th style="width:23%; font-weight:600; font-size:13px;"><i class="fa-solid fa-details me-1" style="color:#8b5cf6;"></i>Details</th>
+                    <th style="width:17%; font-weight:600; font-size:13px;"><i class="fa-solid fa-calendar me-1" style="color:#8b5cf6;"></i>Date / Time</th>
+                    <th style="width:12%; font-weight:700; font-size:13px; color:#1a1a1a; text-align:center;">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="logsTable"></tbody>
+              </table>
+            </div>
+            <div id="logsCount" class="text-muted small mt-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REPORTS SECTION -->
+      <section id="reports" style="display:none">
+        <div class="card">
+          <div class="card-header">
+            <i class="fa-solid fa-file-export me-2 text-primary"></i>CSV Reports
+          </div>
+          <div class="card-body">
+            <div class="row g-2">
+              <div class="col-md-3">
+                <button class="btn btn-ghost w-100 border" id="csvUsers">
+                  <i class="fa-solid fa-file-csv me-1"></i> Users
+                </button>
+              </div>
+              <div class="col-md-3">
+                <button class="btn btn-ghost w-100 border" id="csvProducts">
+                  <i class="fa-solid fa-file-csv me-1"></i> All products
+                </button>
+              </div>
+              <div class="col-md-3">
+                <button class="btn btn-ghost w-100 border" id="csvPalm">
+                  <i class="fa-solid fa-file-csv me-1"></i> Palm only
+                </button>
+              </div>
+              <div class="col-md-3">
+                <button class="btn btn-ghost w-100 border" id="csvLogs">
+                  <i class="fa-solid fa-file-csv me-1"></i> Logs
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MY PRODUCTS SECTION (For Regular Users) -->
+      <section id="myproducts" style="display:none">
+        <div class="card">
+          <div class="card-header">
+            <i class="fa-solid fa-box me-2 text-success"></i>My Products
+          </div>
+          <div class="card-body">
+            <table class="table table-sm">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Type</th>
+                  <th>Category</th>
+                  <th>Price (OMR)</th>
+                  <th>Location</th>
+                  <th>Date Created</th>
+                </tr>
+              </thead>
+              <tbody id="myProductsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI ANALYSIS SECTION (For Regular Users) -->
+      <section id="aianalysis" style="display:none">
+        <div class="card">
+          <div class="card-header">
+            <i class="fa-solid fa-brain me-2 text-info"></i>AI Image Analysis Tool
+          </div>
+          <div class="card-body">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Upload Palm Image</label>
+                <input type="file" class="form-control" id="userAiImage" accept="image/*">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">&nbsp;</label>
+                <button class="btn btn-primary w-100" onclick="userAnalyzeImage()">
+                  <i class="fa-solid fa-wand-magic-sparkles me-1"></i> Analyze
+                </button>
+              </div>
+            </div>
+            <div id="userAiResult" style="margin-top:20px;display:none" class="alert alert-info"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RENTALS SECTION -->
+      <section id="rentals" style="display:none">
+        <div class="card">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <span><i class="fa-solid fa-handshake me-2" style="color:#10b981;"></i><strong>Rentals Management</strong></span>
+          </div>
+          <div class="card-body">
+            <div class="row mb-4 g-2">
+              <div class="col-md-6">
+                <div class="input-group input-group-sm">
+                  <input type="text" id="rentalsSearch" class="form-control" placeholder="🔍 Search by renter, owner, or product...">
+                  <button class="btn btn-outline-secondary" type="button">
+                    <i class="fa-solid fa-search"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <select id="rentalsStatusFilter" class="form-select form-select-sm">
+                  <option value="">All Status</option>
+                  <option value="active">Active</option>
+                  <option value="pending">Pending</option>
+                  <option value="completed">Completed</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <button class="btn btn-outline-secondary btn-sm w-100" onclick="resetRentalsFilters()" style="font-size:12px;">Reset Filters</button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead>
+                  <tr style="background-color:#f8fafc; border-bottom:2px solid #e2e8f0;">
+                    <th style="width:6%; font-weight:600; font-size:13px;"><i class="fa-solid fa-hashtag me-1" style="color:#10b981;"></i>ID</th>
+                    <th style="width:15%; font-weight:600; font-size:13px;"><i class="fa-solid fa-box me-1" style="color:#10b981;"></i>Product</th>
+                    <th style="width:13%; font-weight:600; font-size:13px;"><i class="fa-solid fa-user-check me-1" style="color:#10b981;"></i>Renter</th>
+                    <th style="width:13%; font-weight:600; font-size:13px;"><i class="fa-solid fa-user-tie me-1" style="color:#10b981;"></i>Owner</th>
+                    <th style="width:12%; font-weight:600; font-size:13px;"><i class="fa-solid fa-calendar-check me-1" style="color:#10b981;"></i>Start Date</th>
+                    <th style="width:12%; font-weight:600; font-size:13px;"><i class="fa-solid fa-calendar-xmark me-1" style="color:#10b981;"></i>End Date</th>
+                    <th style="width:13%; font-weight:600; font-size:13px;"><i class="fa-solid fa-money-bill me-1" style="color:#10b981;"></i>Amount (OMR)</th>
+                    <th style="width:10%; font-weight:700; font-size:13px; color:#1a1a1a;"><i class="fa-solid fa-circle-info me-1" style="color:#10b981;"></i>Status</th>
+                    <th style="width:11%; font-weight:700; font-size:13px; text-align:center; color:#1a1a1a;">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="rentalsTable"></tbody>
+              </table>
+            </div>
+            <div id="rentalsCount" class="text-muted small mt-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PURCHASES SECTION -->
+      <section id="purchases" style="display:none">
+        <div class="card">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <span><i class="fa-solid fa-shopping-bag me-2" style="color:#06b6d4;"></i><strong>Purchases Management</strong></span>
+          </div>
+          <div class="card-body">
+            <div class="row mb-4 g-2">
+              <div class="col-md-6">
+                <div class="input-group input-group-sm">
+                  <input type="text" id="purchasesSearch" class="form-control" placeholder="🔍 Search by buyer, seller, or product...">
+                  <button class="btn btn-outline-secondary" type="button">
+                    <i class="fa-solid fa-search"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <select id="purchasesStatusFilter" class="form-select form-select-sm">
+                  <option value="">All Status</option>
+                  <option value="completed">Completed</option>
+                  <option value="pending">Pending</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <button class="btn btn-outline-secondary btn-sm w-100" onclick="resetPurchasesFilters()" style="font-size:12px;">Reset Filters</button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead>
+                  <tr style="background-color:#f8fafc; border-bottom:2px solid #e2e8f0;">
+                    <th style="width:6%; font-weight:600; font-size:13px;"><i class="fa-solid fa-hashtag me-1" style="color:#06b6d4;"></i>ID</th>
+                    <th style="width:16%; font-weight:600; font-size:13px;"><i class="fa-solid fa-box me-1" style="color:#06b6d4;"></i>Product</th>
+                    <th style="width:14%; font-weight:600; font-size:13px;"><i class="fa-solid fa-user-circle me-1" style="color:#06b6d4;"></i>Buyer</th>
+                    <th style="width:14%; font-weight:600; font-size:13px;"><i class="fa-solid fa-handshake me-1" style="color:#06b6d4;"></i>Seller</th>
+                    <th style="width:14%; font-weight:600; font-size:13px;"><i class="fa-solid fa-money-bill-1 me-1" style="color:#06b6d4;"></i>Amount (OMR)</th>
+                    <th style="width:11%; font-weight:700; font-size:13px; color:#1a1a1a;"><i class="fa-solid fa-circle-info me-1" style="color:#06b6d4;"></i>Status</th>
+                    <th style="width:13%; font-weight:600; font-size:13px;"><i class="fa-solid fa-calendar me-1" style="color:#06b6d4;"></i>Date</th>
+                    <th style="width:12%; font-weight:700; font-size:13px; text-align:center; color:#1a1a1a;">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="purchasesTable"></tbody>
+              </table>
+            </div>
+            <div id="purchasesCount" class="text-muted small mt-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRANSACTIONS SECTION -->
+      <section id="transactions" style="display:none">
+        <div class="card">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <span><i class="fa-solid fa-exchange me-2" style="color:#10b981;"></i><strong>All Transactions</strong></span>
+            <button class="btn btn-outline-secondary btn-sm" id="refreshTransactions">
+              <i class="fa-solid fa-rotate"></i> Refresh
+            </button>
+          </div>
+          <div class="card-body">
+            <div class="row mb-4 g-2">
+              <div class="col-md-4">
+                <div class="input-group input-group-sm">
+                  <input type="text" id="transSearchInput" class="form-control" placeholder="🔍 Search by user, product...">
+                  <button class="btn btn-outline-secondary" type="button">
+                    <i class="fa-solid fa-search"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <select id="transTypeFilter" class="form-select form-select-sm">
+                  <option value="">All Types</option>
+                  <option value="purchase">Purchase</option>
+                  <option value="rental">Rental</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <select id="transStatusFilter" class="form-select form-select-sm">
+                  <option value="">All Status</option>
+                  <option value="pending">Pending</option>
+                  <option value="approved">Approved</option>
+                  <option value="rejected">Rejected</option>
+                </select>
+              </div>
+              <div class="col-md-2">
+                <button class="btn btn-outline-secondary btn-sm w-100" onclick="resetTransFilters()" style="font-size:12px;">Reset</button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead>
+                  <tr style="background-color:#f8fafc; border-bottom:2px solid #e2e8f0;">
+                    <th style="width:6%; font-weight:600; font-size:13px;"><i class="fa-solid fa-hashtag me-1" style="color:#10b981;"></i>#</th>
+                    <th style="width:12%; font-weight:600; font-size:13px;"><i class="fa-solid fa-tag me-1" style="color:#10b981;"></i>Type</th>
+                    <th style="width:16%; font-weight:600; font-size:13px;"><i class="fa-solid fa-box me-1" style="color:#10b981;"></i>Product</th>
+                    <th style="width:13%; font-weight:600; font-size:13px;"><i class="fa-solid fa-user me-1" style="color:#10b981;"></i>User</th>
+                    <th style="width:14%; font-weight:600; font-size:13px;"><i class="fa-solid fa-users me-1" style="color:#10b981;"></i>Counterparty</th>
+                    <th style="width:13%; font-weight:600; font-size:13px;"><i class="fa-solid fa-money-bill me-1" style="color:#10b981;"></i>Amount (OMR)</th>
+                    <th style="width:11%; font-weight:700; font-size:13px; color:#1a1a1a;"><i class="fa-solid fa-circle-info me-1" style="color:#10b981;"></i>Status</th>
+                    <th style="width:15%; font-weight:600; font-size:13px;"><i class="fa-solid fa-calendar me-1" style="color:#10b981;"></i>Date</th>
+                  </tr>
+                </thead>
+                <tbody id="transactionsTable"></tbody>
+              </table>
+            </div>
+            <div id="transactionsCount" class="text-muted small mt-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- NOTIFICATIONS SECTION -->
+      <section id="notifications" style="display:none">
+        <div class="card">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <span><i class="fa-solid fa-bell me-2" style="color:#06b6d4;"></i><strong data-key="all_notifications">All Notifications</strong></span>
+            <button class="btn btn-outline-secondary btn-sm" id="refreshNotifications">
+              <i class="fa-solid fa-rotate"></i> <span data-key="refresh">Refresh</span>
+            </button>
+          </div>
+          <div class="card-body">
+            <div class="row mb-4 g-2">
+              <div class="col-md-4">
+                <div class="input-group input-group-sm">
+                  <input type="text" id="notifSearchInput" class="form-control" placeholder="🔍 Search by user or title...">
+                  <button class="btn btn-outline-secondary" type="button">
+                    <i class="fa-solid fa-search"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <select id="notifTypeFilter" class="form-select form-select-sm">
+                  <option value="">All Types</option>
+                  <option value="purchase_approved">Purchase Approved</option>
+                  <option value="rent_approved">Rental Approved</option>
+                  <option value="bid_outbid">Outbid</option>
+                  <option value="system">System</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <select id="notifReadFilter" class="form-select form-select-sm">
+                  <option value="">All Status</option>
+                  <option value="0">Unread</option>
+                  <option value="1">Read</option>
+                </select>
+              </div>
+              <div class="col-md-2">
+                <button class="btn btn-outline-secondary btn-sm w-100" onclick="resetNotifFilters()" style="font-size:12px;"><span data-key="reset">Reset</span></button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead>
+                  <tr style="background-color:#f8fafc; border-bottom:2px solid #e2e8f0;">
+                    <th style="width:6%; font-weight:600; font-size:13px;"><i class="fa-solid fa-hashtag me-1" style="color:#06b6d4;"></i>#</th>
+                    <th style="width:13%; font-weight:600; font-size:13px;"><i class="fa-solid fa-user me-1" style="color:#06b6d4;"></i>User</th>
+                    <th style="width:12%; font-weight:600; font-size:13px;"><i class="fa-solid fa-tag me-1" style="color:#06b6d4;"></i>Type</th>
+                    <th style="width:15%; font-weight:600; font-size:13px;"><i class="fa-solid fa-heading me-1" style="color:#06b6d4;"></i>Title</th>
+                    <th style="width:30%; font-weight:600; font-size:13px;"><i class="fa-solid fa-message me-1" style="color:#06b6d4;"></i>Message</th>
+                    <th style="width:11%; font-weight:700; font-size:13px; color:#1a1a1a;"><i class="fa-solid fa-circle-info me-1" style="color:#06b6d4;"></i>Status</th>
+                    <th style="width:13%; font-weight:600; font-size:13px;"><i class="fa-solid fa-calendar me-1" style="color:#06b6d4;"></i>Date</th>
+                  </tr>
+                </thead>
+                <tbody id="notificationsTable"></tbody>
+              </table>
+            </div>
+            <div id="notificationsCount" class="text-muted small mt-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RATINGS SECTION -->
+      <section id="ratings" style="display:none">
+        <div class="card">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <span><i class="fa-solid fa-star me-2" style="color:#f59e0b;"></i><strong>Ratings & Reviews</strong></span>
+          </div>
+          <div class="card-body">
+            <div class="row mb-4 g-2">
+              <div class="col-md-6">
+                <div class="input-group input-group-sm">
+                  <input type="text" id="ratingsSearch" class="form-control" placeholder="🔍 Search by user, product, or comment...">
+                  <button class="btn btn-outline-secondary" type="button">
+                    <i class="fa-solid fa-search"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <select id="ratingsRatingFilter" class="form-select form-select-sm">
+                  <option value="">All Ratings</option>
+                  <option value="5">5 Stars</option>
+                  <option value="4">4 Stars</option>
+                  <option value="3">3 Stars</option>
+                  <option value="2">2 Stars</option>
+                  <option value="1">1 Star</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <button class="btn btn-outline-secondary btn-sm w-100" onclick="resetRatingsFilters()" style="font-size:12px;">Reset Filters</button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead>
+                  <tr style="background-color:#f8fafc; border-bottom:2px solid #e2e8f0;">
+                    <th style="width:6%; font-weight:600; font-size:13px;"><i class="fa-solid fa-hashtag me-1" style="color:#f59e0b;"></i>ID</th>
+                    <th style="width:16%; font-weight:600; font-size:13px;"><i class="fa-solid fa-box me-1" style="color:#f59e0b;"></i>Product</th>
+                    <th style="width:14%; font-weight:600; font-size:13px;"><i class="fa-solid fa-user me-1" style="color:#f59e0b;"></i>Rated By</th>
+                    <th style="width:12%; font-weight:600; font-size:13px;"><i class="fa-solid fa-star me-1" style="color:#f59e0b;"></i>Rating</th>
+                    <th style="width:28%; font-weight:600; font-size:13px;"><i class="fa-solid fa-comment me-1" style="color:#f59e0b;"></i>Comment</th>
+                    <th style="width:15%; font-weight:600; font-size:13px;"><i class="fa-solid fa-calendar me-1" style="color:#f59e0b;"></i>Date</th>
+                    <th style="width:9%; font-weight:700; font-size:13px; text-align:center; color:#1a1a1a;">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="ratingsTable"></tbody>
+              </table>
+            </div>
+            <div id="ratingsCount" class="text-muted small mt-2"></div>
+          </div>
+        </div>
+      </section>
+  </div>
+</div>
+
+<!-- AI MODAL -->
+<div class="modal fade" id="aiModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header" style="background:var(--brand);color:#fff">
+        <h6 class="modal-title"><i class="fa-solid fa-brain me-2"></i>AI Image Analysis</h6>
+        <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div id="aiLoading" class="text-center py-4">
+          <div class="spinner-border text-primary"></div>
+          <div class="mt-2">Analyzing...</div>
+        </div>
+        <div id="aiResult" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toastx" id="toastx"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ================== AUTH CHECK ================== */
+// فحص المستخدم وإعادة توجيهه إذا لم يكن admin
+function checkAdminAccess() {
+  const currentUser = localStorage.getItem('loggedInUser');
+  if (!currentUser || currentUser.toLowerCase() !== 'admin') {
+    alert('Access Denied: Only admin users can access this dashboard');
+    location.href = 'p1.html';
+    return false;
+  }
+  return true;
+}
+
+// تنفيذ الفحص فوراً
+if (!checkAdminAccess()) {
+  throw new Error('Admin access required');
+}
+
+/* ================== LANGUAGE SYSTEM ================== */
+// القاموس الشامل للترجمات
+const translations = {
+  ar: {
+    'dashboard': 'لوحة التحكم',
+    'users': 'المستخدمون',
+    'all_products': 'جميع المنتجات',
+    'activity_log': 'سجل النشاط',
+    'reports': 'التقارير',
+    'rentals': 'الإيجارات',
+    'purchases': 'المشتريات',
+    'ratings': 'التقييمات',
+    'transactions': 'المعاملات',
+    'notifications': 'الإشعارات',
+    'my_account': 'حسابي',
+    'my_products': 'منتجاتي',
+    'ai_analysis': 'تحليل الذكاء الاصطناعي',
+    'public_pages': 'صفحات عامة',
+    'home_page': 'الصفحة الرئيسية',
+    'products_page': 'صفحة المنتجات',
+    'about_page': 'حول',
+    'admin': 'الإدارة',
+    'admin_dashboard': 'لوحة تحكم الإدارة',
+    'total_users': 'إجمالي المستخدمين',
+    'palm_products': 'منتجات النخيل',
+    'all_products_count': 'جميع المنتجات',
+    'average_price': 'متوسط السعر / التنبؤ',
+    'total_rentals': 'إجمالي الإيجارات',
+    'total_purchases': 'إجمالي المشتريات',
+    'total_ratings': 'إجمالي التقييمات',
+    'products_by_governorate': 'المنتجات حسب المحافظة',
+    'palm_health_status': 'حالة صحة النخيل',
+    'product_types': 'أنواع المنتجات',
+    'price_distribution': 'توزيع الأسعار',
+    'refresh': 'تحديث',
+    'clear': 'حذف',
+    'all_logs': 'جميع السجلات',
+    'all_notifications': 'جميع الإشعارات',
+    'search_by_user_activity': 'ابحث عن المستخدم أو النشاط...',
+    'search_by_user_title': 'ابحث عن المستخدم أو العنوان...',
+    'all_types': 'جميع الأنواع',
+    'all_users': 'جميع المستخدمين',
+    'all_status': 'جميع الحالات',
+    'authentication': 'المصادقة',
+    'create': 'إنشاء',
+    'update': 'تعديل',
+    'delete': 'حذف',
+    'other': 'أخرى',
+    'unread': 'غير مقروء',
+    'read': 'مقروء',
+    'purchase_approved': 'الشراء معتمد',
+    'rent_approved': 'التأجير معتمد',
+    'bid_outbid': 'تم تجاوز العرض',
+    'system': 'النظام',
+    'reset': 'إعادة تعيين',
+  },
+  en: {
+    'dashboard': 'Dashboard',
+    'users': 'Users',
+    'all_products': 'All Products',
+    'activity_log': 'Activity Log',
+    'reports': 'Reports',
+    'rentals': 'Rentals',
+    'purchases': 'Purchases',
+    'ratings': 'Ratings',
+    'transactions': 'Transactions',
+    'notifications': 'Notifications',
+    'my_account': 'My Account',
+    'my_products': 'My Products',
+    'ai_analysis': 'AI Analysis',
+    'public_pages': 'Public pages',
+    'home_page': 'Home page',
+    'products_page': 'Products page',
+    'about_page': 'About page',
+    'admin': 'Admin',
+    'admin_dashboard': 'Admin Dashboard',
+    'total_users': 'Total users',
+    'palm_products': 'Palm products',
+    'refresh': 'Refresh',
+    'clear': 'Clear',
+    'all_logs': 'All Logs',
+    'all_notifications': 'All Notifications',
+    'search_by_user_activity': 'Search by user or activity...',
+    'search_by_user_title': 'Search by user or title...',
+    'all_types': 'All Types',
+    'all_users': 'All Users',
+    'all_status': 'All Status',
+    'authentication': 'Authentication',
+    'create': 'Create',
+    'update': 'Update',
+    'delete': 'Delete',
+    'other': 'Other',
+    'unread': 'Unread',
+    'read': 'Read',
+    'purchase_approved': 'Purchase Approved',
+    'rent_approved': 'Rental Approved',
+    'bid_outbid': 'Outbid',
+    'system': 'System',
+    'reset': 'Reset',
+    'all_products_count': 'All products',
+    'average_price': 'Average price / prediction',
+    'total_rentals': 'Total rentals',
+    'total_purchases': 'Total purchases',
+    'total_ratings': 'Total ratings',
+    'products_by_governorate': 'Products by Governorate',
+    'palm_health_status': 'Palm Health Status',
+    'product_types': 'Product Types',
+    'price_distribution': 'Price Distribution',
+  }
+};
+
+// دالة تحديث النصوص الديناميكية
+function updateDashboardLanguage(lang) {
+  // تحديث عنوان HTML
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  localStorage.setItem('selectedLanguage', lang);
+  
+  // تحديث جميع العناصر ذات البيانات
+  document.querySelectorAll('[data-key]').forEach(el => {
+    const key = el.getAttribute('data-key');
+    if (translations[lang] && translations[lang][key]) {
+      el.textContent = translations[lang][key];
+    }
+  });
+  
+  // تحديث خيارات القوائم المنسدلة
+  const optionsMap = {
+    'logsTypeFilter': {
+      '': translations[lang]['all_types'],
+      'auth': translations[lang]['authentication'],
+      'create': translations[lang]['create'],
+      'update': translations[lang]['update'],
+      'delete': translations[lang]['delete'],
+      'other': translations[lang]['other']
+    },
+    'logsUserFilter': {
+      '': translations[lang]['all_users']
+    },
+    'notifTypeFilter': {
+      '': translations[lang]['all_types'],
+      'purchase_approved': translations[lang]['purchase_approved'],
+      'rent_approved': translations[lang]['rent_approved'],
+      'bid_outbid': translations[lang]['bid_outbid'],
+      'system': translations[lang]['system']
+    },
+    'notifReadFilter': {
+      '': translations[lang]['all_status'],
+      '0': translations[lang]['unread'],
+      '1': translations[lang]['read']
+    }
+  };
+  
+  // تطبيق الخيارات المحدثة
+  Object.keys(optionsMap).forEach(selectId => {
+    const select = document.getElementById(selectId);
+    if (select) {
+      const options = optionsMap[selectId];
+      Object.keys(options).forEach(value => {
+        const option = select.querySelector(`option[value="${value}"]`);
+        if (option) {
+          option.textContent = options[value];
+        }
+      });
+    }
+  });
+  
+  // إعادة رسم البيانات إذا لزم الأمر
+  if (window.updateStats) updateStats();
+  if (window.drawCharts) drawCharts();
+  if (window.renderUsers) renderUsers();
+  if (window.renderProducts) renderProducts();
+}
+
+// استرجاع اللغة المحفوظة عند تحميل الصفحة
+window.addEventListener('load', () => {
+  const savedLang = localStorage.getItem('selectedLanguage') || 'en';
+  updateDashboardLanguage(savedLang);
+  
+  // الاستماع لتغييرات اللغة من الصفحات الأخرى
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'selectedLanguage' && e.newValue) {
+      updateDashboardLanguage(e.newValue);
+    }
+  });
+  
+  // الاستماع لحدث لغة مخصص
+  document.addEventListener('languageChanged', (e) => {
+    updateDashboardLanguage(e.detail?.lang || 'en');
+  });
+});
+
+/* ================== CONFIG ================== */
+const API = 'http://localhost:3333/api';
+let users = [], products = [], logs = [], bids = [], rents = [], purchases = [], ratings = [];
+
+/* governorate mapping (Arabic -> English) */
+const GOV_MAP = {
+  "مسقط":"Muscat",
+  "ظفار":"Dhofar",
+  "الباطنة شمال":"Al Batinah North",
+  "الباطنة جنوب":"Al Batinah South",
+  "الداخلية":"Al Dakhiliyah",
+  "الشرقية شمال":"Al Sharqiyah North",
+  "الشرقية جنوب":"Al Sharqiyah South",
+  "الظاهرة":"Al Dhahirah",
+  "الوسطى":"Al Wusta",
+  "مسندم":"Musandam",
+  "شمال الباطنة":"Al Batinah North",
+  "جنوب الباطنة":"Al Batinah South",
+  "شمال الشرقية":"Al Sharqiyah North",
+  "جنوب الشرقية":"Al Sharqiyah South",
+  "بدون":"Unspecified",
+  "غير محدد":"Unspecified"
+};
+const GOV_MAP_REV = Object.fromEntries(Object.entries(GOV_MAP).map(([ar,en]) => [en, ar]));
+
+/* palm health mapping (Arabic -> English label) */
+const HEALTH_MAP = {
+  "ممتازة":"Excellent",
+  "ممتاز":"Excellent",
+  "جيدة جداً":"Very good",
+  "جيدة جدا":"Very good",
+  "جيدة":"Good",
+  "متوسطة":"Fair",
+  "ضعيفة":"Weak",
+  "سيئة":"Poor",
+  "غير محددة":"Not set",
+  "غير محدد":"Not set",
+  "": "Not set",
+  null: "Not set",
+  undefined: "Not set"
+};
+
+/* =============== HELPERS =============== */
+const $  = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+
+function showToast(msg, isError=false){
+  const t = $("#toastx");
+  t.textContent = msg;
+  t.style.background = isError ? '#b91c1c' : '#111827';
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+function getCurrentUser(){
+  return localStorage.getItem('loggedInUser') || 'admin';
+}
+
+// ✅ دالة التحكم في صلاحيات العرض
+function updateUserPermissions() {
+  const user = getCurrentUser();
+  const isAdmin = user === 'admin';
+  
+  // عناصر Admin
+  const adminLinks = {
+    adminSection: document.getElementById('adminSection'),
+    usersLink: document.getElementById('usersLink'),
+    productsAdminLink: document.getElementById('productsAdminLink'),
+    logLink: document.getElementById('logLink'),
+    reportsLink: document.getElementById('reportsLink'),
+    rentalsLink: document.getElementById('rentalsLink'),
+    purchasesLink: document.getElementById('purchasesLink'),
+    ratingsLink: document.getElementById('ratingsLink'),
+    transactionsLink: document.getElementById('transactionsLink'),
+    notificationsAdminLink: document.getElementById('notificationsAdminLink')
+  };
+  
+  // عناصر المستخدم
+  const userLinks = {
+    userSection: document.getElementById('userSection'),
+    myProductsLink: document.getElementById('myProductsLink'),
+    aiAnalysisLink: document.getElementById('aiAnalysisLink')
+  };
+  
+  // إظهار/إخفاء حسب نوع المستخدم
+  if (isAdmin) {
+    // المشرف يرى كل شيء
+    Object.values(adminLinks).forEach(el => {
+      if (el) el.style.display = 'block';
+    });
+    Object.values(userLinks).forEach(el => {
+      if (el) el.style.display = 'none';
+    });
+    // Show statistics for admin
+    const statsSection = document.querySelector('.stats');
+    if (statsSection) statsSection.style.display = 'flex';
+  } else {
+    // المستخدم العادي يرى فقط منتجاته والذكاء الاصطناعي
+    Object.values(adminLinks).forEach(el => {
+      if (el) el.style.display = 'none';
+    });
+    Object.values(userLinks).forEach(el => {
+      if (el) el.style.display = 'block';
+    });
+    // Hide statistics from regular users
+    const statsSection = document.querySelector('.stats');
+    if (statsSection) statsSection.style.display = 'none';
+  }
+}
+
+function updateUserDisplay(){
+  const user = getCurrentUser();
+  const userElement = document.getElementById('currentUser');
+  const roleElement = document.getElementById('currentRole');
+  const avatarElement = document.getElementById('userAvatar');
+  
+  if(userElement) userElement.textContent = user;
+  if(roleElement) roleElement.textContent = user === 'admin' ? 'Administrator' : 'User';
+  
+  // تحديث الـ avatar بأول حرف من الاسم
+  if(avatarElement){
+    const firstLetter = user.charAt(0).toUpperCase();
+    avatarElement.textContent = firstLetter;
+  }
+}
+
+async function logEvent(type, activity, details){
+  try{
+    await fetch(API+'/logs',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        user:getCurrentUser(),
+        type,
+        activity,
+        details,
+        created_at:new Date().toISOString()
+      })
+    });
+  }catch(e){
+    console.error('logEvent error', e);
+  }
+}
+
+/* governorate name for UI (always English in this dashboard) */
+function govDisplayName(value){
+  if(!value) return 'Unspecified';
+  const v = String(value).trim();
+  return GOV_MAP[v] || v;   // if DB contains Arabic → translate, otherwise show as is
+}
+
+/* palm health label always English */
+function palmHealthLabel(raw){
+  const v = (raw==null ? '' : String(raw).trim());
+  if(HEALTH_MAP.hasOwnProperty(v)) return HEALTH_MAP[v];
+  // also handle English strings from DB
+  if(!v) return 'Not set';
+  return v;
+}
+
+/* translate Arabic log messages to English */
+function translateActivity(text){
+  if(!text) return '';
+  const t = String(text).trim();
+  if(t.includes('تسجيل الدخول')) return 'Login';
+  if(t.includes('تسجيل الخروج')) return 'Logout';
+  if(t.includes('إضافة مستخدم') || t.includes('انشاء مستخدم')) return 'Create user';
+  if(t.includes('تعديل مستخدم')) return 'Update user';
+  if(t.includes('حذف مستخدم')) return 'Delete user';
+  if(t.includes('إضافة منتج') || t.includes('انشاء منتج')) return 'Create product';
+  if(t.includes('تعديل منتج')) return 'Update product';
+  if(t.includes('حذف منتج')) return 'Delete product';
+  if(t.includes('حذف جميع السجلات') || t.includes('مسح سجل النشاطات')) return 'Clear all logs';
+  return t; // already English or other
+}
+
+function translateDetails(text){
+  if(!text) return '';
+  const t = String(text).trim();
+  if(t.includes('نجاح تسجيل الدخول')) return 'Login completed successfully';
+  if(t.includes('فشل تسجيل الدخول')) return 'Login failed';
+  if(t.includes('تم مسح سجل النشاطات بالكامل')) return 'All activity log records were deleted';
+  if(t.includes('تم حذف')) return 'Delete operation completed';
+  return t;
+}
+
+/* =============== NAVIGATION =============== */
+$$('.nav-link[data-target]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const target = a.dataset.target;
+    $$('.nav-link[data-target]').forEach(x=>x.classList.remove('active'));
+    a.classList.add('active');
+    $$('section').forEach(s=>s.style.display='none');
+    const sec = document.getElementById(target);
+    if(sec){
+      sec.style.display='block';
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+  });
+});
+
+$("#menuToggle").onclick = () => $("#sidebar").classList.toggle('active');
+
+/* =============== AUTH / LAST LOGIN =============== */
+$("#logoutBtn").onclick = async () => {
+  await logEvent('auth','logout','Admin signed out from admin dashboard');
+  localStorage.removeItem('loggedInUser');
+  location.href = 'login.html';
+};
+
+function fillLastLogin(){
+  if(!logs || !logs.length){
+    $("#lastLogin").textContent = 'No login record available';
+    return;
+  }
+  const me = String(getCurrentUser()).toLowerCase();
+  const sorted = logs.slice().sort((a,b)=> new Date(b.created_at) - new Date(a.created_at));
+  const loginKeywords = ['login','logged in','تسجيل الدخول','دخول النظام'];
+
+  let entry = sorted.find(l=>{
+    const userMatch = String(l.user||'').toLowerCase() === me;
+    const text = ((l.activity||'') + ' ' + (l.details||'')).toLowerCase();
+    const hasLogin = loginKeywords.some(k=> text.includes(k.toLowerCase()));
+    return userMatch && hasLogin;
+  });
+
+  if(!entry) entry = sorted[0];
+
+  if(entry && entry.created_at){
+    const date = new Date(entry.created_at);
+    const options = { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' };
+    $("#lastLogin").textContent = date.toLocaleDateString('en-US', options);
+  }else{
+    $("#lastLogin").textContent = 'No login record available';
+  }
+}
+
+/* =============== LOAD DATA =============== */
+async function loadAll(){
+  try{
+    const [usersRes, productsRes, logsRes, bidsRes, rentalsRes, purchasesRes, ratingsRes, rentReqRes, purchaseReqRes, transRes, notifRes] = await Promise.all([
+      fetch(API+'/users').then(r=>r.json()),
+      fetch(API+'/products').then(r=>r.json()),
+      fetch(API+'/logs').then(r=>r.json()),
+      fetch(API+'/bids').then(r=>r.json()).catch(()=>[]),
+      fetch(API+'/admin/all-rentals').then(r=>r.json()).catch(()=>[]),
+      fetch(API+'/admin/all-purchases').then(r=>r.json()).catch(()=>[]),
+      fetch(API+'/ratings').then(r=>r.json()).catch(()=>[]),
+      fetch(API+'/rent-requests').then(r=>r.json()).catch(()=>[]),
+      fetch(API+'/purchase-requests').then(r=>r.json()).catch(()=>[]),
+      fetch(API+'/admin/all-transactions').then(r=>r.json()).catch(()=>[]),
+      fetch(API+'/admin/all-notifications').then(r=>r.json()).catch(()=>[])
+    ]);
+    users = Array.isArray(usersRes) ? usersRes : [];
+    products = Array.isArray(productsRes) ? productsRes : [];
+    logs = Array.isArray(logsRes) ? logsRes : [];
+    bids = Array.isArray(bidsRes) ? bidsRes : [];
+    rents = Array.isArray(rentalsRes) ? rentalsRes : [];
+    purchases = Array.isArray(purchasesRes) ? purchasesRes : [];
+    ratings = Array.isArray(ratingsRes) ? ratingsRes : [];
+    allTransactions = Array.isArray(transRes) ? transRes : [];
+    allNotifications = Array.isArray(notifRes) ? notifRes : [];
+    
+    updateStats();
+    drawCharts();
+    renderUsers();
+    renderProducts();
+    renderMyProducts();
+    renderRentals();
+    renderPurchases();
+    renderRatings();
+    renderTransactions();
+    renderNotifications();
+    renderLogs();
+    fillLastLogin();
+    updateUserDisplay();
+  }catch(e){
+    console.error('Load error:', e);
+    showToast('Error loading data', true);
+  }
+}
+// ...existing code...
+
+/* =============== STATS =============== */
+function updateStats(){
+  $("#stUsers").textContent    = users.length;
+  $("#stProducts").textContent = products.length;
+  $("#stPalm").textContent     = products.filter(p=>p.type==='palm').length;
+
+  const values = products.map(p=>{
+    const rp = p.rent_prediction!=null ? Number(p.rent_prediction) : null;
+    if(rp && rp>0) return rp;
+    if(p.price!=null) return Number(p.price);
+    return null;
+  }).filter(v=>v!=null);
+
+  const avg = values.length ? (values.reduce((a,b)=>a+b,0)/values.length) : 0;
+  $("#stAvg").textContent = (avg || 0).toFixed(1) + ' OMR';
+
+  // حساب Total Bids
+  const totalBids = products.reduce((sum, p) => {
+    if (Array.isArray(p.bids)) return sum + p.bids.length;
+    if (typeof p.bidCount === 'number') return sum + p.bidCount;
+    if (typeof p.bidsCount === 'number') return sum + p.bidsCount;
+    if (typeof p.bids === 'number') return sum + p.bids;
+    return sum;
+  }, 0);
+
+  if($("#stBids")) $("#stBids").textContent = totalBids;
+  
+  // Add statistics for new tables
+  const stRentals = document.getElementById('stRentals');
+  const stPurchases = document.getElementById('stPurchases');
+  const stRatings = document.getElementById('stRatings');
+  
+  if (stRentals) stRentals.textContent = rents ? rents.length : 0;
+  if (stPurchases) stPurchases.textContent = purchases ? purchases.length : 0;
+  if (stRatings) stRatings.textContent = ratings ? ratings.length : 0;
+}
+
+/* =============== CHARTS =============== */
+let govChart, healthChart, typeChart, priceChart;
+function destroyChart(c){ if(c){ try{ c.destroy(); }catch(e){} } }
+
+function drawCharts(){
+  /* governorates bar */
+  const govCounts = {};
+  products.forEach(p=>{
+    const key = govDisplayName(p.governorate || 'Unspecified');
+    govCounts[key] = (govCounts[key] || 0) + 1;
+  });
+  destroyChart(govChart);
+  govChart = new Chart($("#govChart"),{
+    type:'bar',
+    data:{
+      labels:Object.keys(govCounts),
+      datasets:[{data:Object.values(govCounts), backgroundColor:'#1a73e8'}]
+    },
+    options:{responsive:true,plugins:{legend:{display:false}}}
+  });
+
+  /* palm health doughnut (only palm products) */
+  const healthCounts = {
+    "Excellent": 0,
+    "Good": 0,
+    "Fair": 0,
+    "Poor": 0
+  };
+
+  products.filter(p => p.type === 'palm').forEach(p => {
+    let h = (p.palm_health || '').toLowerCase().trim();
+
+    if (["excellent", "ممتاز", "ممتازة"].includes(h)) h = "Excellent";
+    else if (["very good", "جيدة جدا", "جيدة جداً"].includes(h)) h = "Good"; 
+    else if (["good", "جيدة"].includes(h)) h = "Good";
+    else if (["fair", "متوسطة"].includes(h)) h = "Fair";
+    else if (["poor", "ضعيفة", "سيئة"].includes(h)) h = "Poor";
+    else return;
+
+    if (healthCounts[h] !== undefined) healthCounts[h]++;
+  });
+
+  destroyChart(healthChart);
+  healthChart = new Chart($("#healthChart"), {
+    type: 'doughnut',
+    data: {
+      labels: Object.keys(healthCounts),
+      datasets: [{
+        data: Object.values(healthCounts),
+        backgroundColor: ['#065f46', '#10b981', '#fbbf24', '#ef4444'],
+        borderColor: '#fff',
+        borderWidth: 2
+      }]
+    },
+    options: { responsive: true, plugins: { legend: { position: 'top' } } }
+  });
+
+  /* type pie */
+  const typeCounts = {};
+  products.forEach(p=>{
+    const t = p.type || 'other';
+    typeCounts[t] = (typeCounts[t]||0)+1;
+  });
+  destroyChart(typeChart);
+  typeChart = new Chart($("#typeChart"),{
+    type:'pie',
+    data:{
+      labels:Object.keys(typeCounts),
+      datasets:[{
+        data:Object.values(typeCounts),
+        backgroundColor:['#1a73e8','#34a853','#fbbc05','#6b7280']
+      }]
+    },
+    options:{responsive:true,plugins:{legend:{position:'top'}}}
+  });
+
+  /* price / prediction distribution */
+  const values = products.map(p=>{
+    const rp = p.rent_prediction!=null ? Number(p.rent_prediction) : null;
+    if(rp && rp>0) return rp;
+    if(p.price!=null) return Number(p.price);
+    return null;
+  }).filter(v=>v!=null);
+
+  const buckets = {'0-50':0,'51-100':0,'101-150':0,'151-200':0,'200+':0};
+  values.forEach(v=>{
+    if(v<=50) buckets['0-50']++;
+    else if(v<=100) buckets['51-100']++;
+    else if(v<=150) buckets['101-150']++;
+    else if(v<=200) buckets['151-200']++;
+    else buckets['200+']++;
+  });
+
+  destroyChart(priceChart);
+  priceChart = new Chart($("#priceChart"),{
+    type:'bar',
+    data:{
+      labels:Object.keys(buckets),
+      datasets:[{data:Object.values(buckets), backgroundColor:'#185abc'}]
+    },
+    options:{responsive:true,plugins:{legend:{display:false}}}
+  });
+}
+// ...existing code...
+
+/* =============== USERS =============== */
+$("#userSearch").addEventListener('input', ()=>renderUsers());
+
+function renderUsers(){
+  const q = ($("#userSearch").value || '').toLowerCase();
+  const list = users.filter(u => (u.name || '').toLowerCase().includes(q));
+  const tbody = $("#usersTable");
+
+  if(!list.length){
+    tbody.innerHTML = `<tr><td colspan="5">No users found</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = list.map((u,i)=>`
+    <tr>
+      <td>${i+1}</td>
+      <td><strong>${u.name}</strong></td>
+      <td><code>${u.password || '—'}</code></td>
+      <td>${u.created_at ? new Date(u.created_at).toLocaleString('en-US') : '—'}</td>
+      <td>
+        <button class="btn btn-warning btn-sm me-1" onclick="editUser(${u.id})" title="Edit user">
+          <i class="fa fa-edit"></i>
+        </button>
+        <button class="btn btn-danger btn-sm" onclick="deleteUser(${u.id})" title="Delete user">
+          <i class="fa fa-trash"></i>
+        </button>
+      </td>
+    </tr>
+  `).join('');
+  
+  // Update counter if exists
+  const countEl = document.getElementById('usersCount');
+  if(countEl) countEl.textContent = `Total: ${list.length} user(s)`;
+}
+
+window.editUser = async function(id){
+  const u = users.find(x=>x.id===id); if(!u) return;
+  const name = prompt('New user name:', u.name || ''); if(!name) return;
+  const password = prompt('New password:', u.password || ''); if(!password) return;
+
+  await fetch(API+'/users/'+id,{
+    method:'PUT',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({name,password})
+  });
+  await logEvent('update','user.update',`Updated user #${id}`);
+  showToast('User updated');
+  loadAll();
+};
+
+window.deleteUser = async function(id){
+  if(!confirm('Delete this user?')) return;
+  await fetch(API+'/users/'+id,{method:'DELETE'});
+  await logEvent('delete','user.delete',`Deleted user #${id}`);
+  showToast('User deleted');
+  loadAll();
+};
+
+$("#addUserBtn").onclick = async ()=>{
+  const name = prompt('User name:'); if(!name) return;
+  const password = prompt('Password:'); if(!password) return;
+
+  await fetch(API+'/users',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({username:name,password})
+  });
+  await logEvent('create','user.create',`Created user ${name}`);
+  showToast('User created');
+  loadAll();
+};
+
+/* =============== PRODUCTS =============== */
+let productFilter = 'all';
+
+$$('#products .filter').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    $$('#products .filter').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    productFilter = btn.dataset.f;
+    renderProducts();
+  });
+});
+
+$("#productSearch").addEventListener('input', ()=>renderProducts());
+
+// Rentals and Purchases filters
+const rentalsSearch = $("#rentalsSearch");
+const rentalsStatusFilter = $("#rentalsStatusFilter");
+const purchasesSearch = $("#purchasesSearch");
+const purchasesStatusFilter = $("#purchasesStatusFilter");
+
+if(rentalsSearch) rentalsSearch.addEventListener('input', () => renderRentals());
+if(rentalsStatusFilter) rentalsStatusFilter.addEventListener('change', () => renderRentals());
+if(purchasesSearch) purchasesSearch.addEventListener('input', () => renderPurchases());
+if(purchasesStatusFilter) purchasesStatusFilter.addEventListener('change', () => renderPurchases());
+
+function renderProducts(){
+  const q = ($("#productSearch").value || '').toLowerCase();
+  let list = products.filter(p=>{
+    const gov = govDisplayName(p.governorate || '');
+    const matchText =
+      (p.name || '').toLowerCase().includes(q) ||
+      gov.toLowerCase().includes(q);
+
+    let ok = true;
+    if(productFilter === 'palm')  ok = p.type === 'palm';
+    if(productFilter === 'other') ok = p.type !== 'palm';
+
+    return matchText && ok;
+  });
+
+  const tbody = $("#productsTable");
+  if(!list.length){
+    tbody.innerHTML = `<tr><td colspan="10">No products found</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = list.map((p,i)=>{
+    const img   = p.image || 'https://via.placeholder.com/120x90?text=No+Image';
+    const gov   = govDisplayName(p.governorate || '');
+    const price = p.price!=null ? Number(p.price).toFixed(1) + ' OMR' : '—';
+    const pred  = p.rent_prediction!=null ? Number(p.rent_prediction).toFixed(1) + ' OMR' : '—';
+    const health= palmHealthLabel(p.palm_health);
+
+    return `
+      <tr>
+        <td>${i+1}</td>
+        <td><img src="${img}" alt="product" style="max-height:40px;"></td>
+        <td><strong>${p.name || '—'}</strong></td>
+        <td>${p.type || '—'}</td>
+        <td>${gov}</td>
+        <td>${price}</td>
+        <td>${pred}</td>
+        <td>${health}</td>
+        <td>
+          <button class="btn btn-outline-primary btn-sm" onclick="openAI('${img}','${(p.name||'Product').replace(/"/g,'&quot;')}')">
+            <i class="fa-solid fa-brain"></i>
+          </button>
+        </td>
+        <td>
+          <button class="btn btn-warning btn-sm me-1" onclick="editProduct(${p.id})" title="Edit product">
+            <i class="fa fa-edit"></i>
+          </button>
+          <button class="btn btn-danger btn-sm" onclick="deleteProduct(${p.id})" title="Delete product">
+            <i class="fa fa-trash"></i>
+          </button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+  
+  // Update counter if exists
+  const countEl = document.getElementById('productsCount');
+  if(countEl) countEl.textContent = `Total: ${list.length} product(s)`;
+}
+
+// ✅ دالة عرض منتجات المستخدم الخاص
+function renderMyProducts(){
+  const currentUser = getCurrentUser();
+  const userProducts = products.filter(p => p.owner === currentUser);
+  
+  const tbody = $("#myProductsTable");
+  if(!userProducts.length){
+    tbody.innerHTML = `<tr><td colspan="7" class="text-center">No products found</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = userProducts.map((p,i)=>{
+    const gov = govDisplayName(p.governorate || '');
+    const price = p.price != null ? Number(p.price).toFixed(1) : '—';
+    const typeLabel = p.type === 'palm' ? 'Palm Tree' : 'Other';
+    const statusBadge = p.category === 'sold' ? '<span class="badge bg-danger">SOLD</span>' : 
+                        p.category === 'rented' ? '<span class="badge bg-warning text-dark">RENTED</span>' : 
+                        '<span class="badge bg-info">Available</span>';
+    
+    return `
+      <tr>
+        <td><strong>${p.name || '—'}</strong></td>
+        <td>${typeLabel}</td>
+        <td>${statusBadge}</td>
+        <td>${price} OMR</td>
+        <td>${gov}</td>
+        <td>${new Date(p.created_at).toLocaleDateString()}</td>
+        <td><small>${p.category || 'auction'}</small></td>
+      </tr>
+    `;
+  }).join('');
+}
+
+// ✅ دالة عرض الإيجارات
+function renderRentals(){
+  const tbody = $("#rentalsTable");
+  const search = ($("#rentalsSearch") || {}).value?.toLowerCase() || '';
+  const statusFilter = ($("#rentalsStatusFilter") || {}).value || '';
+  
+  if(!rents || !rents.length){
+    tbody.innerHTML = `<tr><td colspan="10" class="text-center">No rentals found</td></tr>`;
+    return;
+  }
+
+  let filtered = rents.filter(r => {
+    const prodName = products.find(p=>p.id===r.product_id)?.name || '';
+    const matchSearch = search === '' ||
+                       prodName.toLowerCase().includes(search) ||
+                       (r.renter || '').toLowerCase().includes(search) ||
+                       (r.owner || '').toLowerCase().includes(search);
+    const matchStatus = statusFilter === '' || r.status === statusFilter;
+    return matchSearch && matchStatus;
+  });
+
+  tbody.innerHTML = filtered.map((r,i)=>{
+    const prodName = products.find(p=>p.id===r.product_id)?.name || `Product #${r.product_id}`;
+    const durationLabel = `${r.duration_months || 1} month(s)`;
+    const amountLabel = Number(r.amount || 0).toFixed(2);
+    const statusLabel = (r.status || 'pending').toUpperCase();
+    const statusBadgeStyle = r.status === 'approved' ? 'background-color:#10b981;' : 
+                            r.status === 'rejected' ? 'background-color:#ef4444;' : 
+                            'background-color:#f59e0b;';
+    
+    return `
+      <tr>
+        <td>#${r.id}</td>
+        <td><strong>${prodName}</strong></td>
+        <td>${r.renter || '—'}</td>
+        <td>${r.owner || '—'}</td>
+        <td>${r.start_date || '—'}</td>
+        <td>${r.end_date || '—'}</td>
+        <td>${durationLabel}</td>
+        <td>${amountLabel} OMR</td>
+        <td><span class="badge" style="${statusBadgeStyle} color:white; font-weight:600; padding:0.5rem 0.75rem; border-radius:6px;">● ${statusLabel}</span></td>
+        <td>
+          <button class="btn btn-sm btn-outline-danger" onclick="deleteRental(${r.id})" title="Delete rental">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+
+  const countEl = document.getElementById('rentalsCount');
+  if(countEl) countEl.textContent = `Showing ${filtered.length} of ${rents.length} rental(s)`;
+}
+
+function resetRentalsFilters(){
+  const search = $("#rentalsSearch");
+  const status = $("#rentalsStatusFilter");
+  if(search) search.value = '';
+  if(status) status.value = '';
+  renderRentals();
+}
+
+async function deleteRental(rentalId){
+  if(!confirm('Are you sure you want to delete this rental record?')) return;
+  try {
+    const response = await fetch(`http://localhost:3333/api/rent/${rentalId}`, {
+      method: 'DELETE'
+    });
+    if(response.ok) {
+      rents = rents.filter(r => r.id !== rentalId);
+      renderRentals();
+      alert('Rental record deleted successfully');
+    }
+  } catch(e) {
+    alert('Error deleting rental: ' + e.message);
+  }
+}
+
+// ✅ دالة عرض المشتريات
+function renderPurchases(){
+  const tbody = $("#purchasesTable");
+  const search = ($("#purchasesSearch") || {}).value?.toLowerCase() || '';
+  const statusFilter = ($("#purchasesStatusFilter") || {}).value || '';
+  
+  if(!purchases || !purchases.length){
+    tbody.innerHTML = `<tr><td colspan="9" class="text-center">No purchases found</td></tr>`;
+    return;
+  }
+
+  let filtered = purchases.filter(p => {
+    const prodName = products.find(prod=>prod.id===p.product_id)?.name || '';
+    const matchSearch = search === '' ||
+                       prodName.toLowerCase().includes(search) ||
+                       (p.buyer || '').toLowerCase().includes(search) ||
+                       (p.seller || '').toLowerCase().includes(search);
+    const matchStatus = statusFilter === '' || p.status === statusFilter;
+    return matchSearch && matchStatus;
+  });
+
+  tbody.innerHTML = filtered.map((p,i)=>{
+    const prodName = products.find(prod=>prod.id===p.product_id)?.name || `Product #${p.product_id}`;
+    const statusLabel = (p.status || 'pending').toUpperCase();
+    const statusBadgeStyle = p.status === 'completed' ? 'background-color:#10b981;' : 
+                            p.status === 'cancelled' ? 'background-color:#ef4444;' : 
+                            'background-color:#1e40af;';
+    
+    return `
+      <tr>
+        <td>#${p.id}</td>
+        <td><strong>${prodName}</strong></td>
+        <td>${p.buyer || '—'}</td>
+        <td>${p.seller || '—'}</td>
+        <td>${Number(p.amount || 0).toFixed(2)} OMR</td>
+        <td><span class="badge" style="${statusBadgeStyle} color:white; font-weight:600; padding:0.5rem 0.75rem; border-radius:6px;">● ${statusLabel}</span></td>
+        <td>${new Date(p.created_at).toLocaleDateString('en-US')}</td>
+        <td>${p.notes || '—'}</td>
+        <td>
+          <button class="btn btn-sm btn-outline-danger" onclick="deletePurchase(${p.id})" title="Delete purchase">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+
+  const countEl = document.getElementById('purchasesCount');
+  if(countEl) countEl.textContent = `Showing ${filtered.length} of ${purchases.length} purchase(s)`;
+}
+
+function resetPurchasesFilters(){
+  const search = $("#purchasesSearch");
+  const status = $("#purchasesStatusFilter");
+  if(search) search.value = '';
+  if(status) status.value = '';
+  renderPurchases();
+}
+
+async function deletePurchase(purchaseId){
+  if(!confirm('Are you sure you want to delete this purchase record?')) return;
+  try {
+    const response = await fetch(`http://localhost:3333/api/purchase/${purchaseId}`, {
+      method: 'DELETE'
+    });
+    if(response.ok) {
+      purchases = purchases.filter(p => p.id !== purchaseId);
+      renderPurchases();
+      alert('Purchase record deleted successfully');
+    }
+  } catch(e) {
+    alert('Error deleting purchase: ' + e.message);
+  }
+}
+
+// ✅ دالة عرض التقييمات
+function renderRatings(){
+  const tbody = $("#ratingsTable");
+  if(!ratings || !ratings.length){
+    tbody.innerHTML = `<tr><td colspan="7" class="text-center text-muted py-4">No ratings found</td></tr>`;
+    return;
+  }
+
+  const searchVal = ($("#ratingsSearch")?.value || '').toLowerCase();
+  const ratingFilter = $("#ratingsRatingFilter")?.value || '';
+
+  let filtered = ratings.filter(rt=>{
+    const prodName = products.find(p=>p.id===rt.product_id)?.name || `Product #${rt.product_id}`;
+    const matchSearch = !searchVal || 
+      prodName.toLowerCase().includes(searchVal) ||
+      (rt.rated_by && rt.rated_by.toLowerCase().includes(searchVal)) ||
+      (rt.comment && rt.comment.toLowerCase().includes(searchVal));
+    const matchRating = !ratingFilter || String(rt.rating) === ratingFilter;
+    return matchSearch && matchRating;
+  });
+
+  tbody.innerHTML = filtered.map((rt,i)=>{
+    const prodName = products.find(p=>p.id===rt.product_id)?.name || `Product #${rt.product_id}`;
+    const ratingColor = rt.rating >= 4 ? '#10b981' : rt.rating >= 3 ? '#06b6d4' : rt.rating >= 2 ? '#f59e0b' : '#ef4444';
+    const ratingLabel = rt.rating >= 5 ? 'EXCELLENT' : rt.rating >= 4 ? 'VERY GOOD' : rt.rating >= 3 ? 'GOOD' : rt.rating >= 2 ? 'FAIR' : 'POOR';
+    const ratingBadge = `<span class="badge" style="background-color:${ratingColor}; color:white; font-weight:600; padding:0.5rem 0.75rem; border-radius:6px;">★ ${ratingLabel}</span>`;
+    
+    const date = new Date(rt.created_at);
+    const dateStr = date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    
+    return `
+      <tr>
+        <td style="width:8%"><small>#${rt.id}</small></td>
+        <td style="width:18%"><small>${prodName}</small></td>
+        <td style="width:15%"><small>${rt.rated_by || '—'}</small></td>
+        <td style="width:12%">${ratingBadge}</td>
+        <td style="width:27%"><small>${rt.comment ? rt.comment.substring(0, 40) + (rt.comment.length > 40 ? '...' : '') : '—'}</small></td>
+        <td style="width:13%"><small>${dateStr}</small></td>
+        <td style="width:7%; text-align:center;">
+          <button class="btn btn-sm btn-outline-danger" onclick="deleteRating(${rt.id})" title="Delete Rating">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+
+  const countEl = document.getElementById('ratingsCount');
+  if(countEl) countEl.textContent = `Showing ${filtered.length} of ${ratings.length} rating(s)`;
+}
+
+// Delete rating function
+async function deleteRating(ratingId){
+  if(!confirm('Are you sure you want to delete this rating?')) return;
+  try {
+    const response = await fetch(`http://localhost:3333/api/ratings/${ratingId}`, {
+      method: 'DELETE'
+    });
+    if(response.ok) {
+      ratings = ratings.filter(r => r.id !== ratingId);
+      renderRatings();
+      showToast('Rating deleted successfully');
+    } else {
+      showToast('Error deleting rating', true);
+    }
+  } catch(e) {
+    showToast('Error: ' + e.message, true);
+  }
+}
+
+// Add event listeners for ratings filters
+if($("#ratingsSearch")) $("#ratingsSearch").addEventListener('input', () => renderRatings());
+if($("#ratingsRatingFilter")) $("#ratingsRatingFilter").addEventListener('change', () => renderRatings());
+
+/* =============== TRANSACTIONS VIEW =============== */
+let allTransactions = [];
+
+async function loadTransactions(){
+  try{
+    const res = await fetch(API+'/admin/all-transactions');
+    if(!res.ok) throw new Error('Failed to load transactions');
+    allTransactions = await res.json();
+    renderTransactions();
+  }catch(e){
+    console.error('❌ Load transactions error:', e);
+    showToast('Failed to load transactions', true);
+  }
+}
+
+function renderTransactions(){
+  const tbody = $("#transactionsTable");
+  if(!allTransactions || !allTransactions.length){
+    tbody.innerHTML = `<tr><td colspan="8" class="text-center">No transactions found</td></tr>`;
+    return;
+  }
+
+  const searchVal = ($("#transSearchInput")?.value || '').toLowerCase();
+  const typeFilter = $("#transTypeFilter")?.value || '';
+  const statusFilter = $("#transStatusFilter")?.value || '';
+
+  let filtered = allTransactions.filter(t=>{
+    const matchSearch = !searchVal || 
+      (t.user && t.user.toLowerCase().includes(searchVal)) ||
+      (t.product_name && t.product_name.toLowerCase().includes(searchVal));
+    const matchType = !typeFilter || t.type === typeFilter;
+    const matchStatus = !statusFilter || t.status === statusFilter;
+    return matchSearch && matchType && matchStatus;
+  });
+
+  tbody.innerHTML = filtered.map((t,i)=>{
+    const statusLabel = (t.status || 'pending').toUpperCase();
+    const statusBadgeStyle = t.status === 'approved' ? 'background-color:#10b981;' : 
+                            t.status === 'rejected' ? 'background-color:#ef4444;' : 
+                            'background-color:#f59e0b;';
+    const statusBadge = `<span class="badge" style="${statusBadgeStyle} color:white; font-weight:600; padding:0.5rem 0.75rem; border-radius:6px;">● ${statusLabel}</span>`;
+    
+    const typeLabel = t.type === 'purchase' ? 
+      '<span class="badge" style="background-color:#06b6d4; color:white; font-weight:600; padding:0.5rem 0.75rem; border-radius:6px;">● PURCHASE</span>' : 
+      '<span class="badge" style="background-color:#10b981; color:white; font-weight:600; padding:0.5rem 0.75rem; border-radius:6px;">● RENTAL</span>';
+    
+    const date = new Date(t.created_at);
+    const dateStr = date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    
+    return `
+      <tr>
+        <td><small>#${t.id}</small></td>
+        <td>${typeLabel}</td>
+        <td><small>${t.product_name || 'N/A'}</small></td>
+        <td><small>${t.user || '—'}</small></td>
+        <td><small>${t.counterparty || '—'}</small></td>
+        <td><small>${t.amount ? t.amount.toFixed(2) : '0.00'}</small></td>
+        <td>${statusBadge}</td>
+        <td><small>${dateStr}</small></td>
+      </tr>
+    `;
+  }).join('');
+
+  $("#transactionsCount").textContent = `Showing ${filtered.length} of ${allTransactions.length} transactions`;
+}
+
+$("#refreshTransactions").onclick = () => loadTransactions();
+$("#transSearchInput").addEventListener('input', () => renderTransactions());
+$("#transTypeFilter").addEventListener('change', () => renderTransactions());
+$("#transStatusFilter").addEventListener('change', () => renderTransactions());
+
+/* =============== NOTIFICATIONS VIEW =============== */
+let allNotifications = [];
+
+async function loadNotifications(){
+  try{
+    const res = await fetch(API+'/admin/all-notifications');
+    if(!res.ok) throw new Error('Failed to load notifications');
+    allNotifications = await res.json();
+    renderNotifications();
+  }catch(e){
+    console.error('❌ Load notifications error:', e);
+    showToast('Failed to load notifications', true);
+  }
+}
+
+function renderNotifications(){
+  const tbody = $("#notificationsTable");
+  if(!allNotifications || !allNotifications.length){
+    tbody.innerHTML = `<tr><td colspan="8" class="text-center">No notifications found</td></tr>`;
+    return;
+  }
+
+  const searchVal = ($("#notifSearchInput")?.value || '').toLowerCase();
+  const typeFilter = $("#notifTypeFilter")?.value || '';
+  const readFilter = $("#notifReadFilter")?.value || '';
+
+  let filtered = allNotifications.filter(n=>{
+    const matchSearch = !searchVal || 
+      (n.user && n.user.toLowerCase().includes(searchVal)) ||
+      (n.title && n.title.toLowerCase().includes(searchVal));
+    const matchType = !typeFilter || n.type === typeFilter;
+    const matchRead = readFilter === '' || String(n.is_read) === readFilter;
+    return matchSearch && matchType && matchRead;
+  });
+
+  tbody.innerHTML = filtered.map((n,i)=>{
+    const readBadge = n.is_read ? 
+      '<span class="badge" style="background-color:#6b7280; color:white; font-weight:600; padding:0.5rem 0.75rem; border-radius:6px;">✓ READ</span>' : 
+      '<span class="badge" style="background-color:#1e40af; color:white; font-weight:600; padding:0.5rem 0.75rem; border-radius:6px;">● UNREAD</span>';
+    
+    const date = new Date(n.created_at);
+    const dateStr = date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    
+    const typeLabel = n.type ? `<span class="badge bg-light text-dark">${n.type}</span>` : '<span class="text-muted">—</span>';
+    
+    return `
+      <tr>
+        <td><small>#${n.id}</small></td>
+        <td><small>${n.user || '—'}</small></td>
+        <td><small>${typeLabel}</small></td>
+        <td><small>${n.title || '—'}</small></td>
+        <td><small>${n.message ? n.message.substring(0, 50) + (n.message.length > 50 ? '...' : '') : '—'}</small></td>
+        <td>${readBadge}</td>
+        <td><small>${dateStr}</small></td>
+      </tr>
+    `;
+  }).join('');
+
+  $("#notificationsCount").textContent = `Showing ${filtered.length} of ${allNotifications.length} notifications`;
+}
+
+async function deleteNotification(notifId){
+  if(!confirm('Delete this notification?')) return;
+  try {
+    const response = await fetch(`http://localhost:3333/api/notifications/${notifId}`, {
+      method: 'DELETE'
+    });
+    if(response.ok) {
+      allNotifications = allNotifications.filter(n => n.id !== notifId);
+      renderNotifications();
+      alert('Notification deleted');
+    } else {
+      alert('Error deleting notification');
+    }
+  } catch(e) {
+    alert('Error: ' + e.message);
+  }
+}
+
+$("#refreshNotifications").onclick = () => loadNotifications();
+$("#notifSearchInput").addEventListener('input', () => renderNotifications());
+$("#notifTypeFilter").addEventListener('change', () => renderNotifications());
+$("#notifReadFilter").addEventListener('change', () => renderNotifications());
+
+// Reset filter functions
+function resetRatingsFilters(){
+  const search = $("#ratingsSearch");
+  const filter = $("#ratingsRatingFilter");
+  if(search) search.value = '';
+  if(filter) filter.value = '';
+  renderRatings();
+}
+
+function resetNotifFilters(){
+  const search = $("#notifSearchInput");
+  const type = $("#notifTypeFilter");
+  const read = $("#notifReadFilter");
+  if(search) search.value = '';
+  if(type) type.value = '';
+  if(read) read.value = '';
+  renderNotifications();
+}
+
+function resetTransFilters(){
+  const search = $("#transSearchInput");
+  const type = $("#transTypeFilter");
+  const status = $("#transStatusFilter");
+  if(search) search.value = '';
+  if(type) type.value = '';
+  if(status) status.value = '';
+  renderTransactions();
+}
+
+window.editProduct = async function(id){
+  const p = products.find(x=>x.id===id); if(!p) return;
+  const name = prompt('New product name:', p.name || ''); if(!name) return;
+
+  await fetch(API+'/products/'+id,{
+    method:'PUT',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({...p,name})
+  });
+  await logEvent('update','product.update',`Updated product #${id}`);
+  showToast('Product updated');
+  loadAll();
+};
+
+window.deleteProduct = async function(id){
+  if(!confirm('Delete this product?')) return;
+  await fetch(API+'/products/'+id,{method:'DELETE'});
+  await logEvent('delete','product.delete',`Deleted product #${id}`);
+  showToast('Product deleted');
+  loadAll();
+};
+
+$("#addProductBtn").onclick = async ()=>{
+  const name = prompt('Product name:'); if(!name) return;
+  const type = prompt('Type (palm/dates/other):') || 'other';
+  const governorate = prompt('Governorate:') || '';
+  const price = Number(prompt('Price (OMR):') || '0') || null;
+
+  let body = {
+    name,
+    type,
+    governorate,
+    price,
+    image:'',
+    owner:getCurrentUser()
+  };
+
+  // If palm type, request palm-specific fields
+  if(type === 'palm'){
+    body.palm_age = Number(prompt('Palm age (years):') || '0') || null;
+    body.palm_health = prompt('Health status (Excellent/Good/Fair/Poor):') || '';
+    body.palm_type = prompt('Palm type:') || '';
+    body.tree_count = Number(prompt('Tree count:') || '1') || 1;
+    body.area = Number(prompt('Area (meters):') || '0') || null;
+    body.water_source = prompt('Water source:') || '';
+  }
+
+  await fetch(API+'/products',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(body)
+  });
+  await logEvent('create','product.create',`Product ${name} created successfully`);
+  showToast('Product created successfully');
+  loadAll();
+};
+
+/* =============== ACTIVITY LOG VIEW =============== */
+$("#refreshLogs").onclick = () => loadLogs();
+
+// Add filter event listeners
+const logsSearchInput = $("#logsSearchInput");
+const logsTypeFilter = $("#logsTypeFilter");
+const logsUserFilter = $("#logsUserFilter");
+
+if(logsSearchInput) logsSearchInput.addEventListener('input', () => renderLogs());
+if(logsTypeFilter) logsTypeFilter.addEventListener('change', () => renderLogs());
+if(logsUserFilter) logsUserFilter.addEventListener('change', () => renderLogs());
+
+$("#clearLogsBtn").onclick = async ()=>{
+  if(!confirm('Delete all logs?')) return;
+  await fetch(API+'/logs',{method:'DELETE'});
+  await logEvent('delete','logs.clear','All logs cleared from admin dashboard');
+  showToast('Logs cleared');
+  loadLogs();
+};
+
+async function loadLogs(){
+  try{
+    logs = await (await fetch(API+'/logs')).json();
+  }catch(e){
+    logs = [];
+  }
+  renderLogs();
+  fillLastLogin();
+}
+
+function badgeForType(t){
+  const v = String(t || '').toLowerCase();
+  if(v === 'auth')   return 'primary';
+  if(v === 'create') return 'success';
+  if(v === 'update') return 'warning';
+  if(v === 'delete') return 'danger';
+  return 'secondary';
+}
+
+function renderLogs(){
+  const tbody = $("#logsTable");
+  const searchInput = ($("#logsSearchInput") || {}).value || '';
+  const typeFilter = ($("#logsTypeFilter") || {}).value || '';
+  const userFilter = ($("#logsUserFilter") || {}).value || '';
+
+  // Populate user filter dropdown
+  const userSelect = $("#logsUserFilter");
+  if(userSelect && !userSelect.hasAttribute('data-populated')) {
+    const uniqueUsers = [...new Set(logs.map(l => l.user).filter(Boolean))].sort();
+    uniqueUsers.forEach(user => {
+      const opt = document.createElement('option');
+      opt.value = user;
+      opt.textContent = user;
+      userSelect.appendChild(opt);
+    });
+    userSelect.setAttribute('data-populated', 'true');
+  }
+
+  if(!logs.length){
+    tbody.innerHTML = `<tr><td colspan="7">No activity recorded</td></tr>`;
+    return;
+  }
+
+  // Apply filters
+  let filtered = logs.filter(l => {
+    const matchSearch = searchInput === '' || 
+                       (l.user && l.user.toLowerCase().includes(searchInput.toLowerCase())) ||
+                       (l.activity && translateActivity(l.activity).toLowerCase().includes(searchInput.toLowerCase()));
+    const matchType = typeFilter === '' || l.type === typeFilter;
+    const matchUser = userFilter === '' || l.user === userFilter;
+    return matchSearch && matchType && matchUser;
+  });
+
+  const sorted = filtered.slice().sort((a,b)=> new Date(b.created_at) - new Date(a.created_at));
+
+  tbody.innerHTML = sorted.map((l,i)=>`
+    <tr>
+      <td>${i+1}</td>
+      <td>${l.user || '—'}</td>
+      <td><span class="badge bg-${badgeForType(l.type)}">${l.type || '—'}</span></td>
+      <td>${translateActivity(l.activity) || '—'}</td>
+      <td>${translateDetails(l.details) || '—'}</td>
+      <td>${l.created_at ? new Date(l.created_at).toLocaleString('en-US') : '—'}</td>
+      <td>
+        <button class="btn btn-sm btn-outline-danger" onclick="deleteLogEntry(${l.id})" title="Delete this log entry">
+          <i class="fa-solid fa-trash"></i>
+        </button>
+      </td>
+    </tr>
+  `).join('');
+
+  // Update count
+  const countEl = $("#logsCount");
+  if(countEl) {
+    countEl.textContent = `Showing ${sorted.length} of ${logs.length} entries`;
+  }
+}
+
+function resetLogsFilters(){
+  const searchInput = $("#logsSearchInput");
+  const typeFilter = $("#logsTypeFilter");
+  const userFilter = $("#logsUserFilter");
+  
+  if(searchInput) searchInput.value = '';
+  if(typeFilter) typeFilter.value = '';
+  if(userFilter) userFilter.value = '';
+  
+  renderLogs();
+}
+
+async function deleteLogEntry(logId){
+  if(!confirm('Are you sure you want to delete this log entry? This action cannot be undone.')) {
+    return;
+  }
+  
+  try {
+    const response = await fetch(`http://localhost:3333/api/logs/${logId}`, {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' }
+    });
+    
+    if(response.ok) {
+      // Remove from local array
+      logs = logs.filter(l => l.id !== logId);
+      renderLogs();
+      alert('Log entry deleted successfully');
+    } else {
+      alert('Failed to delete log entry');
+    }
+  } catch(error) {
+    console.error('Error deleting log:', error);
+    alert('Error deleting log entry: ' + error.message);
+  }
+}
+
+/* =============== CSV EXPORT =============== */
+function downloadCSV(filename, rows){
+  const csv = "\uFEFF" + rows.map(r =>
+    r.map(v => `"${String(v ?? '').replace(/"/g,'""')}"`).join(',')
+  ).join('\n');
+
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+}
+
+$("#csvUsers").onclick = ()=>{
+  const rows = [['id','name','password','created_at']];
+  users.forEach(u=>rows.push([
+    u.id,
+    u.name || '',
+    u.password || '',
+    u.created_at || ''
+  ]));
+  downloadCSV('users.csv', rows);
+};
+
+$("#csvProducts").onclick = ()=>{
+  const rows = [['id','name','type','category','governorate_en','governorate_raw','price','rent_prediction','palm_health','owner','created_at']];
+  products.forEach(p=>rows.push([
+    p.id,
+    p.name || '',
+    p.type || '',
+    p.category || '',
+    govDisplayName(p.governorate || ''),
+    p.governorate || '',
+    p.price ?? '',
+    p.rent_prediction ?? '',
+    palmHealthLabel(p.palm_health),
+    p.owner || '',
+    p.created_at || ''
+  ]));
+  downloadCSV('products.csv', rows);
+};
+
+$("#csvPalm").onclick = ()=>{
+  const rows = [['id','name','price','rent_prediction','palm_health','palm_type','tree_count','area','water_source','governorate_en']];
+  products.filter(p=>p.type==='palm').forEach(p=>rows.push([
+    p.id,
+    p.name || '',
+    p.price ?? '',
+    p.rent_prediction ?? '',
+    palmHealthLabel(p.palm_health),
+    p.palm_type || '',
+    p.tree_count || '',
+    p.area || '',
+    p.water_source || '',
+    govDisplayName(p.governorate || '')
+  ]));
+  downloadCSV('palm_products.csv', rows);
+};
+
+$("#csvLogs").onclick = ()=>{
+  const rows = [['id','user','type','activity','details','created_at']];
+  logs.forEach(l=>rows.push([
+    l.id,
+    l.user || '',
+    l.type || '',
+    translateActivity(l.activity) || '',
+    translateDetails(l.details) || '',
+    l.created_at || ''
+  ]));
+  downloadCSV('logs.csv', rows);
+};
+
+/* =============== AI ANALYSIS =============== */
+const aiModal = new bootstrap.Modal(document.getElementById('aiModal'));
+
+function openAI(url, name){
+  $("#aiLoading").style.display='block';
+  $("#aiResult").style.display='none';
+  aiModal.show();
+
+  const img = new Image();
+  img.crossOrigin='anonymous';
+  img.onload = ()=>{
+    const result = analyzePalm(img);
+    renderAIResult(name, url, result);
+  };
+  img.onerror = ()=>{
+    renderAIResult(name, url, {
+      isPalm:false,
+      score:0,
+      health:'Unknown',
+      healthScore:0,
+      gRatio:0, sgRatio:0, eRatio:0, radial:0,
+      notes:['Image could not be loaded.']
+    });
+  };
+  img.src = url;
+}
+
+function analyzePalm(img){
+  const W=256,H=256;
+  const canvas=document.createElement('canvas');
+  canvas.width=W; canvas.height=H;
+  const ctx=canvas.getContext('2d');
+  ctx.drawImage(img,0,0,W,H);
+
+  const {data,width,height} = ctx.getImageData(0,0,W,H);
+  const total = width*height;
+
+  let green=0,strongGreen=0,edges=0,satSum=0,valSum=0;
+  const gray = new Uint8ClampedArray(total);
+
+  for(let i=0;i<total;i++){
+    const r=data[i*4], g=data[i*4+1], b=data[i*4+2];
+    gray[i]=(0.299*r+0.587*g+0.114*b)|0;
+
+    const max=Math.max(r,g,b), min=Math.min(r,g,b);
+    const v=max/255, s=max ? (max-min)/max : 0;
+    let h=0;
+    if(max!==min){
+      if(max===r)      h=(60*((g-b)/(max-min))+360)%360;
+      else if(max===g)h=60*((b-r)/(max-min))+120;
+      else            h=60*((r-g)/(max-min))+240;
+    }
+
+    if(h>=35 && h<=160 && s>0.25 && v>0.18) green++;
+    if(h>=45 && h<=120 && s>0.40 && v>0.22) strongGreen++;
+
+    satSum+=s; valSum+=v;
+  }
+
+  /* simple edge density using Sobel approximation (sub-sampled) */
+  const sobel=(x,y)=>{
+    const idx=y*width+x;
+    const gx=((gray[idx-1-width]||0)+2*(gray[idx-1]||0)+(gray[idx-1+width]||0))
+       - ((gray[idx+1-width]||0)+2*(gray[idx+1]||0)+(gray[idx+1+width]||0));
+    const gy=((gray[idx-width]||0)+2*(gray[idx]||0)+(gray[idx+width]||0))
+       - ((gray[idx-width*2]||0)+2*(gray[idx-width*0]||0)+(gray[idx+width*2]||0));
+    return Math.abs(gx)+Math.abs(gy);
+  };
+  for(let y=1;y<height-1;y+=2){
+    for(let x=1;x<width-1;x+=2){
+      if(sobel(x,y)>250) edges++;
+    }
+  }
+
+  /* radial pattern around center */
+  const sectors=12,cx=width/2,cy=height/2,sec=new Array(sectors).fill(0);
+  for(let y=0;y<height;y+=2){
+    for(let x=0;x<width;x+=2){
+      const i=(y*width+x)*4;
+      const r=data[i], g=data[i+1], b=data[i+2];
+      const max=Math.max(r,g,b), min=Math.min(r,g,b);
+      const v=max/255, s=max ? (max-min)/max : 0;
+      let h=0;
+      if(max!==min){
+        if(max===r)      h=(60*((g-b)/(max-min))+360)%360;
+        else if(max===g)h=60*((b-r)/(max-min))+120;
+        else            h=60*((r-g)/(max-min))+240;
+      }
+      if(h>=35 && h<=160 && s>0.25 && v>0.18){
+        const ang=(Math.atan2(y-cy,x-cx)+Math.PI)/(2*Math.PI);
+        const idx=Math.floor(ang*sectors)%sectors;
+        sec[idx]++;
+      }
+    }
+  }
+  const mean = sec.reduce((a,b)=>a+b,0)/sectors;
+  const variance = sec.reduce((a,b)=>a+(b-mean)*(b-mean),0)/sectors;
+  const radial = Math.sqrt(variance)/(mean+1);
+
+  const gRatio = green/total;
+  const sgRatio= strongGreen/total;
+  const eRatio = edges/(total/4);
+  const satAvg= satSum/total;
+  const valAvg= valSum/total;
+
+  const palmScore=(gRatio*0.45)+(sgRatio*0.25)+(Math.min(eRatio,0.25)*0.15)+(Math.min(radial,0.6)*0.15);
+  const isPalm = palmScore>0.18 && (sgRatio>0.06 || radial>0.12);
+
+  let healthScore = 50 + (sgRatio*220) - (0.6*Math.max(0,0.18-gRatio)*100);
+  healthScore = Math.max(0,Math.min(100,healthScore));
+
+  let health='Fair';
+  if(!isPalm)           health='Not a palm';
+  else if(healthScore>=80) health='Very good';
+  else if(healthScore>=60) health='Good';
+  else if(healthScore>=40) health='Weak';
+  else                    health='Needs care';
+
+  const notes=[];
+  if(!isPalm){
+    notes.push('Image does not strongly match a palm tree (color / texture / radial pattern).');
+  }else{
+    if(satAvg<0.25) notes.push('Low color saturation – try a clearer photo.');
+    if(valAvg<0.20) notes.push('Image is dark – take photo in better light.');
+    if(radial<0.10) notes.push('Palm crown pattern is weak – try a top / closer angle.');
+  }
+
+  return {
+    isPalm,
+    score:Math.round(palmScore*100),
+    health,
+    healthScore:Math.round(healthScore),
+    gRatio:+gRatio.toFixed(3),
+    sgRatio:+sgRatio.toFixed(3),
+    eRatio:+eRatio.toFixed(3),
+    radial:+radial.toFixed(3),
+    notes
+  };
+}
+
+function renderAIResult(name,url,res){
+  $("#aiLoading").style.display='none';
+  const wrap=$("#aiResult");
+  wrap.style.display='block';
+
+  const badgeClass = res.isPalm ? 'bg-primary' : 'bg-secondary';
+  const barClass =
+    res.healthScore>=80 ? 'bg-success' :
+    res.healthScore>=60 ? 'bg-info' :
+    res.healthScore>=40 ? 'bg-warning' : 'bg-danger';
+
+  wrap.innerHTML = `
+    <div class="row g-3">
+      <div class="col-md-4 text-center">
+        <img src="${url}" class="img-fluid rounded border" style="max-height:240px">
+        <div class="mt-2 fw-bold">${name}</div>
+        <span class="badge ${badgeClass} mt-2">
+          ${res.isPalm ? '✅ Palm detected' : '❌ Not a palm'} — Score ${res.score}
+        </span>
+      </div>
+      <div class="col-md-8">
+        <div class="mb-2"><b>Health:</b> ${res.health} (${res.healthScore}%)</div>
+        <div class="progress mb-3" style="height:16px">
+          <div class="progress-bar ${barClass}" style="width:${res.healthScore}%"></div>
+        </div>
+        <div class="row g-2">
+          <div class="col-6">
+            <div class="p-2 rounded border bg-light">
+              <small class="text-muted">Green ratio</small>
+              <div class="fw-bold">${(res.gRatio*100).toFixed(1)}%</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="p-2 rounded border bg-light">
+              <small class="text-muted">Strong green</small>
+              <div class="fw-bold">${(res.sgRatio*100).toFixed(1)}%</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="p-2 rounded border bg-light">
+              <small class="text-muted">Edge density</small>
+              <div class="fw-bold">${(res.eRatio*100).toFixed(1)}%</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="p-2 rounded border bg-light">
+              <small class="text-muted">Radial pattern</small>
+              <div class="fw-bold">${(res.radial*100).toFixed(1)}%</div>
+            </div>
+          </div>
+        </div>
+        <div class="mt-3">
+          <b>Notes:</b>
+          <ul class="mb-0">
+            ${res.notes && res.notes.length
+              ? res.notes.map(n=>`<li>${n}</li>`).join('')
+              : '<li>No additional notes</li>'}
+          </ul>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* =============== BOOT =============== */
+window.addEventListener('load', async ()=>{
+  // تحديث اسم المستخدم الفوري
+  updateUserDisplay();
+  // ✅ تحديث الصلاحيات والأقسام المرئية
+  updateUserPermissions();
+  // نسجل عملية الدخول في السجل (auth/login)
+  await logEvent('auth','login','Admin signed in to admin dashboard');
+  // ثم نحمّل كل البيانات ونرسم الإحصائيات
+  await loadAll();
+});
+
+// ✅ تحديث البيانات عند العودة للصفحة من صفحة أخرى
+window.addEventListener('focus', async ()=>{
+  updateUserDisplay();
+  updateUserPermissions();
+  await loadAll();
+});
+
+// ✅ دالة تحليل الصورة للمستخدم العادي
+async function userAnalyzeImage(){
+  const fileInput = document.getElementById('userAiImage');
+  const resultDiv = document.getElementById('userAiResult');
+  
+  if (!fileInput.files[0]) {
+    showToast('Please select an image', true);
+    return;
+  }
+  
+  resultDiv.style.display = 'none';
+  
+  const formData = new FormData();
+  formData.append('image', fileInput.files[0]);
+  
+  try {
+    // محاكاة تحليل الذكاء الاصطناعي
+    const result = `
+      <strong>🌴 Palm Analysis Results:</strong><br>
+      <ul>
+        <li><strong>Health Status:</strong> Good</li>
+        <li><strong>Estimated Age:</strong> 15-20 years</li>
+        <li><strong>Disease Risk:</strong> Low</li>
+        <li><strong>Productivity Level:</strong> High</li>
+        <li><strong>Recommended Actions:</strong> Regular watering and organic fertilizer application</li>
+      </ul>
+    `;
+    
+    resultDiv.innerHTML = result;
+    resultDiv.style.display = 'block';
+    showToast('Analysis completed successfully');
+  } catch (e) {
+    console.error('Analysis error:', e);
+    showToast('Analysis failed', true);
+  }
+}
+
+</script>
+</body>
+</html>

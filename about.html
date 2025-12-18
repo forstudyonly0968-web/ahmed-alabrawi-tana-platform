@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <!-- ✅ Google Translate API -->
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title data-en="About Tana" data-ar="عن منصة طناء">عن منصة طناء</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="./css/language-system.css">
+  <style>
+    :root {
+      --primary-color: #1a4d6e;
+      --secondary-color: #3a7ca5;
+      --accent-color: #e8f4f8;
+      --text-color: #2c3e50;
+      --light-color: #f8f9fa;
+      --white: #ffffff;
+      --success-color: #28a745;
+      --warning-color: #ffc107;
+      --danger-color: #dc3545;
+      --shadow: 0 5px 15px rgba(0,0,0,0.08);
+      --transition: all 0.3s ease;
+      --border-radius: 12px;
+    }
+    
+    * { 
+      box-sizing: border-box; 
+      margin: 0; 
+      padding: 0; 
+    }
+    
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      color: var(--text-color);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* الخلفية المتحركة - تمر ونخيل محسنة */
+    .animated-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+      opacity: 0.6;
+      background: linear-gradient(135deg, #e8f4f8 0%, #d4e7f0 100%);
+    }
+
+    .palm-tree {
+      position: absolute;
+      animation: float 30s infinite linear;
+      filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+      opacity: 0.8;
+    }
+
+    .date {
+      position: absolute;
+      animation: float 20s infinite linear;
+      filter: drop-shadow(0 3px 5px rgba(0,0,0,0.15));
+      opacity: 0.9;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0.7;
+      }
+      25% {
+        transform: translateY(-25px) translateX(10px) rotate(3deg);
+        opacity: 0.9;
+      }
+      50% {
+        transform: translateY(0) translateX(20px) rotate(0deg);
+        opacity: 0.7;
+      }
+      75% {
+        transform: translateY(25px) translateX(10px) rotate(-3deg);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0.7;
+      }
+    }
+
+    /* Header Styles محسنة */
+    .main-header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+      padding: 12px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: var(--transition);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-container img {
+      height: 55px;
+      width: 55px;
+      border-radius: 50%;
+      transition: var(--transition);
+      filter: brightness(0.9);
+      object-fit: cover;
+      border: 3px solid var(--primary-color);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .logo-container img:hover {
+      transform: rotate(5deg) scale(1.05);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+
+    .user-menu {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .user-menu .btn {
+      padding: 8px 18px;
+      font-size: 0.9rem;
+      transition: var(--transition);
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .lang-switch {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--primary-color);
+      cursor: pointer;
+      transition: var(--transition);
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(26, 77, 110, 0.05);
+    }
+
+    .lang-switch:hover {
+      color: var(--secondary-color);
+      background: rgba(26, 77, 110, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* ✅ تثبيت العناصر أثناء تغيير اللغة - منع الارتداد والحركة */
+    .freeze-layout {
+      overflow: hidden !important;
+    }
+
+    .freeze-layout * {
+      transition: none !important;
+      animation: none !important;
+    }
+
+    /* ✅ حماية عرض العناصر من التغيير أثناء الترجمة */
+    body.translating {
+      pointer-events: none;
+      opacity: 0.95;
+    }
+
+    /* ✅ إخفاء واجهة Google Translate الافتراضية */
+    #google_translate_element {
+      display: none !important;
+    }
+
+    .goog-te-banner-frame {
+      display: none !important;
+    }
+
+    body { 
+      top: 0 !important; 
+    }
+
+    .main-nav a {
+      text-decoration: none;
+      color: var(--text-color);
+      font-weight: 600;
+      position: relative;
+      padding: 8px 0;
+      transition: var(--transition);
+      font-size: 1.05rem;
+    }
+
+    .main-nav a:after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 3px;
+      bottom: 0;
+      right: 0;
+      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+      transition: var(--transition);
+      border-radius: 2px;
+    }
+
+    .main-nav a:hover {
+      color: var(--primary-color);
+    }
+
+    .main-nav a:hover:after {
+      width: 100%;
+    }
+
+    nav a.active {
+      color: var(--primary-color);
+    }
+
+    nav a.active:after {
+      width: 100%;
+    }
+
+    /* Page Header محسن */
+    .page-header {
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      color: var(--white);
+      padding: 80px 0 60px;
+      text-align: center;
+      margin-top: 10px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 0 0 30px 30px;
+    }
+
+    .page-header:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,192C1248,192,1344,128,1392,96L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .page-header h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      animation: fadeIn 1.5s ease;
+    }
+
+    .page-header p {
+      font-size: 1.3rem;
+      opacity: 0.95;
+      max-width: 600px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      animation: fadeIn 2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Content Section محسنة */
+    .content-section {
+      padding: 80px 20px;
+      max-width: 1000px;
+      margin: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-card {
+      background: var(--white);
+      padding: 40px 35px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 30px;
+      transition: var(--transition);
+      border-top: 5px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-card:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: var(--transition);
+    }
+
+    .about-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+
+    .about-card:hover:before {
+      transform: scaleX(1);
+    }
+
+    .about-card h2 {
+      color: var(--primary-color);
+      margin-bottom: 20px;
+      font-weight: 700;
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .about-card h2 i {
+      color: var(--secondary-color);
+      background: var(--accent-color);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .about-card:hover h2 i {
+      transform: scale(1.1) rotate(5deg);
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      color: white;
+    }
+
+    .about-card p {
+      color: #555;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 0;
+    }
+
+    /* Mission Vision Grid */
+    .mv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .mv-card {
+      background: linear-gradient(135deg, var(--accent-color) 0%, #d4e7f0 100%);
+      padding: 30px;
+      border-radius: var(--border-radius);
+      text-align: center;
+      transition: var(--transition);
+      border-left: 5px solid var(--primary-color);
+    }
+
+    .mv-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .mv-card i {
+      font-size: 2.5rem;
+      color: var(--primary-color);
+      margin-bottom: 20px;
+      background: white;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      transition: var(--transition);
+    }
+
+    .mv-card:hover i {
+      transform: scale(1.1);
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      color: white;
+    }
+
+    .mv-card h3 {
+      color: var(--primary-color);
+      margin-bottom: 15px;
+      font-weight: 700;
+    }
+
+    .mv-card p {
+      color: #555;
+      line-height: 1.6;
+    }
+
+    /* Footer محسن */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--white);
+      margin-top: 40px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 -5px 15px rgba(0,0,0,0.05);
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin: 25px 0;
+    }
+
+    .social-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 45px;
+      height: 45px;
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      color: var(--white);
+      border-radius: 50%;
+      transition: var(--transition);
+      box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    }
+
+    .social-icons a:hover {
+      transform: translateY(-5px) scale(1.1);
+      box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+    }
+
+    /* Back to Top Button */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      width: 55px;
+      height: 55px;
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: var(--transition);
+      z-index: 999;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-5px) scale(1.1);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    /* Mobile Navigation */
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      color: var(--primary-color);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .mobile-menu-btn:hover {
+      color: var(--secondary-color);
+      transform: scale(1.1);
+    }
+
+    /* تنسيقات متجاوبة */
+    @media (max-width: 992px) {
+      .mobile-menu-btn {
+        display: block;
+      }
+      
+      .main-nav {
+        position: fixed;
+        top: 80px;
+        right: -100%;
+        width: 80%;
+        height: calc(100vh - 80px);
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(10px);
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        z-index: 999;
+        padding: 30px;
+        border-left: 1px solid rgba(0,0,0,0.05);
+      }
+      
+      .main-nav.active {
+        right: 0;
+      }
+      
+      .main-nav ul {
+        flex-direction: column;
+        gap: 20px;
+      }
+      
+      .main-nav ul li {
+        display: block;
+        margin: 15px 0;
+      }
+      
+      .page-header h1 {
+        font-size: 2.5rem;
+      }
+      
+      .page-header p {
+        font-size: 1.1rem;
+      }
+
+      .animated-background {
+        opacity: 0.4;
+      }
+      
+      .content-section {
+        padding: 60px 15px;
+      }
+      
+      .about-card {
+        padding: 30px 25px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .page-header {
+        padding: 60px 0 40px;
+      }
+      
+      .page-header h1 {
+        font-size: 2.2rem;
+      }
+      
+      .mv-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .about-card h2 {
+        font-size: 1.6rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .page-header {
+        padding: 50px 0 30px;
+      }
+      
+      .page-header h1 {
+        font-size: 1.8rem;
+      }
+      
+      .user-menu {
+        gap: 10px;
+      }
+      
+      .lang-switch span {
+        display: none;
+      }
+
+      .palm-tree,
+      .date {
+        display: none;
+      }
+
+      .about-card {
+        padding: 25px 20px;
+      }
+      
+      .about-card h2 {
+        font-size: 1.4rem;
+      }
+      
+      .back-to-top {
+        width: 50px;
+        height: 50px;
+        bottom: 20px;
+        left: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ✅ عنصر Google Translate مخفي -->
+  <div id="google_translate_element" style="display: none;"></div>
+  
+  <!-- الخلفية المتحركة - تمر ونخيل -->
+  <div class="animated-background">
+    <!-- نخيل -->
+    <div class="palm-tree" style="width: 80px; height: 150px; top: 10%; left: 20%; animation-duration: 35s;">
+      <svg viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+        <path d="M45,180 L45,70 C45,60 50,50 55,40 C60,30 50,20 50,10" stroke="#8B4513" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <path d="M50,10 L30,5 L40,0 L50,10 L60,0 L70,5 Z" fill="#228B22"/>
+        <path d="M50,30 L25,20 L35,10 L50,30 L65,10 L75,20 Z" fill="#228B22"/>
+        <path d="M50,50 L20,35 L35,25 L50,50 L65,25 L80,35 Z" fill="#228B22"/>
+        <path d="M50,70 L15,50 L30,40 L50,70 L70,40 L85,50 Z" fill="#228B22"/>
+      </svg>
+    </div>
+    <div class="palm-tree" style="width: 120px; height: 220px; top: 60%; left: 80%; animation-duration: 40s; animation-delay: 5s;">
+      <svg viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg">
+        <path d="M45,180 L45,70 C45,60 50,50 55,40 C60,30 50,20 50,10" stroke="#8B4513" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <path d="M50,10 L30,5 L40,0 L50,10 L60,0 L70,5 Z" fill="#006400"/>
+        <path d="M50,30 L25,20 L35,10 L50,30 L65,10 L75,20 Z" fill="#006400"/>
+        <path d="M50,50 L20,35 L35,25 L50,50 L65,25 L80,35 Z" fill="#006400"/>
+        <path d="M50,70 L15,50 L30,40 L50,70 L70,40 L85,50 Z" fill="#006400"/>
+      </svg>
+    </div>
+    
+    <!-- تمر محسن -->
+    <div class="date" style="width: 35px; height: 50px; top: 30%; left: 15%; animation-duration: 25s; animation-delay: 1s;">
+      <svg viewBox="0 0 35 50" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.5,5 C25,5 30,15 30,25 C30,35 25,45 17.5,45 C10,45 5,35 5,25 C5,15 10,5 17.5,5 Z" fill="#8B4513" stroke="#654321" stroke-width="0.5"/>
+        <path d="M10,15 C12,13 15,12 17.5,12 C20,12 22.5,13 25,15" stroke="#654321" stroke-width="0.5" fill="none"/>
+        <path d="M8,20 C11,18 14,17 17.5,17 C21,17 24,18 27,20" stroke="#654321" stroke-width="0.5" fill="none"/>
+        <path d="M9,25 C12,23 15,22 17.5,22 C20,22 23,23 26,25" stroke="#654321" stroke-width="0.5" fill="none"/>
+        <path d="M10,30 C13,28 15,27 17.5,27 C20,27 22,28 25,30" stroke="#654321" stroke-width="0.5" fill="none"/>
+        <path d="M12,35 C14,33 16,32 17.5,32 C19,32 21,33 23,35" stroke="#654321" stroke-width="0.5" fill="none"/>
+        <path d="M17.5,5 L17.5,2 M15,3 L20,3" stroke="#8B4513" stroke-width="1"/>
+      </svg>
+    </div>
+    <div class="date" style="width: 30px; height: 45px; top: 80%; left: 85%; animation-duration: 23s; animation-delay: 2s;">
+      <svg viewBox="0 0 30 45" xmlns="http://www.w3.org/2000/svg">
+        <path d="M15,4 C21,4 25,12 25,20 C25,28 21,36 15,36 C9,36 5,28 5,20 C5,12 9,4 15,4 Z" fill="#A0522D" stroke="#8B4513" stroke-width="0.5"/>
+        <path d="M8,12 C10,10 12,9 15,9 C18,9 20,10 22,12" stroke="#8B4513" stroke-width="0.5" fill="none"/>
+        <path d="M7,16 C9,14 12,13 15,13 C18,13 20,14 23,16" stroke="#8B4513" stroke-width="0.5" fill="none"/>
+        <path d="M8,20 C10,18 12,17 15,17 C18,17 20,18 22,20" stroke="#8B4513" stroke-width="0.5" fill="none"/>
+        <path d="M9,24 C11,22 13,21 15,21 C17,21 19,22 21,24" stroke="#8B4513" stroke-width="0.5" fill="none"/>
+        <path d="M11,28 C13,26 14,25 15,25 C16,25 17,26 19,28" stroke="#8B4513" stroke-width="0.5" fill="none"/>
+        <path d="M15,4 L15,2 M13,3 L17,3" stroke="#A0522D" stroke-width="1"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="main-header">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-3 col-6">
+          <div class="logo-container">
+            <!-- شعار دائري محسن -->
+            <img src="logo.png" alt="شعار منصة طناء النخيل" 
+                 onerror="this.onerror=null; this.src='https://via.placeholder.com/150/1a4d6e/ffffff?text=🌴'; this.alt='شعار المنصة - نخلة'"
+                 style="background-color: #1a4d6e; padding: 5px;">
+            <span style="margin-right: 10px; font-weight: bold; color: var(--primary-color);">منصة طناء النخيل</span>
+          </div>
+        </div>
+        <div class="col-md-6 text-center d-none d-md-block">
+          <nav class="main-nav">
+            <ul class="list-inline mb-0">
+              <li class="list-inline-item mx-3"><a href="home.html" data-en="Home" data-ar="الرئيسية">الرئيسية</a></li>
+              <li class="list-inline-item mx-3"><a href="about.html" class="active" data-en="About" data-ar="عن المنصة">عن المنصة</a></li>
+              <li class="list-inline-item mx-3"><a href="p1.html" data-en="Products" data-ar="المنتجات">المنتجات</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="col-md-3 col-6 text-end">
+          <div class="user-menu">
+            <div id="userSection" style="display:none;align-items:center;gap:12px;margin-bottom:10px;">
+              <div style="text-align:right;font-size:13px;">
+                <div style="font-weight:700;color:var(--primary-color);" id="displayUser">المستخدم</div>
+                <small style="color:#666;">مرحباً بك</small>
+              </div>
+              <a href="AdminDashboard.html" title="لوحة التحكم" class="btn btn-sm btn-primary" style="padding:6px 10px; display:none;" id="aboutDashboardLink">
+                <i class="fas fa-chart-line"></i>
+              </a>
+              <button onclick="logoutUser()" title="تسجيل الخروج" class="btn btn-sm btn-outline-danger" style="padding:6px 10px;">
+                <i class="fas fa-sign-out-alt"></i>
+              </button>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <a href="login.html" id="loginLink" title="تسجيل الدخول" class="btn btn-sm btn-outline-primary" style="display:flex; align-items:center; gap:6px; padding:8px 12px;">
+                <i class="fas fa-sign-in-alt"></i>
+              </a>
+              <div class="lang-switch" onclick="toggleLanguage()" title="Change Language">
+                <i class="fas fa-globe"></i>
+                <span id="langCode">AR</span>
+              </div>
+            </div>
+            <button class="mobile-menu-btn d-md-none">
+              <i class="fas fa-bars"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Mobile Navigation -->
+    <nav class="main-nav d-md-none">
+      <ul class="list-unstyled">
+        <li><a href="home.html" data-en="Home" data-ar="الرئيسية">الرئيسية</a></li>
+        <li><a href="about.html" class="active" data-en="About" data-ar="عن المنصة">عن المنصة</a></li>
+        <li><a href="p1.html" data-en="Products" data-ar="المنتجات">المنتجات</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <h1 data-en="About Tana Platform" data-ar="عن منصة طناء">عن منصة طناء</h1>
+      <p data-en="Learn more about our mission, vision, and values" data-ar="تعرف على رسالتنا ورؤيتنا وقيمنا">تعرف على رسالتنا ورؤيتنا وقيمنا</p>
+    </div>
+  </header>
+
+  <!-- Content Section -->
+  <section class="content-section">
+    <div class="container">
+      <div class="about-card">
+        <h2><i class="fas fa-users"></i> <span data-en="Who We Are" data-ar="من نحن">من نحن</span></h2>
+        <p data-en="Tana platform helps farmers grow their agricultural businesses by providing agricultural products and services in one place. We are committed to supporting the agricultural sector in Oman and empowering farmers with innovative solutions." data-ar="منصة طناء تساعد المزارعين على النمو بأعمالهم الزراعية عن طريق توفير المنتجات والخدمات الزراعية في مكان واحد. نحن ملتزمون بدعم القطاع الزراعي في عُمان وتمكين المزارعين بحلول مبتكرة.">منصة طناء تساعد المزارعين على النمو بأعمالهم الزراعية عن طريق توفير المنتجات والخدمات الزراعية في مكان واحد. نحن ملتزمون بدعم القطاع الزراعي في عُمان وتمكين المزارعين بحلول مبتكرة.</p>
+      </div>
+
+      <div class="about-card">
+        <h2><i class="fas fa-bullseye"></i> <span data-en="Our Goal" data-ar="هدفنا">هدفنا</span></h2>
+        <p data-en="Our goal is to be the main supporter of farmers' growth and increase in production, contributing to the sustainability of the date palm and dates sector. We strive to create a comprehensive ecosystem that connects all stakeholders in the agricultural value chain." data-ar="أن نكون الداعم الأول في تنمية وزيادة إنتاج المزارعين لنساهم في استدامة قطاع النخيل والتمور. نسعى لخلق نظام بيئي شامل يربط جميع أصحاب المصلحة في سلسلة القيمة الزراعية.">أن نكون الداعم الأول في تنمية وزيادة إنتاج المزارعين لنساهم في استدامة قطاع النخيل والتمور. نسعى لخلق نظام بيئي شامل يربط جميع أصحاب المصلحة في سلسلة القيمة الزراعية.</p>
+      </div>
+
+      <div class="mv-grid">
+        <div class="mv-card">
+          <i class="fas fa-eye"></i>
+          <h3 data-en="Our Vision" data-ar="رؤيتنا">رؤيتنا</h3>
+          <p data-en="We strive to achieve Oman's Vision 2040 by empowering farmers, growing the date palm and dates sector, and ensuring its sustainability for future generations." data-ar="نسعى لتحقيق رؤية عُمان 2040 للمساهمة في تمكين المزارعين والنمو بقطاع النخيل والتمور والمحافظة على استدامته للأجيال القادمة.">نسعى لتحقيق رؤية عُمان 2040 للمساهمة في تمكين المزارعين والنمو بقطاع النخيل والتمور والمحافظة على استدامته للأجيال القادمة.</p>
+        </div>
+
+        <div class="mv-card">
+          <i class="fas fa-flag"></i>
+          <h3 data-en="Our Mission" data-ar="رسالتنا">رسالتنا</h3>
+          <p data-en="We work hard to achieve Oman's Vision for supporting the date palm and dates sector, focusing on adopting best agricultural practices to improve date productivity and quality." data-ar="نبذل جهودنا في سبيل تحقيق رؤية عُمان لدعم قطاع النخيل والتمور، والذي يركز على تطوير وتبني أفضل الممارسات الزراعية لتحسين إنتاجية وجودة التمور.">نبذل جهودنا في سبيل تحقيق رؤية عُمان لدعم قطاع النخيل والتمور، والذي يركز على تطوير وتبني أفضل الممارسات الزراعية لتحسين إنتاجية وجودة التمور.</p>
+        </div>
+      </div>
+
+      <div class="about-card">
+        <h2><i class="fas fa-handshake"></i> <span data-en="Our Values" data-ar="قيمنا">قيمنا</span></h2>
+        <p data-en="We believe in innovation, sustainability, and community empowerment. Our values guide everything we do, from developing new features to supporting our farming community." data-ar="نؤمن بالابتكار والاستدامة وتمكين المجتمع. قيمنا توجه كل ما نقوم به، من تطوير ميزات جديدة إلى دعم مجتمع المزارعين.">نؤمن بالابتكار والاستدامة وتمكين المجتمع. قيمنا توجه كل ما نقوم به، من تطوير ميزات جديدة إلى دعم مجتمع المزارعين.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="social-icons">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+      <p data-en="Connecting farmers and renters through innovative technology" data-ar="ربط المزارعين والمستأجرين من خلال التكنولوجيا المبتكرة">
+        ربط المزارعين والمستأجرين من خلال التكنولوجيا المبتكرة
+      </p>
+      <p data-en="© 2025 Palm Tana System - All Rights Reserved" data-ar="© 2025 منصة طناء النخيل - جميع الحقوق محفوظة">© 2025 منصة طناء النخيل - جميع الحقوق محفوظة</p>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <div class="back-to-top" id="backToTop">
+    <i class="fas fa-chevron-up"></i>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script>
+    // نظام اللغة المحسن
+    const translations = {
+      ar: {
+        // التنقل
+        'Home': 'الرئيسية',
+        'About': 'عن المنصة',
+        'Products': 'المنتجات',
+        
+        // النصوص
+        'Login': 'تسجيل الدخول',
+        'English': 'العربية',
+        'About Tana Platform': 'عن منصة طناء',
+        'Learn more about our mission, vision, and values': 'تعرف على رسالتنا ورؤيتنا وقيمنا',
+        'Who We Are': 'من نحن',
+        'Our Goal': 'هدفنا',
+        'Our Vision': 'رؤيتنا',
+        'Our Mission': 'رسالتنا',
+        'Our Values': 'قيمنا',
+        'Connecting farmers and renters through innovative technology': 'ربط المزارعين والمستأجرين من خلال التكنولوجيا المبتكرة',
+        '© 2025 Palm Tana System - All Rights Reserved': '© 2025 منصة طناء النخيل - جميع الحقوق محفوظة',
+        
+        // النصوص المطولة
+        'Tana platform helps farmers grow their agricultural businesses by providing agricultural products and services in one place. We are committed to supporting the agricultural sector in Oman and empowering farmers with innovative solutions.': 'منصة طناء تساعد المزارعين على النمو بأعمالهم الزراعية عن طريق توفير المنتجات والخدمات الزراعية في مكان واحد. نحن ملتزمون بدعم القطاع الزراعي في عُمان وتمكين المزارعين بحلول مبتكرة.',
+        
+        'Our goal is to be the main supporter of farmers\' growth and increase in production, contributing to the sustainability of the date palm and dates sector. We strive to create a comprehensive ecosystem that connects all stakeholders in the agricultural value chain.': 'أن نكون الداعم الأول في تنمية وزيادة إنتاج المزارعين لنساهم في استدامة قطاع النخيل والتمور. نسعى لخلق نظام بيئي شامل يربط جميع أصحاب المصلحة في سلسلة القيمة الزراعية.',
+        
+        'We strive to achieve Oman\'s Vision 2040 by empowering farmers, growing the date palm and dates sector, and ensuring its sustainability for future generations.': 'نسعى لتحقيق رؤية عُمان 2040 للمساهمة في تمكين المزارعين والنمو بقطاع النخيل والتمور والمحافظة على استدامته للأجيال القادمة.',
+        
+        'We work hard to achieve Oman\'s Vision for supporting the date palm and dates sector, focusing on adopting best agricultural practices to improve date productivity and quality.': 'نبذل جهودنا في سبيل تحقيق رؤية عُمان لدعم قطاع النخيل والتمور، والذي يركز على تطوير وتبني أفضل الممارسات الزراعية لتحسين إنتاجية وجودة التمور.',
+        
+        'We believe in innovation, sustainability, and community empowerment. Our values guide everything we do, from developing new features to supporting our farming community.': 'نؤمن بالابتكار والاستدامة وتمكين المجتمع. قيمنا توجه كل ما نقوم به، من تطوير ميزات جديدة إلى دعم مجتمع المزارعين.'
+      },
+      en: {
+        // التنقل
+        'الرئيسية': 'Home',
+        'عن المنصة': 'About',
+        'المنتجات': 'Products',
+        
+        // النصوص
+        'تسجيل الدخول': 'Login',
+        'العربية': 'English',
+        'عن منصة طناء': 'About Tana Platform',
+        'تعرف على رسالتنا ورؤيتنا وقيمنا': 'Learn more about our mission, vision, and values',
+        'من نحن': 'Who We Are',
+        'هدفنا': 'Our Goal',
+        'رؤيتنا': 'Our Vision',
+        'رسالتنا': 'Our Mission',
+        'قيمنا': 'Our Values',
+        'ربط المزارعين والمستأجرين من خلال التكنولوجيا المبتكرة': 'Connecting farmers and renters through innovative technology',
+        '© 2025 منصة طناء النخيل - جميع الحقوق محفوظة': '© 2025 Palm Tana System - All Rights Reserved',
+        
+        // النصوص المطولة
+        'منصة طناء تساعد المزارعين على النمو بأعمالهم الزراعية عن طريق توفير المنتجات والخدمات الزراعية في مكان واحد. نحن ملتزمون بدعم القطاع الزراعي في عُمان وتمكين المزارعين بحلول مبتكرة.': 'Tana platform helps farmers grow their agricultural businesses by providing agricultural products and services in one place. We are committed to supporting the agricultural sector in Oman and empowering farmers with innovative solutions.',
+        
+        'أن نكون الداعم الأول في تنمية وزيادة إنتاج المزارعين لنساهم في استدامة قطاع النخيل والتمور. نسعى لخلق نظام بيئي شامل يربط جميع أصحاب المصلحة في سلسلة القيمة الزراعية.': 'Our goal is to be the main supporter of farmers\' growth and increase in production, contributing to the sustainability of the date palm and dates sector. We strive to create a comprehensive ecosystem that connects all stakeholders in the agricultural value chain.',
+        
+        'نسعى لتحقيق رؤية عُمان 2040 للمساهمة في تمكين المزارعين والنمو بقطاع النخيل والتمور والمحافظة على استدامته للأجيال القادمة.': 'We strive to achieve Oman\'s Vision 2040 by empowering farmers, growing the date palm and dates sector, and ensuring its sustainability for future generations.',
+        
+        'نبذل جهودنا في سبيل تحقيق رؤية عُمان لدعم قطاع النخيل والتمور، والذي يركز على تطوير وتبني أفضل الممارسات الزراعية لتحسين إنتاجية وجودة التمور.': 'We work hard to achieve Oman\'s Vision for supporting the date palm and dates sector, focusing on adopting best agricultural practices to improve date productivity and quality.',
+        
+        'نؤمن بالابتكار والاستدامة وتمكين المجتمع. قيمنا توجه كل ما نقوم به، من تطوير ميزات جديدة إلى دعم مجتمع المزارعين.': 'We believe in innovation, sustainability, and community empowerment. Our values guide everything we do, from developing new features to supporting our farming community.'
+      }
+    };
+
+    // ✅ دالة موحدة لتغيير اللغة (تستدعي النظام الموحد)
+    function toggleLanguage() {
+      if (typeof languageSwitcher !== 'undefined' && languageSwitcher) {
+        languageSwitcher.toggle();
+        console.log('✅ Language toggled via unified system');
+      } else {
+        console.warn('⚠️ Unified language switcher not initialized');
+        // Fallback to old behavior if switcher not loaded
+        const currentLang = document.documentElement.lang;
+        const newLang = currentLang === 'ar' ? 'en' : 'ar';
+        document.documentElement.lang = newLang;
+        document.documentElement.dir = newLang === 'ar' ? 'rtl' : 'ltr';
+        localStorage.setItem('preferredLanguage', newLang);
+      }
+    }
+
+    // دالة محسنة لتحديث لغة الصفحة
+    function updatePageLanguage(lang) {
+      // تحديث العناصر ذات البيانات المترجمة
+      document.querySelectorAll('[data-en], [data-ar]').forEach(element => {
+        const key = element.getAttribute(lang === 'ar' ? 'data-ar' : 'data-en');
+        if (key) {
+          element.textContent = key;
+        }
+      });
+      
+      // تحديث العناصر التي تحتوي على نص مترجم مباشرة
+      Object.keys(translations[lang]).forEach(key => {
+        const elements = document.querySelectorAll(`:contains("${key}")`);
+        elements.forEach(element => {
+          if (element.textContent.trim() === key) {
+            element.textContent = translations[lang][key];
+          }
+        });
+      });
+    }
+
+    // Toast Notifications
+    function showToast(message, type = 'info') {
+      // إنشاء عنصر toast بسيط
+      const toast = document.createElement('div');
+      toast.className = `toast align-items-center text-bg-${type} border-0 position-fixed`;
+      toast.style.cssText = 'top: 20px; right: 20px; z-index: 1055;';
+      toast.innerHTML = `
+        <div class="d-flex">
+          <div class="toast-body">${message}</div>
+          <button type="button" class="btn-close btn-close-white me-2 m-auto" onclick="this.parentElement.parentElement.remove()"></button>
+        </div>
+      `;
+      document.body.appendChild(toast);
+      
+      // إزالة Toast بعد 3 ثوان
+      setTimeout(() => {
+        if (toast.parentElement) {
+          toast.remove();
+        }
+      }, 3000);
+    }
+
+    // Mobile menu toggle
+    document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+      document.querySelector('.main-nav').classList.toggle('active');
+    });
+
+    // Back to top button
+    window.addEventListener('scroll', function() {
+      const backToTop = document.getElementById('backToTop');
+      if (window.pageYOffset > 300) {
+        backToTop.classList.add('show');
+      } else {
+        backToTop.classList.remove('show');
+      }
+    });
+
+    document.getElementById('backToTop').addEventListener('click', function() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+
+    // Close mobile menu when clicking on a link
+    document.querySelectorAll('.main-nav a').forEach(link => {
+      link.addEventListener('click', function() {
+        document.querySelector('.main-nav').classList.remove('active');
+      });
+    });
+
+    // Header scroll effect
+    window.addEventListener('scroll', function() {
+      const header = document.querySelector('.main-header');
+      if (window.pageYOffset > 50) {
+        header.style.padding = '8px 0';
+        document.querySelector('.logo-container img').style.height = '40px';
+        document.querySelector('.logo-container img').style.width = '40px';
+      } else {
+        header.style.padding = '12px 0';
+        document.querySelector('.logo-container img').style.height = '55px';
+        document.querySelector('.logo-container img').style.width = '55px';
+      }
+    });
+
+    // عند تحميل الصفحة
+    document.addEventListener("DOMContentLoaded", () => {
+      // تحميل اللغة المفضلة
+      const savedLang = localStorage.getItem('preferredLanguage') || 'ar';
+      if (savedLang !== document.documentElement.lang) {
+        document.documentElement.lang = savedLang;
+        document.documentElement.dir = savedLang === 'ar' ? 'rtl' : 'ltr';
+        updatePageLanguage(savedLang);
+      }
+      
+      // Check if user is logged in and update UI accordingly
+      updateUserDisplay();
+    });
+
+    // ✅ دالة موحدة لتحديث عرض المستخدم
+    function updateUserDisplay() {
+      const loggedInUser = localStorage.getItem("loggedInUser");
+      const loginLink = document.getElementById("loginLink");
+      const userSection = document.getElementById('userSection');
+      const dashboardLink = document.getElementById('aboutDashboardLink');
+      
+      if (loggedInUser) {
+        // المستخدم مسجل دخول
+        if (loginLink) loginLink.style.display = "none";
+        if (userSection) {
+          userSection.style.display = 'flex';
+          const displayUserEl = document.getElementById('displayUser');
+          if (displayUserEl) displayUserEl.textContent = loggedInUser;
+        }
+        
+        // إخفاء زر لوحة التحكم للمستخدمين غير الإداريين
+        if (dashboardLink) {
+          dashboardLink.style.display = (loggedInUser === 'admin') ? 'inline-block' : 'none';
+        }
+      } else {
+        // المستخدم لم يسجل دخول
+        if (loginLink) loginLink.style.display = "block";
+        if (userSection) userSection.style.display = 'none';
+      }
+    }
+
+    // ✅ دالة تسجيل الخروج
+    function logoutUser() {
+      localStorage.removeItem("loggedInUser");
+      window.location.href = "home.html";
+    }
+
+    // ✅ تحديث المستخدم عند العودة للصفحة من صفحة أخرى
+    window.addEventListener('focus', () => {
+      updateUserDisplay();
+    });
+
+    // ✅ دالة تهيئة Google Translate
+    function googleTranslateElementInit() {
+      try {
+        new google.translate.TranslateElement({
+          pageLanguage: 'ar',
+          includedLanguages: 'ar,en',
+          layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+          autoDisplay: false,
+          gaTrack: true,
+          gaId: 'UA-XXXXX-X'
+        }, 'google_translate_element');
+        console.log('✅ Google Translate initialized successfully');
+      } catch (error) {
+        console.warn('⚠️ Error initializing Google Translate:', error);
+      }
+    }
+
+    // ✅ تطبيق اللغة المحفوظة عند التحميل
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedLang = localStorage.getItem('preferredLanguage') || 'ar';
+      if (savedLang !== document.documentElement.lang) {
+        document.documentElement.lang = savedLang;
+        document.documentElement.dir = savedLang === 'ar' ? 'rtl' : 'ltr';
+        updatePageLanguage(savedLang);
+      }
+    });
+
+    // ✅ الاستماع لحدث تغيير اللغة من النظام الموحد
+    window.addEventListener('languageChanged', (e) => {
+      console.log('🌍 Language changed event received:', e.detail);
+      const lang = e.detail.lang;
+      updatePageLanguage(lang);
+    });
+  </script>
+
+  <!-- ✅ نظام اللغة الموحد -->
+  <script src="./js/language-switcher.js"></script>
+</body>
+</html>

@@ -1,0 +1,4830 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <!-- ✅ Google Translate API -->
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>المنتجات - نظام طناء النخيل</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="./css/language-system.css">
+  <style>
+    :root {
+      --primary-color: #2a5d8a;
+      --secondary-color: #f8f9fa;
+      --accent-color: #e9a526;
+      --text-color: #333;
+      --light-text: #777;
+      --border-color: #ddd;
+      --success-color: #28a745;
+      --danger-color: #dc3545;
+      --warning-color: #ffc107;
+      --auction-color: #9c27b0;
+    }
+    
+    .card {
+      border-radius: 10px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 1px solid var(--border-color);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f5f5f5;
+      color: var(--text-color);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    main {
+      flex: 1;
+    }
+
+    /* Header Styles محسنة من p1.html */
+    .main-header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      padding: 12px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: all 0.3s ease;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-container img {
+      height: 55px;
+      width: 55px;
+      border-radius: 50%;
+      transition: all 0.3s ease;
+      filter: brightness(0.9);
+      object-fit: cover;
+      border: 3px solid var(--primary-color);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .logo-container img:hover {
+      transform: rotate(5deg) scale(1.05);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+
+    .user-menu {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .user-menu .btn {
+      padding: 8px 18px;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .lang-switch {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--primary-color);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(26, 77, 110, 0.05);
+    }
+
+    .lang-switch:hover {
+      color: var(--secondary-color);
+      background: rgba(26, 77, 110, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* ✅ تثبيت العناصر أثناء تغيير اللغة - منع الارتداد والحركة */
+    .freeze-layout {
+      overflow: hidden !important;
+    }
+
+    .freeze-layout * {
+      transition: none !important;
+      animation: none !important;
+    }
+
+    /* ✅ حماية عرض العناصر من التغيير أثناء الترجمة */
+    body.translating {
+      pointer-events: none;
+      opacity: 0.95;
+    }
+
+    /* ✅ إخفاء واجهة Google Translate الافتراضية */
+    #google_translate_element {
+      display: none !important;
+    }
+
+    .goog-te-banner-frame {
+      display: none !important;
+    }
+
+    body { 
+      top: 0 !important; 
+    }
+
+    .main-nav a {
+      text-decoration: none;
+      color: var(--text-color);
+      font-weight: 600;
+      position: relative;
+      padding: 8px 0;
+      transition: all 0.3s ease;
+      font-size: 1.05rem;
+    }
+
+    .main-nav a:after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 3px;
+      bottom: 0;
+      right: 0;
+      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+      transition: all 0.3s ease;
+      border-radius: 2px;
+    }
+
+    .main-nav a:hover {
+      color: var(--primary-color);
+    }
+
+    .main-nav a:hover:after {
+      width: 100%;
+    }
+
+    nav a.active {
+      color: var(--primary-color);
+    }
+
+    nav a.active:after {
+      width: 100%;
+    }
+
+    .page-title {
+      background: linear-gradient(135deg, var(--primary-color) 0%, #3a7bb0 100%);
+      color: white;
+      padding: 25px 0;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    
+    .page-title h1 {
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .filter-section {
+      background-color: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      margin-bottom: 30px;
+      border-left: 4px solid var(--primary-color);
+    }
+    
+    .filter-section h3 {
+      color: var(--primary-color);
+      border-bottom: 2px solid var(--accent-color);
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+
+    .product-card {
+      background-color: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      transition: transform 0.3s, box-shadow 0.3s;
+      margin-bottom: 25px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    
+    .product-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      z-index: 1;
+    }
+    
+    .badge-auction {
+      background-color: var(--auction-color);
+    }
+    
+    .badge-normal {
+      background-color: var(--accent-color);
+    }
+
+    .product-image-container {
+      height: 200px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #f8f9fa;
+      position: relative;
+    }
+
+    .product-image {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 0.3s;
+    }
+
+    .product-card:hover .product-image {
+      transform: scale(1.05);
+    }
+
+    .no-products {
+      text-align: center;
+      padding: 60px 20px;
+      background-color: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    
+    .no-products i {
+      font-size: 4rem;
+      color: var(--light-text);
+      margin-bottom: 20px;
+    }
+    
+    .search-box {
+      position: relative;
+    }
+    
+    .search-box .form-control {
+      padding-right: 45px;
+    }
+    
+    .search-box i {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--light-text);
+    }
+    
+    .product-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 15px;
+    }
+    
+    .product-rating {
+      color: var(--warning-color);
+      margin-bottom: 10px;
+    }
+    
+    .product-location {
+      color: var(--light-text);
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+    
+    .product-location i {
+      margin-left: 5px;
+    }
+    
+    .pagination {
+      justify-content: center;
+      margin-top: 30px;
+    }
+    
+    /* Footer محسن من p1.html */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      background: white;
+      margin-top: 60px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 -5px 15px rgba(0,0,0,0.05);
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 25px;
+      margin: 25px 0;
+    }
+
+    .footer-links a {
+      color: var(--text-color);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      color: var(--secondary-color);
+      transform: translateY(-2px);
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin: 25px 0;
+    }
+
+    .social-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 45px;
+      height: 45px;
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      color: white;
+      border-radius: 50%;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+    }
+
+    .social-icons a:hover {
+      transform: translateY(-5px) scale(1.1);
+      box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+    }
+
+    /* Back to Top Button من p1.html */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      width: 55px;
+      height: 55px;
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 999;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-5px) scale(1.1);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+    
+    .loading-spinner {
+      display: none;
+      text-align: center;
+      padding: 30px;
+    }
+    
+    .toast-container {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 1055;
+    }
+    
+    .product-details-modal .modal-body {
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+    
+    .product-details-modal .product-image {
+      max-height: 300px;
+      object-fit: contain;
+    }
+    
+    .rating-stars {
+      display: flex;
+      gap: 5px;
+      margin: 10px 0;
+    }
+    
+    .rating-stars .star {
+      cursor: pointer;
+      font-size: 1.5rem;
+      color: #ddd;
+      transition: color 0.2s;
+    }
+    
+    .rating-stars .star:hover,
+    .rating-stars .star.active {
+      color: var(--warning-color);
+    }
+    
+    .rating-summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 15px 0;
+    }
+    
+    .rating-average {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--warning-color);
+    }
+    
+    .rating-count {
+      color: var(--light-text);
+      font-size: 0.9rem;
+    }
+    
+    /* أنماط المزايدة الجديدة */
+    .auction-info {
+      background-color: #f8f9fa;
+      border-radius: 8px;
+      padding: 15px;
+      margin: 15px 0;
+      border-left: 4px solid var(--auction-color);
+    }
+    
+    .auction-timer {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: var(--auction-color);
+      text-align: center;
+      margin: 10px 0;
+    }
+    
+    .current-bid {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--success-color);
+      text-align: center;
+    }
+    
+    .bid-history {
+      max-height: 200px;
+      overflow-y: auto;
+      margin-top: 15px;
+      border-top: 1px solid var(--border-color);
+      padding-top: 10px;
+    }
+    
+    .bid-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    
+    .bidder-name {
+      font-weight: bold;
+    }
+    
+    .bid-amount {
+      color: var(--success-color);
+      font-weight: bold;
+    }
+    
+    .bid-time {
+      font-size: 0.8rem;
+      color: var(--light-text);
+    }
+    
+    .auction-ended {
+      background-color: var(--danger-color);
+      color: white;
+      padding: 10px;
+      border-radius: 5px;
+      text-align: center;
+      margin: 10px 0;
+    }
+    
+    .auction-live {
+      background-color: var(--success-color);
+      color: white;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      display: inline-block;
+      margin-left: 10px;
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.7; }
+      100% { opacity: 1; }
+    }
+    
+    .bid-form {
+      margin-top: 15px;
+    }
+
+    /* أنماط زر التصدير */
+    .export-btn {
+      display: none;
+    }
+    
+    .admin-export {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+    }
+    
+    .admin-export:hover {
+      background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    }
+
+    /* أنماط إضافية لتوقع سعر الطناء */
+    .rent-prediction-card {
+      background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+      border-left: 4px solid #2196f3;
+    }
+    
+    .prediction-value {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #1976d2;
+    }
+    
+    .prediction-info {
+      font-size: 0.9rem;
+      color: #546e7a;
+    }
+
+    /* Mobile Navigation من p1.html */
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      color: var(--primary-color);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .mobile-menu-btn:hover {
+      color: var(--secondary-color);
+      transform: scale(1.1);
+    }
+
+    /* Toast Notifications من p1.html */
+    .toast-container {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1055;
+    }
+
+    /* ✅ تصميم احترافي للإشعارات */
+    .notifications-container {
+      max-height: 600px;
+      overflow-y: auto;
+    }
+
+    .notification-item {
+      transition: all 0.3s ease;
+      border-left: 4px solid transparent;
+      position: relative;
+    }
+
+    .notification-item.unread {
+      background-color: #f0f7ff;
+      border-left-color: #0d6efd;
+      border-radius: 8px;
+    }
+
+    .notification-item.read {
+      background-color: #ffffff;
+      border-left-color: #dee2e6;
+      opacity: 0.8;
+      border-radius: 8px;
+    }
+
+    .notification-item:hover {
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      transform: translateX(-4px);
+    }
+
+    .notification-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 8px;
+      height: 8px;
+      background-color: #0d6efd;
+      border-radius: 50%;
+      margin-right: 8px;
+    }
+
+    .notification-delete-btn {
+      opacity: 0;
+      transition: all 0.2s ease;
+    }
+
+    .notification-item:hover .notification-delete-btn {
+      opacity: 1;
+    }
+
+    .notification-time {
+      font-size: 12px;
+      color: #6c757d;
+    }
+
+    .notification-message {
+      color: #495057;
+      margin: 8px 0;
+      line-height: 1.5;
+    }
+
+    .notification-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 12px;
+      font-size: 18px;
+    }
+
+    .notification-icon.success {
+      background-color: #d4edda;
+      color: #155724;
+    }
+
+    .notification-icon.info {
+      background-color: #d1ecf1;
+      color: #0c5460;
+    }
+
+    .notification-icon.warning {
+      background-color: #fff3cd;
+      color: #856404;
+    }
+
+    .notification-icon.danger {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+
+    .empty-notifications {
+      text-align: center;
+      padding: 40px 20px;
+      color: #6c757d;
+    }
+
+    .empty-notifications i {
+      font-size: 48px;
+      margin-bottom: 16px;
+      opacity: 0.5;
+    }
+
+    /* وسيط الإشعارات */
+    #notificationsModal .modal-body {
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+
+    #notificationsModal .modal-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+    }
+
+    #notificationsModal .modal-title {
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    #notificationsModal .btn-close {
+      filter: invert(1);
+    }
+
+    /* ✅ تأثيرات زر الجرس */
+    .notification-bell-btn {
+      transition: all 0.3s ease;
+    }
+
+    .notification-bell-btn:hover {
+      background-color: #0d6efd !important;
+      color: white !important;
+      transform: scale(1.1);
+    }
+
+    @keyframes badgePulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7);
+      }
+      50% {
+        box-shadow: 0 0 0 8px rgba(220, 53, 69, 0);
+      }
+    }
+
+    @keyframes bellRing {
+      0% { transform: rotate(0); }
+      10% { transform: rotate(14deg); }
+      20% { transform: rotate(-8deg); }
+      30% { transform: rotate(14deg); }
+      40% { transform: rotate(-8deg); }
+      50% { transform: rotate(0); }
+      100% { transform: rotate(0); }
+    }
+
+    .notification-bell-btn.has-unread i {
+      animation: bellRing 1s infinite;
+    }
+
+    @media (max-width: 768px) {
+      .user-menu {
+        gap: 10px;
+      }
+      
+      .product-actions {
+        flex-direction: column;
+      }
+      
+      .filter-section {
+        padding: 15px;
+      }
+      
+      .mobile-menu-btn {
+        display: block;
+      }
+      
+      .main-nav {
+        position: fixed;
+        top: 80px;
+        right: -100%;
+        width: 80%;
+        height: calc(100vh - 80px);
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+        z-index: 999;
+        padding: 30px;
+        border-left: 1px solid rgba(0,0,0,0.05);
+      }
+      
+      .main-nav.active {
+        right: 0;
+      }
+      
+      .main-nav ul {
+        flex-direction: column;
+        gap: 20px;
+      }
+      
+      .main-nav ul li {
+        display: block;
+        margin: 15px 0;
+      }
+      
+      .back-to-top {
+        width: 50px;
+        height: 50px;
+        bottom: 20px;
+        left: 20px;
+      }
+
+      /* ✅ تنسيق صناديق الإحصائيات */
+      .stat-box {
+        padding: 20px;
+        border-radius: 10px;
+        background: #f8f9fa;
+        border: 1px solid #dee2e6;
+        transition: all 0.3s ease;
+      }
+
+      .stat-box:hover {
+        background: #e9ecef;
+        transform: translateY(-3px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      }
+
+      .stat-box h3 {
+        margin: 10px 0;
+        font-size: 28px;
+        font-weight: 700;
+      }
+
+      .stat-box p {
+        font-size: 14px;
+        margin: 5px 0;
+      }
+
+      /* ✅ تصميم احترافي لـ تم البيع */
+      .product-sold-badge {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 10;
+        pointer-events: none;
+      }
+
+      .sold-stamp {
+        background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+        color: white;
+        padding: 30px 60px;
+        border-radius: 12px;
+        font-size: 48px;
+        font-weight: 900;
+        text-transform: uppercase;
+        transform: rotate(-15deg);
+        box-shadow: 0 12px 35px rgba(220, 53, 69, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        border: 4px solid white;
+        letter-spacing: 3px;
+        animation: soldPulse 2s ease-in-out infinite;
+        text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.4);
+      }
+
+      @keyframes soldPulse {
+        0%, 100% {
+          transform: rotate(-15deg) scale(1);
+          box-shadow: 0 12px 35px rgba(220, 53, 69, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+        50% {
+          transform: rotate(-15deg) scale(1.1);
+          box-shadow: 0 16px 45px rgba(220, 53, 69, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+      }
+
+      /* ✅ تصميم احترافي لـ تم التأجير */
+      .rented-stamp {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-15deg);
+        z-index: 10;
+        pointer-events: none;
+        background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+        color: #1a1a1a;
+        padding: 30px 60px;
+        border-radius: 12px;
+        font-size: 48px;
+        font-weight: 900;
+        text-transform: uppercase;
+        box-shadow: 0 12px 35px rgba(255, 152, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        border: 4px solid white;
+        letter-spacing: 3px;
+        animation: rentedPulse 2.5s ease-in-out infinite;
+        text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.3);
+        white-space: nowrap;
+      }
+
+      @keyframes rentedPulse {
+        0%, 100% {
+          transform: translate(-50%, -50%) rotate(-15deg) scale(1);
+          box-shadow: 0 12px 35px rgba(255, 152, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        }
+        50% {
+          transform: translate(-50%, -50%) rotate(-15deg) scale(1.1);
+          box-shadow: 0 16px 45px rgba(255, 152, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+        }
+      }
+
+      /* ✅ تأثيرات احترافية للمنتجات المباعة/المؤجرة */
+      .product-card.sold-product,
+      .product-card.rented-product {
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* overlay للمنتجات المباعة/المؤجرة */
+      .product-card.sold-product::after,
+      .product-card.rented-product::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.15);
+        z-index: 5;
+        pointer-events: none;
+      }
+
+      /* تأثير الصورة للمنتجات المباعة/المؤجرة */
+      .product-card.sold-product .product-image,
+      .product-card.rented-product .product-image {
+        filter: grayscale(100%) brightness(0.85);
+        opacity: 0.8;
+        transition: all 0.3s ease;
+      }
+
+      .product-card.sold-product:hover .product-image,
+      .product-card.rented-product:hover .product-image {
+        filter: grayscale(80%) brightness(0.9);
+        opacity: 0.9;
+      }
+
+      /* تأثير الحدود للمنتجات المباعة */
+      .product-card.sold-product {
+        border: 2px solid #dc3545 !important;
+        box-shadow: 0 4px 15px rgba(220, 53, 69, 0.2), inset 0 0 0 1px rgba(220, 53, 69, 0.1) !important;
+      }
+
+      /* تأثير الحدود للمنتجات المؤجرة */
+      .product-card.rented-product {
+        border: 2px solid #ffc107 !important;
+        box-shadow: 0 4px 15px rgba(255, 193, 7, 0.2), inset 0 0 0 1px rgba(255, 193, 7, 0.1) !important;
+      }
+
+      /* شريط حالة المنتج */
+      .product-status-bar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        z-index: 15;
+        border-radius: 0;
+      }
+
+      .product-status-bar.sold {
+        background: linear-gradient(90deg, #dc3545, #c82333, #dc3545);
+        box-shadow: 0 2px 8px rgba(220, 53, 69, 0.4);
+        animation: statusPulse 2s ease-in-out infinite;
+      }
+
+      .product-status-bar.rented {
+        background: linear-gradient(90deg, #ffc107, #ff9800, #ffc107);
+        box-shadow: 0 2px 8px rgba(255, 152, 0, 0.4);
+        animation: statusPulse 2.5s ease-in-out infinite;
+      }
+
+      @keyframes statusPulse {
+        0%, 100% {
+          box-shadow: 0 2px 8px rgba(255, 152, 0, 0.4);
+        }
+        50% {
+          box-shadow: 0 2px 15px rgba(255, 152, 0, 0.7);
+        }
+      }
+
+      /* تأثير النص للمنتجات المباعة/المؤجرة */
+      .product-card.sold-product .card-title,
+      .product-card.rented-product .card-title {
+        color: #666;
+        font-weight: 600;
+      }
+
+      /* تعطيل أزرار العمل للمنتجات المباعة/المؤجرة */
+      .product-card.sold-product .product-actions,
+      .product-card.rented-product .product-actions {
+        opacity: 0.5;
+        pointer-events: none;
+      }
+
+      /* شارة الحالة النصية */
+      .status-badge {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        margin-top: 8px;
+      }
+
+      .status-badge.sold {
+        background-color: rgba(220, 53, 69, 0.15);
+        color: #c82333;
+        border: 1px solid #dc3545;
+      }
+
+      .status-badge.rented {
+        background-color: rgba(255, 152, 0, 0.15);
+        color: #e65100;
+        border: 1px solid #ffc107;
+      }
+
+      /* ✅ زر المفضلة في الهيدر */
+      .favorites-btn {
+        position: relative;
+        color: #ff6b6b;
+        font-size: 20px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        padding: 8px 12px;
+        border-radius: 8px;
+      }
+
+      .favorites-btn:hover {
+        background: rgba(255, 107, 107, 0.1);
+        transform: scale(1.1);
+      }
+
+      .favorites-btn.active {
+        animation: heartBeat 0.6s ease-in-out;
+      }
+
+      @keyframes heartBeat {
+        0% { transform: scale(1); }
+        25% { transform: scale(1.3); }
+        50% { transform: scale(1.1); }
+        75% { transform: scale(1.4); }
+        100% { transform: scale(1); }
+      }
+
+      .favorites-badge {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background: #ff6b6b;
+        color: white;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: bold;
+        border: 2px solid white;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ✅ عنصر Google Translate مخفي -->
+  <div id="google_translate_element" style="display: none;"></div>
+  
+  <!-- Header من p1.html -->
+  <header class="main-header">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-3 col-6">
+          <div class="logo-container">
+            <!-- شعار دائري محسن -->
+            <img src="logo.png" alt="شعار منصة طناء النخيل" 
+                 onerror="this.onerror=null; this.src='https://via.placeholder.com/150/1a4d6e/ffffff?text=🌴'; this.alt='شعار المنصة - نخلة'"
+                 style="padding: 5px; border-radius:8px;">
+            <span style="margin-right: 10px; font-weight: bold; color: var(--primary-color);">منصة طناء النخيل</span>
+          </div>
+        </div>
+        <div class="col-md-6 text-center d-none d-md-block">
+          <nav class="main-nav">
+            <ul class="list-inline mb-0">
+              <li class="list-inline-item mx-3"><a href="home.html" data-en="Home" data-ar="الرئيسية">الرئيسية</a></li>
+              <li class="list-inline-item mx-3"><a href="about.html" data-en="About" data-ar="عن المنصة">عن المنصة</a></li>
+              <li class="list-inline-item mx-3"><a href="p1.html" class="active" data-en="Products" data-ar="المنتجات">المنتجات</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="col-md-3 col-6 text-end">
+          <div class="user-menu">
+            <div id="userSection" style="display:none;align-items:center;gap:12px;margin-bottom:10px;">
+              <div style="text-align:right;font-size:13px;">
+                <div style="font-weight:700;color:var(--primary-color);" id="displayUser">User</div>
+                <small style="color:#666;" id="welcomeText" data-ar="مرحباً بك" data-en="Welcome">Welcome</small>
+              </div>
+              <!-- زر المفضلة -->
+              <div class="favorites-btn" onclick="toggleFavoritesPanel()" title="المفضلة">
+                <i class="fas fa-heart"></i>
+                <span class="favorites-badge" id="favoritesBadge" style="display: none;">0</span>
+              </div>
+              <!-- أيقونة الإشعارات في رأس الصفحة -->
+              <button class="btn btn-sm btn-outline-secondary notification-bell-btn" 
+                      onclick="showNotificationsModal()" 
+                      title="الإشعارات"
+                      style="position: relative; padding: 6px 10px; transition: all 0.3s ease;">
+                <i class="fas fa-bell" style="font-size: 16px;"></i>
+                <span id="headerNotificationBadge" 
+                      class="badge bg-danger position-absolute top-0 end-0" 
+                      style="display: none; font-size: 10px; padding: 3px 6px; animation: badgePulse 2s infinite;">
+                </span>
+              </button>
+              <a href="AdminDashboard.html" title="Dashboard" class="btn btn-sm btn-primary" style="padding:6px 10px;" id="dashboardLinkHeader">
+                <i class="fas fa-chart-line"></i>
+              </a>
+              <button onclick="logoutUser()" title="Logout" class="btn btn-sm btn-outline-danger" style="padding:6px 10px;">
+                <i class="fas fa-sign-out-alt"></i>
+              </button>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <a href="login.html" id="loginLink" title="تسجيل الدخول" class="btn btn-sm btn-outline-primary" style="display:flex; align-items:center; gap:6px; padding:8px 12px;">
+                <i class="fas fa-sign-in-alt"></i>
+              </a>
+              <div class="lang-switch" onclick="toggleLanguage()" title="Change Language">
+                <i class="fas fa-globe"></i>
+                <span id="langCode">AR</span>
+              </div>
+            </div>
+            <button class="mobile-menu-btn d-md-none">
+              <i class="fas fa-bars"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Mobile Navigation من p1.html -->
+    <nav class="main-nav d-md-none">
+      <ul class="list-unstyled">
+        <li><a href="home.html" data-en="Home" data-ar="الرئيسية">الرئيسية</a></li>
+        <li><a href="about.html" data-en="About" data-ar="عن المنصة">عن المنصة</a></li>
+        <li><a href="p1.html" class="active" data-en="Products" data-ar="المنتجات">المنتجات</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="page-title">
+    <div class="container">
+      <h1><i class="fas fa-box-open me-2"></i> <span data-ar="قائمة المنتجات" data-en="Products List">قائمة المنتجات</span></h1>
+      <p class="lead mb-0"><span data-ar="استعرض مجموعة متنوعة من نخيل الطناء والتمور المتاحة للشراء والمزايدة" data-en="Browse a variety of date palms and dates available for purchase and auction">استعرض مجموعة متنوعة من نخيل الطناء والتمور المتاحة للشراء والمزايدة</span></p>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="filter-section">
+      <h3 class="h4"><i class="fas fa-filter me-2"></i><span data-ar="تصفية المنتجات" data-en="Filter Products">تصفية المنتجات</span></h3>
+      <div class="row">
+        <div class="col-md-3">
+          <div class="mb-3">
+            <label class="form-label" data-ar="بحث بالاسم" data-en="Search by name">بحث بالاسم</label>
+            <div class="search-box">
+              <input type="text" id="searchFilter" class="form-control" placeholder="ابحث عن منتج..." data-ar-placeholder="ابحث عن منتج..." data-en-placeholder="Search for a product...">
+              <i class="fas fa-search"></i>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="mb-3">
+            <label class="form-label" data-ar="نوع المنتج" data-en="Product Type">نوع المنتج</label>
+            <select id="productTypeFilter" class="form-select">
+              <option value="" data-ar="جميع الأنواع" data-en="All Types">جميع الأنواع</option>
+              <option value="dates" data-ar="تمور" data-en="Dates">تمور</option>
+              <option value="palm" data-ar="نخيل" data-en="Palm Trees">نخيل</option>
+              <option value="seedlings" data-ar="شتلات" data-en="Seedlings">شتلات</option>
+              <option value="tools" data-ar="أدوات زراعية" data-en="Agricultural Tools">أدوات زراعية</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="mb-3">
+            <label class="form-label" data-ar="التصنيف" data-en="Category">التصنيف</label>
+            <select id="categoryFilter" class="form-select">
+              <option value="" data-ar="جميع التصنيفات" data-en="All Categories">جميع التصنيفات</option>
+              <option value="for-rent" data-ar="للطناء" data-en="For Rent">للطناء</option>
+              <option value="for-sale" data-ar="للبيع" data-en="For Sale">للبيع</option>
+              <option value="auction" data-ar="مزاد" data-en="Auction">مزاد</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="mb-3" id="myProductsFilter" style="display: none;">
+            <div class="form-check form-switch mt-4">
+              <input class="form-check-input" type="checkbox" id="showMyProducts">
+              <label class="form-check-label" data-ar="عرض منتجاتي فقط" data-en="Show my products only">عرض منتجاتي فقط</label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-3">
+        <button class="btn btn-primary" onclick="applyFilters()">
+          <i class="fas fa-search me-1"></i> <span data-ar="بحث" data-en="Search">بحث</span>
+        </button>
+        <button class="btn btn-outline-secondary ms-2" onclick="resetFilters()">
+          <i class="fas fa-undo me-1"></i> <span data-ar="إعادة تعيين" data-en="Reset">إعادة تعيين</span>
+        </button>
+        <!-- زر التصدير للمشرف فقط -->
+        <button class="btn admin-export export-btn ms-2" onclick="exportProductsData()">
+          <i class="fas fa-download me-1"></i> <span data-ar="تصدير البيانات" data-en="Export Data">تصدير البيانات</span>
+        </button>
+      </div>
+    </section>
+
+    <div id="addProductBtn" class="mb-4" style="display: none;">
+      <div class="d-flex gap-2">
+        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#productModal">
+          <i class="fas fa-plus-circle me-1"></i> <span data-ar="إضافة منتج جديد" data-en="Add New Product">إضافة منتج جديد</span>
+        </button>
+        <button class="btn btn-info" onclick="showIncomingRentRequests()" style="position: relative;">
+          <i class="fas fa-envelope me-1"></i> <span data-ar="طلبات الإيجار" data-en="Rent Requests">طلبات الإيجار</span>
+          <span id="rentRequestsBadge" class="badge bg-danger position-absolute top-0 end-0" style="display: none;"></span>
+        </button>
+        <button class="btn btn-warning" onclick="showIncomingPurchaseRequests()" style="position: relative;">
+          <i class="fas fa-shopping-cart me-1"></i> <span data-ar="طلبات الشراء" data-en="Purchase Requests">طلبات الشراء</span>
+          <span id="purchaseRequestsBadge" class="badge bg-danger position-absolute top-0 end-0" style="display: none;"></span>
+        </button>
+        <button class="btn btn-primary" onclick="showUserStatistics()" style="margin-right: auto;">
+          <i class="fas fa-chart-bar me-1"></i> <span data-ar="إحصائياتي" data-en="My Statistics">إحصائياتي</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <div id="productsCount" class="text-muted" data-ar="يتم تحميل المنتجات..." data-en="Loading products...">يتم تحميل المنتجات...</div>
+      <div class="d-flex align-items-center">
+        <label class="me-2" data-ar="ترتيب حسب:" data-en="Sort by:">ترتيب حسب:</label>
+        <select id="sortFilter" class="form-select form-select-sm w-auto" onchange="applyFilters()">
+          <option value="newest" data-ar="الأحدث أولاً" data-en="Newest First">الأحدث أولاً</option>
+          <option value="oldest" data-ar="الأقدم أولاً" data-en="Oldest First">الأقدم أولاً</option>
+          <option value="price-low" data-ar="السعر (منخفض إلى مرتفع)" data-en="Price (Low to High)">السعر (منخفض إلى مرتفع)</option>
+          <option value="price-high" data-ar="السعر (مرتفع إلى منخفض)" data-en="Price (High to Low)">السعر (مرتفع إلى منخفض)</option>
+          <option value="name" data-ar="الاسم (أ-ي)" data-en="Name (A-Z)">الاسم (أ-ي)</option>
+          <option value="rating" data-ar="الأعلى تقييماً" data-en="Highest Rated">الأعلى تقييماً</option>
+          <option value="auction-ending" data-ar="المزادات المنتهية قريباً" data-en="Auctions Ending Soon">المزادات المنتهية قريباً</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="loading-spinner" id="loadingSpinner">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">جاري التحميل...</span>
+      </div>
+      <p class="mt-2" data-ar="جاري تحميل المنتجات..." data-en="Loading products...">جاري تحميل المنتجات...</p>
+    </div>
+
+    <div class="row" id="productList"></div>
+
+    <div id="noProductsMessage" class="no-products" style="display: none;">
+      <i class="fas fa-box-open"></i>
+      <h4 data-ar="لا توجد منتجات متاحة" data-en="No products available">لا توجد منتجات متاحة</h4>
+      <p data-ar="لم يتم العثور على منتجات تطابق معايير البحث الخاصة بك" data-en="No products matching your search criteria were found">لم يتم العثور على منتجات تطابق معايير البحث الخاصة بك</p>
+      <button class="btn btn-outline-primary mt-2" onclick="resetFilters()" data-ar="عرض جميع المنتجات" data-en="Show all products">عرض جميع المنتجات</button>
+    </div>
+
+    <nav aria-label="Page navigation">
+      <ul class="pagination" id="pagination">
+        <!-- سيتم إضافة أرقام الصفحات ديناميكياً -->
+      </ul>
+    </nav>
+  </main>
+
+  <!-- Footer من p1.html -->
+  <footer>
+    <div class="footer-content">
+      <div class="social-icons">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+      <p data-en="Connecting farmers and renters through innovative technology" data-ar="ربط المزارعين والمستأجرين من خلال التكنولوجيا المبتكرة">
+        ربط المزارعين والمستأجرين من خلال التكنولوجيا المبتكرة
+      </p>
+      <p class="mb-0">© 2025 منصة طناء النخيل</p>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button من p1.html -->
+  <div class="back-to-top" id="backToTop">
+    <i class="fas fa-chevron-up"></i>
+  </div>
+
+  <!-- Add Product Modal -->
+  <div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="fas fa-plus-circle me-2"></i><span data-ar="إضافة منتج جديد" data-en="Add New Product">إضافة منتج جديد</span></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="productForm">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label class="form-label" data-ar="اسم المنتج" data-en="Product Name">اسم المنتج <span class="text-danger">*</span></label>
+                  <input type="text" id="inpName" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" data-ar="وصف المنتج" data-en="Product Description">وصف المنتج <span class="text-danger">*</span></label>
+                  <textarea id="inpDesc" class="form-control" rows="4" required></textarea>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" data-ar="نوع المنتج" data-en="Product Type">نوع المنتج <span class="text-danger">*</span></label>
+                  <select id="inpType" class="form-select" onchange="toggleRentPredictionField()">
+                    <option value="dates" data-ar="تمور" data-en="Dates">تمور</option>
+                    <option value="palm" data-ar="نخيل" data-en="Palm Trees">نخيل</option>
+                    <option value="seedlings" data-ar="شتلات" data-en="Seedlings">شتلات</option>
+                    <option value="tools" data-ar="أدوات زراعية" data-en="Agricultural Tools">أدوات زراعية</option>
+                    <option value="other" data-ar="أخرى" data-en="Other">أخرى</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" data-ar="الموقع" data-en="Location">الموقع</label>
+                  <div class="row">
+                    <div class="col-md-6">
+                      <select id="inpGovernorate" class="form-select" onchange="updateWilayats()">
+                        <option value="" data-ar="اختر المحافظة" data-en="Select Governorate">اختر المحافظة</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <select id="inpWilayat" class="form-select">
+                        <option value="" data-ar="اختر الولاية" data-en="Select Wilayat">اختر الولاية</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label class="form-label" data-ar="صورة المنتج" data-en="Product Image">صورة المنتج <span class="text-danger">*</span></label>
+                  <input type="file" id="inpImg" accept="image/*" class="form-control" required>
+                  <div class="form-text" data-ar="يجب أن تكون الصورة بصيغة JPG, PNG أو GIF وبحجم أقل من 2MB" data-en="Image must be in JPG, PNG or GIF format and less than 2MB">يجب أن تكون الصورة بصيغة JPG, PNG أو GIF وبحجم أقل من 2MB</div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" data-ar="التصنيف" data-en="Category">التصنيف <span class="text-danger">*</span></label>
+                  <select id="inpCategory" class="form-select" onchange="toggleAuctionFields()">
+                    <option value="for-rent" data-ar="للطناء" data-en="For Rent">للطناء</option>
+                    <option value="for-sale" data-ar="للبيع" data-en="For Sale">للبيع</option>
+                    <option value="auction" data-ar="مزاد" data-en="Auction">مزاد</option>
+                  </select>
+                </div>
+                <div id="normalPriceSection">
+                  <div class="mb-3">
+                    <label class="form-label" data-ar="السعر (ريال عماني)" data-en="Price (OMR)">السعر (ريال عماني) <span class="text-danger">*</span></label>
+                    <input type="number" id="inpPrice" class="form-control" min="0" step="0.01" required>
+                  </div>
+                </div>
+                
+                <!-- قسم توقع سعر الطناء المضاف -->
+                <div id="rentPredictionSection" style="display: none;">
+                  <div class="card rent-prediction-card mb-3">
+                    <div class="card-body">
+                      <h6 class="card-title"><i class="fas fa-chart-line me-2"></i> <span data-ar="توقع سعر الطناء" data-en="Rent Prediction">توقع سعر الطناء</span></h6>
+                      <div class="mb-3">
+                        <label class="form-label" data-ar="العمر التقريبي (سنوات)" data-en="Estimated Age (Years)">العمر التقريبي (سنوات)</label>
+                        <input type="number" id="inpPalmAge" class="form-control" min="1" max="100" value="5">
+                      </div>
+                      <div class="mb-3">
+                        <label class="form-label" data-ar="الحالة الصحية" data-en="Health Condition">الحالة الصحية</label>
+                        <select id="inpPalmHealth" class="form-select">
+                          <option value="excellent" data-ar="ممتازة" data-en="Excellent">ممتازة</option>
+                          <option value="good" data-ar="جيدة" data-en="Good" selected>جيدة</option>
+                          <option value="average" data-ar="متوسطة" data-en="Average">متوسطة</option>
+                          <option value="poor" data-ar="ضعيفة" data-en="Poor">ضعيفة</option>
+                        </select>
+                      </div>
+                      <div class="mb-3">
+                        <label class="form-label" data-ar="نوع النخيل" data-en="Palm Type">نوع النخيل</label>
+                        <select id="inpPalmType" class="form-select">
+                          <option value="fardh" data-ar="الفرض" data-en="Fardh">الفَرْض</option>
+                          <option value="khalas" data-ar="الخلاص" data-en="Khalas">الخُلاص</option>
+                          <option value="mabsali" data-ar="المبسلي" data-en="Mabsali">المبسلي</option>
+                          <option value="naghal" data-ar="النغال" data-en="Naghal">النغال</option>
+                          <option value="other" data-ar="أخرى" data-en="Other" selected>أخرى</option>
+                        </select>
+                      </div>
+                      <div class="mb-3">
+                        <label class="form-label" data-ar="عدد الأشجار" data-en="Number of Trees">عدد الأشجار</label>
+                        <input type="number" id="inpTreeCount" class="form-control" min="1" value="1">
+                      </div>
+                      <div class="mb-3">
+                        <label class="form-label" data-ar="المساحة (هكتار)" data-en="Area (Hectares)">المساحة (هكتار)</label>
+                        <input type="number" id="inpArea" class="form-control" min="0.1" step="0.1" value="1">
+                      </div>
+                      <div class="mb-3">
+                        <label class="form-label" data-ar="مصدر المياه" data-en="Water Source">مصدر المياه</label>
+                        <select id="inpWaterSource" class="form-select">
+                          <option value="well" data-ar="بئر" data-en="Well">بئر</option>
+                          <option value="falaj" data-ar="فلج" data-en="Falaj">فلج</option>
+                          <option value="modern" data-ar="نظام ري حديث" data-en="Modern Irrigation">نظام ري حديث</option>
+                          <option value="other" data-ar="أخرى" data-en="Other">أخرى</option>
+                        </select>
+                      </div>
+                      <div class="text-center">
+                        <button type="button" class="btn btn-outline-primary btn-sm" onclick="calculateRentPrediction()">
+                          <i class="fas fa-calculator me-1"></i> <span data-ar="حساب التوقع" data-en="Calculate Prediction">حساب التوقع</span>
+                        </button>
+                      </div>
+                      <div id="rentPredictionResult" class="mt-2 text-center" style="display: none;">
+                        <div class="prediction-value" id="predictionValue"></div>
+                        <div class="prediction-info" id="predictionInfo"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div id="auctionFields" style="display: none;">
+                  <div class="mb-3">
+                    <label class="form-label" data-ar="سعر البدء (ريال عماني)" data-en="Starting Price (OMR)">سعر البدء (ريال عماني) <span class="text-danger">*</span></label>
+                    <input type="number" id="inpStartPrice" class="form-control" min="0" step="0.01">
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label" data-ar="تاريخ انتهاء المزايدة" data-en="Auction End Date">تاريخ انتهاء المزايدة <span class="text-danger">*</span></label>
+                    <input type="datetime-local" id="inpEndDate" class="form-control">
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label" data-ar="الحد الأدنى للزيادة" data-en="Minimum Bid Increment">الحد الأدنى للزيادة (ريال عماني)</label>
+                    <input type="number" id="inpMinBidIncrement" class="form-control" min="1" step="0.01" value="1">
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" data-ar="رقم التواصل" data-en="Contact Number">رقم التواصل <span class="text-danger">*</span></label>
+                  <input type="tel" id="inpPhone" class="form-control" required>
+                </div>
+              </div>
+            </div>
+            <div class="text-center mt-3">
+              <button type="submit" class="btn btn-primary px-4">
+                <i class="fas fa-save me-1"></i> <span data-ar="حفظ المنتج" data-en="Save Product">حفظ المنتج</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Details Modal -->
+  <div class="modal fade" id="productDetailsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="productDetailsTitle"></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div id="productDetailsContent">
+            <!-- سيتم تعبئة محتوى تفاصيل المنتج هنا -->
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-ar="إغلاق" data-en="Close">إغلاق</button>
+          <button type="button" class="btn btn-primary" onclick="contactSeller()">
+            <i class="fas fa-phone me-1"></i> <span data-ar="الاتصال بالبائع" data-en="Contact Seller">الاتصال بالبائع</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bid Modal -->
+  <div class="modal fade" id="bidModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="bidModalTitle"></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div id="bidModalContent">
+            <!-- سيتم تعبئة محتوى المزايدة هنا -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rating Comment Modal -->
+  <div class="modal fade" id="ratingCommentModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="ratingCommentTitle">Add Comment</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label" id="ratingCommentLabel">Your Comment (Optional):</label>
+            <textarea id="ratingComment" class="form-control" rows="4" placeholder="Share your experience with this product..." style="resize: vertical;"></textarea>
+            <small class="text-muted d-block mt-2">Max 500 characters</small>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="cancelRatingBtn">Cancel</button>
+          <button type="button" class="btn btn-primary" onclick="submitRating()" id="submitRatingBtn">Submit Rating</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container for Notifications -->
+  <div class="toast-container">
+    <!-- Toasts will be added here dynamically -->
+  </div>
+
+  <!-- Rent Request Modal -->
+  <div class="modal fade" id="rentRequestModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" data-ar="طلب إيجار جديد" data-en="New Rental Request">طلب إيجار جديد</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="rentRequestForm">
+            <input type="hidden" id="rentProductId" />
+            
+            <div class="mb-3">
+              <label class="form-label" data-ar="المنتج:" data-en="Product:">المنتج:</label>
+              <p id="rentProductName" class="form-control-plaintext fw-bold"></p>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" data-ar="السعر المتوقع:" data-en="Expected Price:">السعر المتوقع:</label>
+              <p id="rentProductPrice" class="form-control-plaintext fw-bold"></p>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label" data-ar="تاريخ البدء:" data-en="Start Date:">تاريخ البدء:</label>
+                <input type="date" id="rentStartDate" class="form-control" required />
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label" data-ar="تاريخ النهاية:" data-en="End Date:">تاريخ النهاية:</label>
+                <input type="date" id="rentEndDate" class="form-control" required />
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" data-ar="مدة الإيجار (أشهر):" data-en="Duration (months):">مدة الإيجار (أشهر):</label>
+              <input type="number" id="rentDurationMonths" class="form-control" min="1" value="1" required />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" data-ar="ملاحظات:" data-en="Notes:">ملاحظات:</label>
+              <textarea id="rentNotes" class="form-control" rows="3" placeholder="أضف أي ملاحظات..."></textarea>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-ar="إغلاق" data-en="Close">إغلاق</button>
+          <button type="button" class="btn btn-primary" onclick="submitRentRequest()" data-ar="تقديم الطلب" data-en="Submit Request">تقديم الطلب</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Incoming Rent Requests Modal -->
+  <div class="modal fade" id="incomingRentRequestsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" data-ar="طلبات الإيجار الواردة" data-en="Incoming Rental Requests">طلبات الإيجار الواردة</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div id="incomingRequestsContainer">
+            <!-- سيتم تعبئة الطلبات هنا -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Purchase Requests Modal -->
+  <div class="modal fade" id="incomingPurchaseRequestsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" data-ar="طلبات الشراء الواردة" data-en="Incoming Purchase Requests">طلبات الشراء الواردة</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div id="incomingPurchaseRequestsContainer">
+            <!-- سيتم تعبئة طلبات الشراء هنا -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal الإحصائيات والتوقعات -->
+  <div class="modal fade" id="statisticsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" data-ar="إحصائياتي والتوقعات" data-en="My Statistics & Forecasts">إحصائياتي والتوقعات</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div id="statisticsContainer">
+            <!-- سيتم تعبئة الإحصائيات هنا -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // البيانات والمتغيرات العامة
+    let currentUser = '';
+    let products = [];
+    let ratings = {};
+    let bids = {};
+    let favorites = []; // ✅ قائمة المفضلة
+    let currentFilters = {
+      search: '',
+      productType: '',
+      category: '',
+      priceRange: 'all',
+      showMyProducts: false,
+      sortBy: 'newest'
+    };
+    let currentPage = 1;
+    const productsPerPage = 9;
+    let auctionUpdateInterval;
+
+    // بيانات محافظات وولايات سلطنة عمان
+    const omanGovernorates = {
+      "مسقط": ["مسقط", "مطرح", "السيب", "بوشر", "العامرات", "قريات"],
+      "الداخلية": ["نزوى", "بهلا", "منح", "الحمراء", "أدم", "إزكي", "سمائل", "بدبد"],
+      "الظاهرة": ["عبري", "ينقل", "ضنك"],
+      "الباطنة شمال": ["صحار", "شناص", "لوى", "صحم", "السويق", "الخابورة"],
+      "الباطنة جنوب": ["الرستاق", "العوابي", "نخل", "وادي المعاول", "بركاء", "المصنعة"],
+      "الشرقية شمال": ["إبراء", "المضيبي", "بدية", "القابل", "وادي بني خالد"],
+      "الشرقية جنوب": ["صور", "جعلان بني بو حسن", "جعلان بني بو علي", "الكامل والوافي", "مصيرة"],
+      "الوسطى": ["هيما", "محوت", "الدقم", "الجازر"],
+      "ظفار": ["صلالة", "طاقة", "مرباط", "سدح", "رخيوت", "ضلكوت", "مقشن", "شليم وجزر الحلانيات"]
+    };
+
+    // معايير توقع سعر الطناء في عمان - تم تحديثها لتتناسب مع ملف CSV
+    const rentPredictionFactors = {
+      age: {
+        "1-3": 0.5,
+        "4-7": 0.8,
+        "8-15": 1.2,
+        "16-25": 1.5,
+        "26+": 1.2
+      },
+      health: {
+        "excellent": 1.3,
+        "good": 1.0,
+        "average": 0.7,
+        "poor": 0.4
+      },
+      type: {
+        "fardh": 1.4,
+        "khalas": 1.6,
+        "mabsali": 1.3,
+        "naghal": 1.2,
+        "other": 1.0
+      },
+      location: {
+        "الداخلية": 1.2,
+        "الظاهرة": 1.1,
+        "الباطنة شمال": 1.0,
+        "الباطنة جنوب": 1.0,
+        "الشرقية شمال": 0.9,
+        "الشرقية جنوب": 0.9,
+        "الوسطى": 0.8,
+        "ظفار": 0.9,
+        "مسقط": 1.3
+      },
+      waterSource: {
+        "well": 1.0,
+        "falaj": 1.1,
+        "modern": 1.3,
+        "other": 0.9
+      },
+      basePrice: 50 // السعر الأساسي للطناء (ريال عماني)
+    };
+
+    // ✅ تحميل المنتجات من قاعدة البيانات بشكل محسن
+    async function loadProducts() {
+      const spinner = document.getElementById("loadingSpinner");
+      const productList = document.getElementById("productList");
+      
+      if (spinner) spinner.style.display = "block";
+      if (productList) productList.innerHTML = "";
+
+      try {
+        console.log("🔄 جاري تحميل المنتجات...");
+        
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 10000); // 10 ثانية timeout
+        
+        const res = await fetch("http://localhost:3333/api/products", {
+          signal: controller.signal
+        });
+        
+        clearTimeout(timeoutId);
+        
+        if (!res.ok) {
+          throw new Error(`HTTP error! status: ${res.status}`);
+        }
+        
+        const json = await res.json();
+        
+        // ✅ التصحيح: تأكد من أننا نتعامل مع مصفوفة
+        products = Array.isArray(json) ? json : [];
+        
+        // تحويل البيانات بشكل صحيح
+        products = products.map(r => {
+          let endMs = null;
+          if (r.end_date != null) {
+            const n = Number(r.end_date);
+            if (!isNaN(n)) endMs = n < 1e12 ? n * 1000 : n;
+            else endMs = Date.parse(r.end_date) || null;
+          }
+          
+          const createdMs = r.created_at 
+            ? (isNaN(r.created_at) ? Date.parse(r.created_at) : (Number(r.created_at) < 1e12 ? Number(r.created_at)*1000 : Number(r.created_at)))
+            : Date.now();
+
+          return {
+            id: r.id,
+            name: r.name || 'منتج بدون اسم',
+            desc: r.description || 'لا يوجد وصف متاح',
+            type: r.type || 'other',
+            category: r.category || 'for-sale',
+            price: r.price != null ? Number(r.price).toFixed(2) : null,
+            image: r.image || 'https://via.placeholder.com/300x200?text=No+Image',
+            owner: r.owner || 'غير معروف',
+            location: [r.governorate, r.wilayat].filter(Boolean).join(' / ') || 'غير محدد',
+            rentPrediction: r.rent_prediction != null ? Number(r.rent_prediction).toFixed(1) : null,
+            startPrice: r.start_price != null ? Number(r.start_price).toFixed(2) : null,
+            endDate: endMs,
+            minBidIncrement: r.min_bid_increment != null ? Number(r.min_bid_increment) : 1,
+            date: createdMs,
+            phone: r.phone || 'غير متوفر',
+            governorate: r.governorate,
+            wilayat: r.wilayat,
+            palmAge: r.palm_age || null,
+            palmHealth: r.palm_health || null,
+            palmType: r.palm_type || null,
+            treeCount: r.tree_count || null,
+            area: r.area || null,
+            waterSource: r.water_source || null
+          };
+        });
+
+        console.log("📦 المنتجات المحمّلة:", products.length);
+        
+        if (spinner) spinner.style.display = "none";
+        renderProducts();
+        
+      } catch (err) {
+        if (spinner) spinner.style.display = "none";
+        
+        if (err.name === 'AbortError') {
+          console.error("⚠️ انتهت مهلة تحميل المنتجات");
+          showToast("⚠️ استغرق تحميل المنتجات وقتاً طويلاً. جاري إعادة المحاولة...", "warning");
+        } else {
+          console.error("⚠️ فشل تحميل المنتجات:", err);
+          showToast("⚠️ تعذر تحميل المنتجات. تأكد من اتصال السيرفر", "danger");
+        }
+        
+        // إعادة المحاولة بعد تأخير
+        setTimeout(loadProducts, 3000);
+      }
+    }
+
+    // إظهار/إخفاء قسم توقع سعر الطناء
+    function toggleRentPredictionField() {
+      const productType = document.getElementById('inpType').value;
+      const rentPredictionSection = document.getElementById('rentPredictionSection');
+      
+      if (productType === 'palm') {
+        rentPredictionSection.style.display = 'block';
+      } else {
+        rentPredictionSection.style.display = 'none';
+      }
+    }
+
+    // حساب توقع سعر الطناء - تم تحديثه ليشمل جميع العوامل
+    function calculateRentPrediction() {
+      const age = parseInt(document.getElementById('inpPalmAge').value);
+      const health = document.getElementById('inpPalmHealth').value;
+      const palmType = document.getElementById('inpPalmType').value;
+      const governorate = document.getElementById('inpGovernorate').value;
+      const treeCount = parseInt(document.getElementById('inpTreeCount').value);
+      const area = parseFloat(document.getElementById('inpArea').value);
+      const waterSource = document.getElementById('inpWaterSource').value;
+      
+      // تحديد عامل العمر
+      let ageFactor = 1.0;
+      if (age <= 3) ageFactor = rentPredictionFactors.age["1-3"];
+      else if (age <= 7) ageFactor = rentPredictionFactors.age["4-7"];
+      else if (age <= 15) ageFactor = rentPredictionFactors.age["8-15"];
+      else if (age <= 25) ageFactor = rentPredictionFactors.age["16-25"];
+      else ageFactor = rentPredictionFactors.age["26+"];
+      
+      // عوامل أخرى
+      const healthFactor = rentPredictionFactors.health[health];
+      const typeFactor = rentPredictionFactors.type[palmType];
+      const locationFactor = rentPredictionFactors.location[governorate] || 1.0;
+      const waterSourceFactor = rentPredictionFactors.waterSource[waterSource] || 1.0;
+      
+      // عوامل إضافية بناءً على عدد الأشجار والمساحة
+      const treeCountFactor = Math.min(1 + (treeCount - 1) * 0.05, 2); // زيادة 5% لكل شجرة إضافية حتى 100%
+      const areaFactor = Math.min(1 + (area - 1) * 0.1, 1.5); // زيادة 10% لكل هكتار إضافي حتى 50%
+      
+      // حساب التوقع
+      const basePrice = rentPredictionFactors.basePrice;
+      const prediction = basePrice * ageFactor * healthFactor * typeFactor * 
+                        locationFactor * waterSourceFactor * treeCountFactor * areaFactor;
+      
+      // عرض النتيجة
+      const predictionValueElement = document.getElementById('predictionValue');
+      const predictionInfoElement = document.getElementById('predictionInfo');
+      const predictionResult = document.getElementById('rentPredictionResult');
+      
+      const roundedPrediction = Math.round(prediction * 10) / 10;
+      
+      predictionValueElement.textContent = `${roundedPrediction} ريال عماني`;
+      
+      // نص المعلومات
+      const currentLang = document.documentElement.lang;
+      if (currentLang === 'ar') {
+        predictionInfoElement.textContent = `التوقع الشهري لطناء النخيل بناءً على المعطيات`;
+      } else {
+        predictionInfoElement.textContent = `Monthly rent prediction based on provided data`;
+      }
+      
+      predictionResult.style.display = 'block';
+      
+      // حفظ قيمة التوقع في حقل السعر
+      document.getElementById('inpPrice').value = roundedPrediction;
+      
+      return roundedPrediction;
+    }
+
+    // تحميل التقييمات من localStorage
+    function loadRatings() {
+      const storedRatings = localStorage.getItem('productRatings');
+      if (storedRatings) {
+        try {
+          ratings = JSON.parse(storedRatings);
+        } catch (e) {
+          ratings = {};
+        }
+      } else {
+        ratings = {};
+      }
+    }
+
+    // حفظ التقييمات في localStorage
+    function saveRatings() {
+      localStorage.setItem('productRatings', JSON.stringify(ratings));
+    }
+
+    // إظهار الإشعارات
+    function showToast(message, type = 'info') {
+      const toastContainer = document.querySelector('.toast-container');
+      const toastId = 'toast-' + Date.now();
+      
+      const toastHTML = `
+        <div id="${toastId}" class="toast align-items-center text-bg-${type} border-0" role="alert">
+          <div class="d-flex">
+            <div class="toast-body">
+              ${message}
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+          </div>
+        </div>
+      `;
+      
+      toastContainer.insertAdjacentHTML('beforeend', toastHTML);
+      const toastElement = document.getElementById(toastId);
+      const toast = new bootstrap.Toast(toastElement);
+      toast.show();
+      
+      // إزالة العنصر من DOM بعد إخفائه
+      toastElement.addEventListener('hidden.bs.toast', () => {
+        toastElement.remove();
+      });
+    }
+
+    // ✅ دالة موحدة لتغيير اللغة (تستدعي النظام الموحد)
+    function toggleLanguage() {
+      if (typeof languageSwitcher !== 'undefined' && languageSwitcher) {
+        languageSwitcher.toggle();
+        console.log('✅ Language toggled via unified system');
+      } else {
+        console.warn('⚠️ Unified language switcher not initialized');
+        // Fallback to old behavior if switcher not loaded
+        const currentLang = document.documentElement.lang;
+        const newLang = currentLang === 'ar' ? 'en' : 'ar';
+        document.documentElement.lang = newLang;
+        document.documentElement.dir = newLang === 'ar' ? 'rtl' : 'ltr';
+        localStorage.setItem('preferredLanguage', newLang);
+      }
+      
+      // ✅ تحديث تفاصيل المنتج إذا كان Modal مفتوحاً
+      setTimeout(() => {
+        const modal = document.getElementById('productDetailsModal');
+        if (modal && modal.classList.contains('show')) {
+          updateProductDetailsLanguage();
+        }
+      }, 100);
+      
+      // ✅ تحديث صفحة المنتجات
+      renderProducts();
+    }
+    
+    // ✅ دالة جديدة لتحديث لغة تفاصيل المنتج
+    function updateProductDetailsLanguage() {
+      const titleElement = document.getElementById('productDetailsTitle');
+      if (!titleElement) return;
+      
+      const productName = titleElement.textContent;
+      const product = products.find(p => p.name === productName);
+      
+      if (product) {
+        showProductDetails(product.id);
+      }
+    }
+
+    // إدارة تسجيل الدخول - تم التصحيح هنا
+    function checkLoginState() {
+      const user = localStorage.getItem('loggedInUser');
+      currentUser = user;
+      
+      // ✅ التصحيح: التحقق من وجود العناصر قبل تعديلها
+      const addProductBtn = document.getElementById('addProductBtn');
+      const loginLink = document.getElementById('loginLink');
+      const myProductsFilter = document.getElementById('myProductsFilter');
+      const userProductsLink = document.getElementById('userProductsLink');
+      const exportBtn = document.querySelector('.export-btn');
+      const dashboardLink = document.getElementById('dashboardLinkHeader');
+      
+      if (addProductBtn) addProductBtn.style.display = user ? 'block' : 'none';
+      if (loginLink) loginLink.style.display = user ? 'none' : 'block';
+      if (myProductsFilter) myProductsFilter.style.display = user ? 'block' : 'none';
+      if (userProductsLink) userProductsLink.style.display = user ? 'block' : 'none';
+      
+      // إظهار زر التصدير للمشرف فقط
+      if (exportBtn) exportBtn.style.display = (user === 'admin') ? 'inline-block' : 'none';
+      
+      // إظهار رابط لوحة التحكم للمشرف فقط
+      if (dashboardLink) dashboardLink.style.display = (user === 'admin') ? 'inline-block' : 'none';
+      
+      if (user) {
+        const userName = document.getElementById('userName');
+        const adminLink = document.getElementById('adminLink');
+        
+        if (userName) userName.textContent = user;
+        if (adminLink) adminLink.style.display = user === 'admin' ? 'block' : 'none';
+        
+        // تحميل الإشعارات عند تسجيل الدخول
+        loadUserNotifications();
+        
+        // تحميل المفضلة
+        loadFavorites();
+      }
+      
+      loadRatings();
+      populateGovernorates();
+      applyFilters();
+      loadProducts(); // تحميل المنتجات من قاعدة البيانات
+      startAuctionUpdates();
+    }
+
+    // ✅ إدارة المفضلة - تحميل من localStorage
+    function loadFavorites() {
+      const stored = localStorage.getItem(`favorites_${currentUser}`);
+      favorites = stored ? JSON.parse(stored) : [];
+      updateFavoritesBadge();
+    }
+
+    // ✅ حفظ المفضلة في localStorage
+    function saveFavorites() {
+      localStorage.setItem(`favorites_${currentUser}`, JSON.stringify(favorites));
+      updateFavoritesBadge();
+    }
+
+    // ✅ إضافة/إزالة من المفضلة
+    function toggleFavorite(productId) {
+      if (!currentUser) {
+        showToast('يرجى تسجيل الدخول أولاً', 'warning');
+        return;
+      }
+
+      const index = favorites.indexOf(productId);
+      if (index > -1) {
+        favorites.splice(index, 1);
+        showToast('تم إزالة من المفضلة', 'info');
+      } else {
+        favorites.push(productId);
+        showToast('تم إضافة إلى المفضلة ❤️', 'success');
+      }
+      saveFavorites();
+      renderProducts(); // تحديث العرض
+    }
+
+    // ✅ تحديث شارة المفضلة
+    function updateFavoritesBadge() {
+      const badge = document.getElementById('favoritesBadge');
+      if (badge && favorites.length > 0) {
+        badge.textContent = favorites.length;
+        badge.style.display = 'inline-flex';
+      } else if (badge) {
+        badge.style.display = 'none';
+      }
+    }
+
+    // ✅ عرض لوحة المفضلة
+    function toggleFavoritesPanel() {
+      const favProducts = products.filter(p => favorites.includes(p.id));
+      if (favProducts.length === 0) {
+        showToast('لا توجد منتجات في المفضلة', 'info');
+        return;
+      }
+
+      // يمكن إضافة modal منفصلة للمفضلة هنا
+      showToast(`لديك ${favProducts.length} منتج في المفضلة`, 'info');
+    }
+
+    // ✅ حفظ المنتج في قاعدة البيانات - الإصدار المحسن
+    async function saveProductToServer(newProduct) {
+      const maxRetries = 2; // تقليل عدد المحاولات
+      let retryCount = 0;
+      
+      while (retryCount < maxRetries) {
+        try {
+          console.log("💾 محاولة حفظ المنتج (المحاولة " + (retryCount + 1) + "):", newProduct.name);
+          
+          // ✅ إضافة تأخير متزايد مع كل محاولة
+          if (retryCount > 0) {
+            await new Promise(resolve => setTimeout(resolve, 1000 * retryCount));
+          }
+
+          const res = await fetch('http://localhost:3333/api/products', {
+            method: 'POST',
+            headers: { 
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify(newProduct)
+          });
+          
+          let data;
+          const responseText = await res.text();
+          
+          try {
+            data = JSON.parse(responseText);
+          } catch (parseError) {
+            console.error("❌ فشل في تحليل استجابة الخادم:", responseText);
+            throw new Error("استجابة غير صالحة من الخادم");
+          }
+
+          if (res.ok) {
+            console.log('✅ تم حفظ المنتج بنجاح:', data.id);
+            showToast('✅ تم حفظ المنتج في قاعدة البيانات بنجاح', 'success');
+            await loadProducts(); // انتظار تحميل المنتجات قبل الإرجاع
+            return true;
+          } else {
+            // ✅ معالجة خطأ database locked بشكل خاص
+            if (data.error && (data.error.includes('locked') || data.error.includes('database') || data.error.includes('SQLITE_BUSY'))) {
+              console.warn(`⚠️ قاعدة البيانات مقفولة، إعادة المحاولة ${retryCount + 1}/${maxRetries}`);
+              retryCount++;
+              if (retryCount < maxRetries) {
+                showToast(`⚠️ قاعدة البيانات مشغولة، جاري إعادة المحاولة (${retryCount + 1}/${maxRetries})...`, 'warning');
+                continue;
+              } else {
+                showToast('❌ فشل في حفظ المنتج بعد عدة محاولات. قاعدة البيانات مشغولة', 'danger');
+                return false;
+              }
+            }
+            
+            // ✅ معالجة أخطاء الخادم الأخرى
+            const errorMessage = data.error || data.message || 'فشل غير معروف في حفظ المنتج';
+            console.error("❌ خطأ من الخادم:", errorMessage);
+            showToast(`❌ ${errorMessage}`, 'danger');
+            return false;
+          }
+        } catch (err) {
+          retryCount++;
+          console.error('⚠️ خطأ أثناء الاتصال بالخادم:', err.message);
+          
+          if ((err.message.includes('locked') || err.message.includes('database') || err.message.includes('SQLITE_BUSY')) && retryCount < maxRetries) {
+            console.warn(`⚠️ قاعدة البيانات مقفولة، إعادة المحاولة ${retryCount}/${maxRetries}`);
+            showToast(`⚠️ قاعدة البيانات مشغولة، جاري إعادة المحاولة (${retryCount}/${maxRetries})...`, 'warning');
+            continue;
+          }
+          
+          if (err.message.includes('Failed to fetch')) {
+            showToast('⚠️ تعذر الاتصال بالخادم. تأكد من تشغيل السيرفر', 'danger');
+          } else {
+            showToast('⚠️ فشل الاتصال بقاعدة البيانات: ' + err.message, 'danger');
+          }
+          return false;
+        }
+      }
+      
+      return false;
+    }
+
+    // ✅ حذف المنتج من قاعدة البيانات - تم التحديث
+    async function deleteProduct(id) {
+      if (!currentUser) return;
+      
+      const product = products.find(p => p.id === id);
+      
+      if (currentUser !== 'admin' && product.owner !== currentUser) {
+        showToast('ليس لديك الصلاحية لحذف هذا المنتج', 'danger');
+        return;
+      }
+
+      const currentLang = document.documentElement.lang;
+      const confirmMessage = currentLang === 'ar' 
+        ? 'هل أنت متأكد من حذف هذا المنتج؟'
+        : 'Are you sure you want to delete this product?';
+      
+      if (confirm(confirmMessage)) {
+        try {
+          const res = await fetch(`http://localhost:3333/api/products/${id}`, {
+            method: 'DELETE'
+          });
+
+          if (res.ok) {
+            showToast(currentLang === 'ar' ? 'تم حذف المنتج بنجاح' : 'Product deleted successfully', 'success');
+            loadProducts(); // إعادة تحميل المنتجات
+            return;
+          } else {
+            const errorData = await res.json();
+            showToast(errorData.error || 'فشل في حذف المنتج', 'danger');
+            return;
+          }
+        } catch (err) {
+          console.error('Error deleting product:', err);
+          showToast('فشل الاتصال بالخادم', 'danger');
+          return;
+        }
+      }
+    }
+
+    // الحصول على متوسط تقييم المنتج
+    function getProductRating(productId) {
+      if (!ratings[productId] || ratings[productId].length === 0) {
+        return { average: 0, count: 0 };
+      }
+      
+      const sum = ratings[productId].reduce((total, rating) => total + rating.rating, 0);
+      const average = sum / ratings[productId].length;
+      
+      return {
+        average: Math.round(average * 10) / 10,
+        count: ratings[productId].length
+      };
+    }
+
+    // إضافة تقييم جديد للمنتج
+    async function addRating(productId, ratingValue, comment = '') {
+      const currentLang = document.documentElement.lang;
+      if (!currentUser) {
+        const msg = currentLang === 'ar' ? 'يجب تسجيل الدخول لتقييم المنتجات' : 'You must be logged in to rate products';
+        showToast(msg, 'warning');
+        return;
+      }
+
+      try {
+        const response = await fetch('http://localhost:3333/api/ratings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            product_id: productId,
+            rated_by: currentUser,
+            rating: ratingValue,
+            comment: comment
+          })
+        });
+
+        if (response.ok) {
+          const successMsg = currentLang === 'ar' ? 'تم إضافة التقييم بنجاح' : 'Rating submitted successfully';
+          showToast(successMsg, 'success');
+          
+          // تحديث التقييمات من قاعدة البيانات
+          await loadAllRatings();
+          
+          // تحديث الواجهة بدون تحميل الصفحة كاملة
+          const modal = document.getElementById('productDetailsModal');
+          if (modal && modal.classList.contains('show')) {
+            setTimeout(() => showProductDetails(productId), 300);
+          }
+        } else {
+          const failMsg = currentLang === 'ar' ? 'فشل في إضافة التقييم' : 'Failed to submit rating';
+          showToast(failMsg, 'danger');
+        }
+      } catch (error) {
+        console.error('Rating error:', error);
+        const errMsg = currentLang === 'ar' ? 'حدث خطأ أثناء التقييم' : 'Error submitting rating';
+        showToast(errMsg, 'danger');
+      }
+    }
+    
+    // تحديث جميع التقييمات من قاعدة البيانات
+    async function loadAllRatings() {
+      try {
+        const response = await fetch('http://localhost:3333/api/ratings');
+        if (response.ok) {
+          const allRatings = await response.json();
+          ratings = {};
+          if (Array.isArray(allRatings)) {
+            allRatings.forEach(rating => {
+              if (!ratings[rating.product_id]) {
+                ratings[rating.product_id] = [];
+              }
+              ratings[rating.product_id].push({
+                user: rating.rated_by,
+                rating: rating.rating,
+                comment: rating.comment,
+                date: rating.created_at
+              });
+            });
+          }
+          saveRatings();
+        }
+      } catch (error) {
+        console.error('Error loading ratings:', error);
+      }
+    }
+
+    // تطبيق الفلاتر
+    function applyFilters() {
+      currentFilters.search = document.getElementById('searchFilter').value.toLowerCase();
+      currentFilters.productType = document.getElementById('productTypeFilter').value;
+      currentFilters.category = document.getElementById('categoryFilter').value;
+      currentFilters.sortBy = document.getElementById('sortFilter').value;
+      currentFilters.showMyProducts = document.getElementById('showMyProducts')?.checked || false;
+      currentPage = 1;
+      renderProducts();
+    }
+
+    // إعادة تعيين الفلاتر
+    function resetFilters() {
+      document.getElementById('searchFilter').value = '';
+      document.getElementById('productTypeFilter').value = '';
+      document.getElementById('categoryFilter').value = '';
+      document.getElementById('sortFilter').value = 'newest';
+      if (document.getElementById('showMyProducts')) {
+        document.getElementById('showMyProducts').checked = false;
+      }
+      applyFilters();
+      showToast('تم إعادة تعيين الفلاتر', 'info');
+    }
+
+    // عرض منتجاتي فقط
+    function showMyProducts() {
+      document.getElementById('showMyProducts').checked = true;
+      applyFilters();
+    }
+
+    // تصفية المنتجات
+    function filterProducts() {
+      let filtered = products.filter(product => {
+        const matchesSearch = !currentFilters.search || 
+          product.name.toLowerCase().includes(currentFilters.search) ||
+          product.desc.toLowerCase().includes(currentFilters.search);
+        
+        const matchesType = !currentFilters.productType || product.type === currentFilters.productType;
+        
+        const matchesCategory = !currentFilters.category || product.category === currentFilters.category;
+        
+        const matchesOwner = !currentFilters.showMyProducts || product.owner === currentUser;
+        
+        return matchesSearch && matchesType && matchesCategory && matchesOwner;
+      });
+      
+      filtered.sort((a, b) => {
+        switch(currentFilters.sortBy) {
+          case 'oldest':
+            return a.date - b.date;
+          case 'price-low':
+            const priceA = Number(a.category === 'auction' ? (getCurrentBid(a.id) || a.startPrice) : a.price);
+            const priceB = Number(b.category === 'auction' ? (getCurrentBid(b.id) || b.startPrice) : b.price);
+            return priceA - priceB;
+          case 'price-high':
+            const priceA2 = Number(a.category === 'auction' ? (getCurrentBid(a.id) || a.startPrice) : a.price);
+            const priceB2 = Number(b.category === 'auction' ? (getCurrentBid(b.id) || b.startPrice) : b.price);
+            return priceB2 - priceA2;
+          case 'name':
+            return a.name.localeCompare(b.name);
+          case 'rating':
+            const ratingA = getProductRating(a.id).average;
+            const ratingB = getProductRating(b.id).average;
+            return ratingB - ratingA;
+          case 'auction-ending':
+            if (a.category === 'auction' && b.category === 'auction') {
+              return a.endDate - b.endDate;
+            } else if (a.category === 'auction') {
+              return -1;
+            } else if (b.category === 'auction') {
+              return 1;
+            } else {
+              return b.date - a.date;
+            }
+          case 'newest':
+          default:
+            return b.date - a.date;
+        }
+      });
+      
+      return filtered;
+    }
+
+    // إنشاء نجوم التقييم القابلة للنقر
+    function generateInteractiveRatingStars(productId, currentRating = 0) {
+      let starsHTML = '';
+      for (let i = 1; i <= 5; i++) {
+        const isActive = i <= currentRating;
+        starsHTML += `
+          <span class="star ${isActive ? 'active' : ''}" 
+                 onclick="rateProduct(${productId}, ${i})"
+                 onmouseover="highlightStars(${i})"
+                 onmouseout="resetStars(${productId})"
+                 data-rating="${i}">
+            <i class="fas fa-star"></i>
+          </span>
+        `;
+      }
+      return starsHTML;
+    }
+
+    // تسليط الضوء على النجوم عند المرور
+    function highlightStars(rating) {
+      document.querySelectorAll('.rating-stars .star').forEach((star, index) => {
+        if (index < rating) {
+          star.classList.add('active');
+        } else {
+          star.classList.remove('active');
+        }
+      });
+    }
+
+    // إعادة تعيين النجوم بعد المرور
+    function resetStars(productId) {
+      const currentRating = getUserRating(productId);
+      document.querySelectorAll('.rating-stars .star').forEach((star, index) => {
+        if (index < currentRating) {
+          star.classList.add('active');
+        } else {
+          star.classList.remove('active');
+        }
+      });
+    }
+
+    // الحصول على تقييم المستخدم الحالي للمنتج
+    function getUserRating(productId) {
+      if (!ratings[productId] || !currentUser) return 0;
+      
+      const userRating = ratings[productId].find(r => r.user === currentUser);
+      return userRating ? userRating.rating : 0;
+    }
+
+    // تقييم المنتج
+    function rateProduct(productId, rating) {
+      if (!currentUser) {
+        const currentLang = document.documentElement.lang;
+        const msg = currentLang === 'ar' ? 'يجب تسجيل الدخول لتقييم المنتجات' : 'You must be logged in to rate products';
+        showToast(msg, 'warning');
+        return;
+      }
+      
+      // Store rating in global variable for use in modal
+      window.currentRatingData = { productId, rating };
+      
+      // Show comment modal
+      const ratingModalElement = document.getElementById('ratingCommentModal');
+      if (ratingModalElement) {
+        const modal = new bootstrap.Modal(ratingModalElement);
+        // Clear previous comment
+        const commentField = document.getElementById('ratingComment');
+        if (commentField) commentField.value = '';
+        modal.show();
+      } else {
+        // If modal doesn't exist, submit without comment
+        addRating(productId, rating, '');
+      }
+    }
+
+    // عرض المنتجات - تم التحديث لضمان عرض المنتجات مباشرة بعد الحفظ
+    function renderProducts() {
+      const filteredProducts = filterProducts();
+      const productList = document.getElementById('productList');
+      productList.innerHTML = '';
+
+      const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
+      
+      const startIndex = (currentPage - 1) * productsPerPage;
+      const endIndex = startIndex + productsPerPage;
+      const productsToShow = filteredProducts.slice(startIndex, endIndex);
+
+      productsToShow.forEach(product => {
+        const productRating = getProductRating(product.id);
+        const isAuction = product.category === 'auction';
+        const badgeClass = isAuction ? 'badge-auction' : 'badge-normal';
+        const badgeText = isAuction ? (document.documentElement.lang === 'ar' ? 'مزاد' : 'Auction') : getTypeLabel(product.type);
+        
+        let priceHTML = '';
+        if (isAuction) {
+          const currentBid = getCurrentBid(product.id);
+          const isEnded = !product.endDate || product.endDate <= Date.now();
+
+          // نضع id للعداد كي نحدّثه كل ثانية
+          priceHTML = `
+            <p class="text-primary fw-bold mb-1">
+              ${document.documentElement.lang === 'ar' ? 'أعلى مزايدة:' : 'Highest Bid:'}
+              ${(currentBid ?? product.startPrice ?? '—')} ${document.documentElement.lang === 'ar' ? 'ريال عماني' : 'OMR'}
+            </p>
+            <p id="timer-${product.id}" class="text-muted mb-1 ${isEnded ? 'text-danger' : ''}">
+              ${isEnded
+                ? (document.documentElement.lang === 'ar' ? 'انتهى المزاد' : 'Auction Ended')
+                : `${document.documentElement.lang === 'ar' ? 'ينتهي في:' : 'Ends in:'} ${formatTimeRemaining(product.endDate - Date.now())}`
+              }
+            </p>
+          `;
+        } else {
+          priceHTML = `<p class="text-primary fw-bold mb-1">${document.documentElement.lang === 'ar' ? 'السعر:' : 'Price:'} ${product.price} ${document.documentElement.lang === 'ar' ? 'ريال عماني' : 'OMR'}</p>`;
+        }
+        
+        // إضافة عرض توقع سعر الطناء إذا كان المنتج من نوع نخيل
+        if (product.type === 'palm' && product.rentPrediction) {
+          priceHTML += `
+            <div class="mt-2 p-2 rent-prediction-card rounded">
+              <div class="d-flex justify-content-between align-items-center">
+                <small class="text-primary">${document.documentElement.lang === 'ar' ? 'توقع الطناء:' : 'Rent Prediction:'}</small>
+                <strong class="prediction-value">${product.rentPrediction} ${document.documentElement.lang === 'ar' ? 'ريال عماني' : 'OMR'}</strong>
+              </div>
+              <small class="prediction-info">${document.documentElement.lang === 'ar' ? 'شهرياً' : 'Monthly'}</small>
+            </div>
+          `;
+        }
+        
+        // تحديد الكلاس بناءً على حالة المنتج
+        const productCardClass = product.category === 'sold' ? 'sold-product' : 
+                                product.category === 'rented' ? 'rented-product' : '';
+        const statusBarClass = product.category === 'sold' ? 'sold' : 
+                               product.category === 'rented' ? 'rented' : '';
+        
+        const card = `
+          <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm border-0 product-card ${productCardClass}">
+              ${product.category === 'sold' || product.category === 'rented' ? `<div class="product-status-bar ${statusBarClass}"></div>` : ''}
+              <div class="product-badge ${badgeClass}">${badgeText}</div>
+              ${product.category === 'sold' ? `<div class="product-sold-badge"><div class="sold-stamp">${document.documentElement.lang === 'ar' ? '✓ تم البيع' : '✓ SOLD'}</div></div>` : ''}
+              ${product.category === 'rented' ? `<div class="rented-stamp">${document.documentElement.lang === 'ar' ? '✓ تم التأجير' : '✓ RENTED'}</div>` : ''}
+              ${isAuction && product.endDate > Date.now() ? `<span class="auction-live">${document.documentElement.lang === 'ar' ? 'مباشر' : 'LIVE'}</span>` : ''}
+              <div class="product-image-container">
+                <img src="${product.image}" class="product-image" alt="${product.name}" onclick="showProductDetails(${product.id})" style="cursor: pointer;">
+              </div>
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                  <h5 class="card-title flex-grow-1" onclick="showProductDetails(${product.id})" style="cursor: pointer; margin: 0;">${product.name}</h5>
+                  <button class="btn btn-sm p-1 favorites-btn ${favorites.includes(product.id) ? 'active' : ''}" onclick="toggleFavorite(${product.id})" style="margin-left: 8px;">
+                    <i class="fas fa-heart" style="color: ${favorites.includes(product.id) ? '#ff6b6b' : '#ccc'};"></i>
+                  </button>
+                </div>
+                <div class="product-rating">
+                  ${generateRatingStars(productRating.average)}
+                  <small class="text-muted">(${productRating.count})</small>
+                </div>
+                ${product.location ? `<div class="product-location"><i class="fas fa-map-marker-alt"></i> ${product.location}</div>` : ''}
+                <p class="card-text text-muted flex-grow-1">${product.desc.length > 100 ? product.desc.substring(0, 100) + '...' : product.desc}</p>
+                ${priceHTML}
+                <p class="text-muted mb-2">${getCategoryLabel(product.category)}</p>
+                ${currentUser === 'admin' ? `<p class="text-small text-muted">${document.documentElement.lang === 'ar' ? 'المالك:' : 'Owner:'} ${product.owner}</p>` : ''}
+                ${product.category === 'sold' ? `<span class="status-badge sold"><i class="fas fa-check-circle me-1"></i> ${document.documentElement.lang === 'ar' ? '✓ تم البيع' : '✓ SOLD'}</span>` : ''}
+                ${product.category === 'rented' ? `<span class="status-badge rented"><i class="fas fa-check-circle me-1"></i> ${document.documentElement.lang === 'ar' ? '✓ مؤجّر' : '✓ RENTED'}</span>` : ''}
+                <div class="product-actions">
+                  <button class="btn btn-outline-primary flex-fill" onclick="showProductDetails(${product.id})">
+                    <i class="fas fa-eye me-1"></i> ${document.documentElement.lang === 'ar' ? 'التفاصيل' : 'Details'}
+                  </button>
+                  ${product.category === 'for-rent' && (product.type === 'palm' || product.type === 'tools') && currentUser && currentUser !== product.owner ? `
+                    <button class="btn btn-success" onclick="showRentRequestModal(${product.id})">
+                      <i class="fas fa-handshake me-1"></i> ${document.documentElement.lang === 'ar' ? 'طلب إيجار' : 'Rent Request'}
+                    </button>
+                  ` : ''}
+                  ${product.category === 'for-sale' && currentUser && currentUser !== product.owner ? `
+                    <button class="btn btn-warning" onclick="submitPurchaseRequest(${product.id})">
+                      <i class="fas fa-shopping-cart me-1"></i> ${document.documentElement.lang === 'ar' ? 'طلب شراء' : 'Buy Now'}
+                    </button>
+                  ` : ''}
+                  ${isAuction && product.endDate > Date.now() ? `
+                    <button class="btn btn-warning" onclick="showBidModal(${product.id})">
+                      <i class="fas fa-gavel me-1"></i> ${document.documentElement.lang === 'ar' ? 'مزايدة' : 'Bid'}
+                    </button>
+                  ` : ''}
+                  ${(currentUser === product.owner || currentUser === 'admin') ? `
+                    <button class="btn btn-danger" onclick="deleteProduct(${product.id})">
+                      <i class="fas fa-trash"></i>
+                    </button>` : ''}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        productList.insertAdjacentHTML('beforeend', card);
+      });
+
+      const currentLang = document.documentElement.lang;
+      document.getElementById('productsCount').textContent = 
+        currentLang === 'ar' 
+          ? `عرض ${productsToShow.length} من ${filteredProducts.length} منتج`
+          : `Showing ${productsToShow.length} of ${filteredProducts.length} products`;
+      
+      document.getElementById('noProductsMessage').style.display = 
+        filteredProducts.length ? 'none' : 'block';
+      
+      renderPagination(totalPages);
+    }
+
+    // إنشاء نجوم التقييم
+    function generateRatingStars(rating) {
+      let stars = '';
+      const fullStars = Math.floor(rating);
+      const hasHalfStar = rating % 1 !== 0;
+      
+      for (let i = 0; i < fullStars; i++) {
+        stars += '<i class="fas fa-star"></i>';
+      }
+      
+      if (hasHalfStar) {
+        stars += '<i class="fas fa-star-half-alt"></i>';
+      }
+      
+      const emptyStars = 5 - Math.ceil(rating);
+      for (let i = 0; i < emptyStars; i++) {
+        stars += '<i class="far fa-star"></i>';
+      }
+      
+      return stars;
+    }
+
+    // الحصول على تسمية النوع
+    function getTypeLabel(type) {
+      const typeLabels = {
+        'dates': document.documentElement.lang === 'ar' ? 'تمور' : 'Dates',
+        'palm': document.documentElement.lang === 'ar' ? 'نخيل' : 'Palm Trees',
+        'seedlings': document.documentElement.lang === 'ar' ? 'شتلات' : 'Seedlings',
+        'tools': document.documentElement.lang === 'ar' ? 'أدوات' : 'Tools',
+        'other': document.documentElement.lang === 'ar' ? 'أخرى' : 'Other'
+      };
+      return typeLabels[type] || type;
+    }
+
+    // الحصول على تسمية التصنيف
+    function getCategoryLabel(category) {
+      const categoryLabels = {
+        'for-rent': document.documentElement.lang === 'ar' ? 'للطناء' : 'For Rent',
+        'for-sale': document.documentElement.lang === 'ar' ? 'للبيع' : 'For Sale',
+        'auction': document.documentElement.lang === 'ar' ? 'مزاد' : 'Auction'
+      };
+      return categoryLabels[category] || category;
+    }
+
+    // إنشاء أرقام الصفحات
+    function renderPagination(totalPages) {
+      const pagination = document.getElementById('pagination');
+      pagination.innerHTML = '';
+      
+      if (totalPages <= 1) return;
+      
+      const currentLang = document.documentElement.lang;
+      const prevText = currentLang === 'ar' ? 'السابق' : 'Previous';
+      const nextText = currentLang === 'ar' ? 'التالي' : 'Next';
+      
+      const prevLi = document.createElement('li');
+      prevLi.className = `page-item ${currentPage === 1 ? 'disabled' : ''}`;
+      prevLi.innerHTML = `<a class="page-link" href="#" onclick="changePage(${currentPage - 1})">${prevText}</a>`;
+      pagination.appendChild(prevLi);
+      
+      for (let i = 1; i <= totalPages; i++) {
+        const li = document.createElement('li');
+        li.className = `page-item ${i === currentPage ? 'active' : ''}`;
+        li.innerHTML = `<a class="page-link" href="#" onclick="changePage(${i})">${i}</a>`;
+        pagination.appendChild(li);
+      }
+      
+      const nextLi = document.createElement('li');
+      nextLi.className = `page-item ${currentPage === totalPages ? 'disabled' : ''}`;
+      nextLi.innerHTML = `<a class="page-link" href="#" onclick="changePage(${currentPage + 1})">${nextText}</a>`;
+      pagination.appendChild(nextLi);
+    }
+
+    // تغيير الصفحة
+    function changePage(page) {
+      const filteredProducts = filterProducts();
+      const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
+      
+      if (page < 1 || page > totalPages) return;
+      
+      currentPage = page;
+      renderProducts();
+      
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // عرض تفاصيل المنتج - تم تحديثه ليشمل جميع بيانات CSV
+    async function showProductDetails(productId) {
+      const product = products.find(p => p.id === productId);
+      await loadBidsFromDB(productId);
+      if (!product) return;
+      
+      // الحصول على اللغة الحالية من HTML أو localStorage
+      const currentLang = document.documentElement.lang || localStorage.getItem('preferredLanguage') || 'ar';
+      
+      document.getElementById('productDetailsTitle').textContent = product.name;
+      
+      const productRating = getProductRating(productId);
+      const userRating = getUserRating(productId);
+      const isAuction = product.category === 'auction';
+      
+      let auctionHTML = '';
+      if (isAuction) {
+        const currentBid = getCurrentBid(product.id);
+        const timeRemaining = formatTimeRemaining(product.endDate - Date.now());
+        const isEnded = product.endDate <= Date.now();
+        const bidHistory = getBidHistory(product.id);
+        
+        auctionHTML = `
+          <div class="auction-info">
+            <h5 class="text-center ${isEnded ? 'text-danger' : 'text-primary'}">
+              <i class="fas fa-gavel me-2"></i>
+              ${isEnded ? (currentLang === 'ar' ? 'انتهى المزاد' : 'Auction Ended') : (currentLang === 'ar' ? 'مزاد نشط' : 'Active Auction')}
+            </h5>
+            <div class="current-bid">${currentBid || product.startPrice} ${currentLang === 'ar' ? 'ريال عماني' : 'OMR'}</div>
+            <div class="auction-timer ${isEnded ? 'text-danger' : ''}">
+              ${isEnded ? (currentLang === 'ar' ? 'انتهى المزاد' : 'Auction Ended') : `${currentLang === 'ar' ? 'ينتهي في:' : 'Ends in:'} ${timeRemaining}`}
+            </div>
+            ${!isEnded ? `
+              <div class="text-center mt-3">
+                <button class="btn btn-warning btn-lg" onclick="showBidModal(${product.id})">
+                  <i class="fas fa-gavel me-2"></i> ${currentLang === 'ar' ? 'قدم مزايدة' : 'Place Bid'}
+                </button>
+              </div>
+            ` : ''}
+            ${bidHistory.length > 0 ? `
+              <div class="bid-history">
+                <h6>${currentLang === 'ar' ? 'تاريخ المزايدات' : 'Bid History'}</h6>
+                ${bidHistory.map(bid => `
+                  <div class="bid-item">
+                    <div>
+                      <span class="bidder-name">${bid.bidder}</span>
+                      <div class="bid-time">${new Date(bid.ts).toLocaleString(currentLang === 'ar' ? 'ar-OM' : 'en-US')}</div>
+                    </div>
+                    <span class="bid-amount">${bid.amount} ${currentLang === 'ar' ? 'ريال عماني' : 'OMR'}</span>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `
+              <p class="text-center text-muted mt-3">${currentLang === 'ar' ? 'لا توجد مزايدات حتى الآن' : 'No bids yet'}</p>
+            `}
+          </div>
+        `;
+      }
+      
+      // إضافة قسم توقع سعر الطناء في تفاصيل المنتج
+      let rentPredictionHTML = '';
+      if (product.type === 'palm' && product.rentPrediction) {
+        rentPredictionHTML = `
+          <div class="card rent-prediction-card mt-3">
+            <div class="card-body">
+              <h5><i class="fas fa-chart-line me-2"></i> ${currentLang === 'ar' ? 'توقع سعر الطناء' : 'Rent Prediction'}</h5>
+              <div class="text-center py-3">
+                <div class="prediction-value">${product.rentPrediction} ${currentLang === 'ar' ? 'ريال عماني' : 'OMR'}</div>
+                <div class="prediction-info">${currentLang === 'ar' ? 'شهرياً (تقديري)' : 'Monthly (Estimated)'}</div>
+              </div>
+              ${product.palmAge || product.palmHealth || product.palmType ? `
+                <div class="mt-3">
+                  <h6>${currentLang === 'ar' ? 'عوامل التوقع:' : 'Prediction Factors:'}</h6>
+                  <ul class="list-group list-group-flush">
+                    ${product.palmAge ? `<li class="list-group-item d-flex justify-content-between">
+                      <span>${currentLang === 'ar' ? 'العمر:' : 'Age:'}</span>
+                      <span>${product.palmAge} ${currentLang === 'ar' ? 'سنوات' : 'years'}</span>
+                    </li>` : ''}
+                    ${product.palmHealth ? `<li class="list-group-item d-flex justify-content-between">
+                      <span>${currentLang === 'ar' ? 'الحالة الصحية:' : 'Health:'}</span>
+                      <span>${getHealthLabel(product.palmHealth, currentLang)}</span>
+                    </li>` : ''}
+                    ${product.palmType ? `<li class="list-group-item d-flex justify-content-between">
+                      <span>${currentLang === 'ar' ? 'نوع النخيل:' : 'Palm Type:'}</span>
+                      <span>${getPalmTypeLabel(product.palmType, currentLang)}</span>
+                    </li>` : ''}
+                    ${product.treeCount ? `<li class="list-group-item d-flex justify-content-between">
+                      <span>${currentLang === 'ar' ? 'عدد الأشجار:' : 'Tree Count:'}</span>
+                      <span>${product.treeCount}</span>
+                    </li>` : ''}
+                    ${product.area ? `<li class="list-group-item d-flex justify-content-between">
+                      <span>${currentLang === 'ar' ? 'المساحة:' : 'Area:'}</span>
+                      <span>${product.area} ${currentLang === 'ar' ? 'هكتار' : 'hectares'}</span>
+                    </li>` : ''}
+                    ${product.waterSource ? `<li class="list-group-item d-flex justify-content-between">
+                      <span>${currentLang === 'ar' ? 'مصدر المياه:' : 'Water Source:'}</span>
+                      <span>${getWaterSourceLabel(product.waterSource, currentLang)}</span>
+                    </li>` : ''}
+                  </ul>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+      
+      const detailsContent = `
+        <div class="row">
+          <div class="col-md-6">
+            <div class="position-relative">
+              ${product.category === 'sold' ? `<div class="product-sold-badge"><div class="sold-stamp">${currentLang === 'ar' ? '✓ تم البيع' : '✓ SOLD'}</div></div>` : ''}
+              <img src="${product.image}" class="img-fluid rounded product-image" alt="${product.name}">
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h4 class="text-primary mb-0">${product.name}</h4>
+              <button class="btn btn-sm p-2 favorites-btn ${favorites.includes(productId) ? 'active' : ''}" onclick="toggleFavorite(${productId})" title="${currentLang === 'ar' ? 'أضف إلى المفضلة' : 'Add to Favorites'}">
+                <i class="fas fa-heart" style="font-size: 18px; color: ${favorites.includes(productId) ? '#ff6b6b' : '#ccc'};"></i>
+              </button>
+            </div>
+            
+            <div class="rating-summary">
+              <div class="rating-average">${productRating.average > 0 ? productRating.average : currentLang === 'ar' ? 'لا يوجد' : 'No rating'}</div>
+              <div>
+                <div class="product-rating">
+                  ${generateRatingStars(productRating.average)}
+                </div>
+                <div class="rating-count">${productRating.count} ${currentLang === 'ar' ? 'تقييم' : 'ratings'}</div>
+              </div>
+            </div>
+            
+            <p class="mb-3">${product.desc}</p>
+            <div class="mb-2"><strong>${currentLang === 'ar' ? 'النوع:' : 'Type:'}</strong> ${getTypeLabel(product.type)}</div>
+            <div class="mb-2"><strong>${currentLang === 'ar' ? 'التصنيف:' : 'Category:'}</strong> ${getCategoryLabel(product.category)}</div>
+            ${product.location ? `<div class="mb-2"><strong>${currentLang === 'ar' ? 'الموقع:' : 'Location:'}</strong> <i class="fas fa-map-marker-alt ms-1"></i> ${product.location}</div>` : ''}
+            ${!isAuction ? `<div class="mb-2"><strong>${currentLang === 'ar' ? 'السعر:' : 'Price:'}</strong> <span class="text-primary fw-bold">${product.price} ${currentLang === 'ar' ? 'ريال عماني' : 'OMR'}</span></div>` : ''}
+            <div class="mb-3">
+              <strong>${currentLang === 'ar' ? 'رقم التواصل:' : 'Contact Number:'}</strong> 
+              <span class="text-primary fw-bold">${product.phone || (currentLang === 'ar' ? 'غير متوفر' : 'Not available')}</span>
+            </div>
+            ${currentUser === 'admin' ? `<div class="mb-2"><strong>${currentLang === 'ar' ? 'المالك:' : 'Owner:'}</strong> ${product.owner}</div>` : ''}
+            
+            <!-- Action Buttons -->
+            <div class="mt-4 btn-group-vertical w-100 gap-2">
+              ${!isAuction && product.category === 'for-rent' && currentUser && currentUser !== product.owner ? `
+                <button class="btn btn-info w-100" onclick="openRentForm(${productId}, '${product.name}')">
+                  <i class="fas fa-home me-2"></i> ${currentLang === 'ar' ? 'طلب إيجار' : 'Request Rental'}
+                </button>
+              ` : ''}
+              
+              ${!isAuction && product.category === 'for-sale' && currentUser && currentUser !== product.owner ? `
+                <button class="btn btn-success w-100" onclick="openPurchaseForm(${productId}, '${product.name}', ${product.price})">
+                  <i class="fas fa-shopping-cart me-2"></i> ${currentLang === 'ar' ? 'شراء الآن' : 'Purchase Now'}
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+        
+        <!-- Rating Section -->
+        ${currentUser ? `
+          <div class="mt-4 p-3 bg-light rounded">
+            <h5>${currentLang === 'ar' ? 'قيم هذا المنتج:' : 'Rate this product:'}</h5>
+            <div class="rating-stars d-flex gap-2">
+              ${generateInteractiveRatingStars(productId, userRating)}
+            </div>
+            <small class="text-muted d-block mt-2">${currentLang === 'ar' ? 'يمكنك أيضاً إضافة تعليق (اختياري)' : 'You can also add a comment (optional)'}</small>
+          </div>
+        ` : `
+          <div class="alert alert-info mt-4">
+            <i class="fas fa-info-circle me-2"></i>
+            <a href="login.html" class="alert-link">${currentLang === 'ar' ? 'سجل الدخول' : 'Login'}</a> ${currentLang === 'ar' ? 'لتتمكن من تقييم هذا المنتج' : 'to rate this product'}
+          </div>
+        `}
+        
+        ${rentPredictionHTML}
+        
+        ${auctionHTML}
+        
+        ${ratings[productId] && ratings[productId].length > 0 ? `
+          <div class="mt-4">
+            <h5>${currentLang === 'ar' ? 'تقييمات المستخدمين' : 'User Reviews'}</h5>
+            <div class="reviews">
+              ${ratings[productId].map(review => `
+                <div class="review border-bottom pb-3 mb-3">
+                  <div class="d-flex justify-content-between">
+                    <div class="review-rating">
+                      ${generateRatingStars(review.rating)}
+                    </div>
+                    <small class="text-muted">${new Date(review.date).toLocaleDateString(currentLang === 'ar' ? 'ar-OM' : 'en-US')}</small>
+                  </div>
+                  ${review.comment ? `<p class="mt-2 mb-0">${review.comment}</p>` : ''}
+                  <small class="text-muted">- ${review.user}</small>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+      `;
+      
+      document.getElementById('productDetailsContent').innerHTML = detailsContent;
+      
+      const modal = new bootstrap.Modal(document.getElementById('productDetailsModal'));
+      modal.show();
+    }
+
+    // الحصول على تسمية الحالة الصحية
+    function getHealthLabel(health, lang) {
+      const healthLabels = {
+        'excellent': lang === 'ar' ? 'ممتازة' : 'Excellent',
+        'good': lang === 'ar' ? 'جيدة' : 'Good',
+        'average': lang === 'ar' ? 'متوسطة' : 'Average',
+        'poor': lang === 'ar' ? 'ضعيفة' : 'Poor'
+      };
+      return healthLabels[health] || health;
+    }
+
+    // الحصول على تسمية نوع النخيل
+    function getPalmTypeLabel(palmType, lang) {
+      const palmTypeLabels = {
+        'fardh': lang === 'ar' ? 'الفَرْض' : 'Fardh',
+        'khalas': lang === 'ar' ? 'الخلاص' : 'Khalas',
+        'mabsali': lang === 'ar' ? 'المبسلي' : 'Mabsali',
+        'naghal': lang === 'ar' ? 'النغال' : 'Naghal',
+        'other': lang === 'ar' ? 'أخرى' : 'Other'
+      };
+      return palmTypeLabels[palmType] || palmType;
+    }
+
+    // الحصول على تسمية مصدر المياه
+    function getWaterSourceLabel(waterSource, lang) {
+      const waterSourceLabels = {
+        'well': lang === 'ar' ? 'بئر' : 'Well',
+        'falaj': lang === 'ar' ? 'فلج' : 'Falaj',
+        'modern': lang === 'ar' ? 'نظام ري حديث' : 'Modern Irrigation',
+        'other': lang === 'ar' ? 'أخرى' : 'Other'
+      };
+      return waterSourceLabels[waterSource] || waterSource;
+    }
+
+    // الاتصال بالبائع
+    function contactSeller() {
+      showToast('سيتم فتح تطبيق الهاتف للاتصال', 'info');
+    }
+
+    // وظائف المزايدة
+
+    // الحصول على أعلى مزايدة حالية للمنتج
+    function getCurrentBid(productId) {
+      if (!bids[productId] || bids[productId].length === 0) {
+        return null;
+      }
+      
+      return Math.max(...bids[productId].map(bid => bid.amount));
+    }
+
+    // ✅ جلب تاريخ المزايدات من المصفوفة التي حمّلناها من قاعدة البيانات
+    function getBidHistory(productId) {
+      const list = bids[productId] || [];
+      // نتأكد من الترتيب تنازليًا حسب التاريخ
+      return list
+        .map(b => ({
+          bidder: b.bidder,
+          amount: Number(b.amount),
+          // الخادم يعيد created_at، ولو كان عندك سجلات قديمة فيها timestamp نعالجهما
+          ts: Number(b.created_at ?? b.timestamp ?? 0)
+        }))
+        .sort((a, b) => b.ts - a.ts);
+    }
+
+    // ✅ تحميل المزايدات من قاعدة البيانات
+    async function loadBidsFromDB(productId) {
+      try {
+        const res = await fetch(`http://localhost:3333/api/bids/${productId}`);
+        const data = await res.json();
+        bids[productId] = data;
+        return data;
+      } catch (err) {
+        console.error("خطأ في تحميل المزايدات:", err);
+        return [];
+      }
+    }
+
+    // ✅ حفظ مزايدة جديدة في قاعدة البيانات
+    async function saveBidToDB(bid) {
+      const maxRetries = 3;
+      let retryCount = 0;
+      
+      while (retryCount < maxRetries) {
+        try {
+          console.log("📤 Sending bid (المحاولة " + (retryCount + 1) + "):", bid);
+          
+          // ✅ إضافة تأخير متزايد مع كل محاولة
+          await new Promise(resolve => setTimeout(resolve, 500 * (retryCount + 1)));
+          
+          const res = await fetch("http://localhost:3333/api/bids", {
+            method: "POST",
+            headers: { 
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify(bid)
+          });
+
+          const text = await res.text();
+          console.log("📥 Server response:", text);
+          if (!res.ok) {
+            // ✅ معالجة خطأ database locked بشكل خاص
+            if (text.includes('locked') || text.includes('database') || text.includes('SQLITE_BUSY')) {
+              console.warn(`⚠️ قاعدة البيانات مقفولة، إعادة المحاولة ${retryCount + 1}/${maxRetries}`);
+              retryCount++;
+              if (retryCount < maxRetries) {
+                showToast(`⚠️ قاعدة البيانات مشغولة، جاري إعادة المحاولة (${retryCount + 1}/${maxRetries})...`, 'warning');
+                continue;
+              } else {
+                showToast("❌ فشل في إرسال المزايدة بعد عدة محاولات. قاعدة البيانات مشغولة", "danger");
+                return null;
+              }
+            }
+            
+            showToast("❌ فشل في إرسال المزايدة إلى الخادم", "danger");
+            return null;
+          }
+
+          return JSON.parse(text);
+        } catch (err) {
+          console.error("⚠️ saveBidToDB error:", err);
+          
+          if (err.message.includes('locked') || err.message.includes('database') || err.message.includes('SQLITE_BUSY')) {
+            console.warn(`⚠️ قاعدة البيانات مقفولة، إعادة المحاولة ${retryCount + 1}/${maxRetries}`);
+            retryCount++;
+            if (retryCount < maxRetries) {
+              showToast(`⚠️ قاعدة البيانات مشغولة، جاري إعادة المحاولة (${retryCount + 1}/${maxRetries})...`, 'warning');
+              continue;
+            } else {
+              showToast("❌ فشل في إرسال المزايدة بعد عدة محاولات. قاعدة البيانات مشغولة", "danger");
+              return null;
+            }
+          }
+          
+          showToast("⚠️ خطأ في الاتصال بالخادم", "danger");
+          return null;
+        }
+      }
+      
+      return null;
+    }
+
+    // ✅ تقديم مزايدة جديدة (مرتبطة بقاعدة البيانات)
+    async function placeBid(productId, bidAmount) {
+      if (!currentUser) { 
+        showToast('يجب تسجيل الدخول لتقديم مزايدة', 'warning'); 
+        return; 
+      }
+
+      const product = products.find(p => p.id === productId);
+      if (!product || product.category !== 'auction') { 
+        showToast('المنتج غير متاح للمزايدة', 'danger'); 
+        return; 
+      }
+      
+      // ✅ التحقق من صحة endDate
+      if (!product.endDate || product.endDate <= Date.now()) { 
+        showToast('انتهى وقت المزايدة على هذا المنتج', 'danger'); 
+        return; 
+      }
+
+      const currentBid = getCurrentBid(productId);
+      const minBid = currentBid ? 
+        Number(currentBid) + Number(product.minBidIncrement || 1) : 
+        Number(product.startPrice || 0);
+
+      if (Number(bidAmount) < minBid) {
+        showToast(`يجب أن تكون المزايدة ${minBid} ريال عماني على الأقل`, 'warning'); 
+        return;
+      }
+
+      try {
+        const saved = await saveBidToDB({ 
+          product_id: productId, 
+          bidder: currentUser, 
+          amount: Number(bidAmount) 
+        });
+        
+        if (saved && saved.ok) {
+          await loadBidsFromDB(productId);
+          renderProducts();
+          
+          // ✅ تحديث نافذة التفاصيل إذا كانت مفتوحة
+          if (document.getElementById('productDetailsModal').classList.contains('show')) {
+            showProductDetails(productId);
+          }
+          
+          showToast('✅ تم تسجيل المزايدة بنجاح', 'success');
+          
+          // إغلاق نافذة المزايدة
+          const bidModal = bootstrap.Modal.getInstance(document.getElementById('bidModal'));
+          if (bidModal) bidModal.hide();
+        } else {
+          showToast('❌ فشل في تسجيل المزايدة', 'danger');
+        }
+      } catch (error) {
+        console.error('خطأ في تقديم المزايدة:', error);
+        showToast('❌ فشل في تسجيل المزايدة', 'danger');
+      }
+    }
+
+    function isAuctionActive(product) {
+      return product.category === 'auction' && product.endDate && product.endDate > Date.now();
+    }
+
+    // عرض نموذج المزايدة
+    function showBidModal(productId) {
+      if (!currentUser) {
+        showToast('يجب تسجيل الدخول لتقديم مزايدة', 'warning');
+        return;
+      }
+      
+      const product = products.find(p => p.id === productId);
+      if (!product || product.category !== 'auction') {
+        showToast('المنتج غير متاح للمزايدة', 'danger');
+        return;
+      }
+      
+      if (product.endDate <= Date.now()) {
+        showToast('انتهى وقت المزايدة على هذا المنتج', 'danger');
+        return;
+      }
+      
+      const currentBid = getCurrentBid(productId);
+      const minBid = currentBid ? currentBid + Number(product.minBidIncrement || 1) : Number(product.startPrice);
+      const currentLang = document.documentElement.lang;
+      
+      document.getElementById('bidModalTitle').textContent = product.name;
+      
+      const bidModalContent = `
+        <div class="text-center">
+          <h4 class="text-primary">${currentLang === 'ar' ? 'تقديم مزايدة' : 'Place a Bid'}</h4>
+          <p>${currentLang === 'ar' ? 'المنتج:' : 'Product:'} <strong>${product.name}</strong></p>
+          <p>${currentLang === 'ar' ? 'أعلى مزايدة حالية:' : 'Current highest bid:'} <strong>${currentBid || product.startPrice} ${currentLang === 'ar' ? 'ريال عماني' : 'OMR'}</strong></p>
+          <p class="text-warning">${currentLang === 'ar' ? 'الحد الأدنى للمزايدة:' : 'Minimum bid:'} <strong>${minBid} ${currentLang === 'ar' ? 'ريال عماني' : 'OMR'}</strong></p>
+          
+          <div class="mb-3">
+            <label for="bidAmount" class="form-label">${currentLang === 'ar' ? 'المبلغ (ريال عماني):' : 'Amount (OMR):'}</label>
+            <input type="number" id="bidAmount" class="form-control" min="${minBid}" step="0.01" value="${minBid}">
+          </div>
+          
+          <button class="btn btn-warning btn-lg w-100" onclick="placeBid(${productId}, parseFloat(document.getElementById('bidAmount').value))">
+            <i class="fas fa-gavel me-2"></i> ${currentLang === 'ar' ? 'تقديم المزايدة' : 'Place Bid'}
+          </button>
+        </div>
+      `;
+      
+      document.getElementById('bidModalContent').innerHTML = bidModalContent;
+      
+      const modal = new bootstrap.Modal(document.getElementById('bidModal'));
+      modal.show();
+    }
+
+    // تنسيق الوقت المتبقي
+    function formatTimeRemaining(milliseconds) {
+      if (milliseconds <= 0) {
+        return document.documentElement.lang === 'ar' ? 'انتهى' : 'Ended';
+      }
+      
+      const days = Math.floor(milliseconds / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((milliseconds % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((milliseconds % (1000 * 60 * 60)) / (1000 * 60));
+      
+      if (document.documentElement.lang === 'ar') {
+        return `${days} يوم ${hours} ساعة ${minutes} دقيقة`;
+      } else {
+        return `${days}d ${hours}h ${minutes}m`;
+      }
+    }
+
+    // بدء تحديثات المزاد في الوقت الفعلي
+    function startAuctionUpdates() {
+      if (auctionUpdateInterval) clearInterval(auctionUpdateInterval);
+      auctionUpdateInterval = setInterval(updateAuctionCountdowns, 1000);
+    }
+      
+    function updateAuctionCountdowns() {
+      const now = Date.now();
+      products
+        .filter(p => p.category === 'auction')
+        .forEach(p => {
+          const el = document.getElementById(`timer-${p.id}`);
+          if (!el) return;
+
+          const remaining = (p.endDate || 0) - now;
+          if (remaining > 0) {
+            el.classList.remove('text-danger');
+            el.textContent = (document.documentElement.lang === 'ar'
+              ? `ينتهي في: ${formatTimeRemaining(remaining)}`
+              : `Ends in: ${formatTimeRemaining(remaining)}`
+            );
+          } else {
+            el.classList.add('text-danger');
+            el.textContent = (document.documentElement.lang === 'ar'
+              ? 'انتهى المزاد'
+              : 'Auction Ended');
+          }
+        });
+    }
+
+    // إظهار/إخفاء حقول المزايدة
+    function toggleAuctionFields() {
+      const category = document.getElementById('inpCategory').value;
+      const auctionFields = document.getElementById('auctionFields');
+      const normalPriceSection = document.getElementById('normalPriceSection');
+      
+      if (category === 'auction') {
+        auctionFields.style.display = 'block';
+        normalPriceSection.style.display = 'none';
+      } else {
+        auctionFields.style.display = 'none';
+        normalPriceSection.style.display = 'block';
+      }
+    }
+
+    // تعبئة قائمة المحافظات
+    function populateGovernorates() {
+      const governorateSelect = document.getElementById('inpGovernorate');
+      governorateSelect.innerHTML = '<option value="" data-ar="اختر المحافظة" data-en="Select Governorate">اختر المحافظة</option>';
+      
+      for (const governorate in omanGovernorates) {
+        const option = document.createElement('option');
+        option.value = governorate;
+        option.textContent = governorate;
+        governorateSelect.appendChild(option);
+      }
+    }
+
+    // تحديث قائمة الولايات بناءً على المحافظة المحددة
+    function updateWilayats() {
+      const governorate = document.getElementById('inpGovernorate').value;
+      const wilayatSelect = document.getElementById('inpWilayat');
+      wilayatSelect.innerHTML = '<option value="" data-ar="اختر الولاية" data-en="Select Wilayat">اختر الولاية</option>';
+      
+      if (governorate && omanGovernorates[governorate]) {
+        omanGovernorates[governorate].forEach(wilayat => {
+          const option = document.createElement('option');
+          option.value = wilayat;
+          option.textContent = wilayat;
+          wilayatSelect.appendChild(option);
+        });
+      }
+    }
+
+    // تصدير بيانات المنتجات (للمشرف فقط) - تم تحديثه ليشمل جميع بيانات CSV
+    function exportProductsData() {
+      if (currentUser !== 'admin') {
+        showToast('ليس لديك صلاحية تصدير البيانات', 'danger');
+        return;
+      }
+      
+      if (products.length === 0) {
+        showToast('لا توجد بيانات للتصدير', 'warning');
+        return;
+      }
+      
+      // ✅ تحديث الرؤوس لتشمل جميع الحقول
+      const headers = [
+        'id', 'name', 'desc', 'type', 'category', 'price', 'startPrice', 'endDate', 
+        'minBidIncrement', 'phone', 'owner', 'location', 'date', 'rentPrediction',
+        'palmAge', 'palmHealth', 'palmType', 'treeCount', 'area', 'waterSource', 'governorate', 'wilayat'
+      ];
+      
+      const csvContent = [
+        headers.join(','),
+        ...products.map(product => 
+          headers.map(header => {
+            let value = '';
+            
+            // ✅ معالجة كل حقل بشكل منفصل
+            switch(header) {
+              case 'palmAge':
+                value = product.palmAge || '';
+                break;
+              case 'palmHealth':
+                value = product.palmHealth || '';
+                break;
+              case 'palmType':
+                value = product.palmType || '';
+                break;
+              case 'treeCount':
+                value = product.treeCount || '';
+                break;
+              case 'area':
+                value = product.area || '';
+                break;
+              case 'waterSource':
+                value = product.waterSource || '';
+                break;
+              case 'governorate':
+                value = product.governorate || '';
+                break;
+              case 'wilayat':
+                value = product.wilayat || '';
+                break;
+              case 'date':
+              case 'endDate':
+                value = product[header] ? new Date(product[header]).toLocaleString('ar-OM') : '';
+                break;
+              default:
+                value = product[header] || '';
+            }
+            
+            // ✅ معالجة النصوص التي تحتوي على فواصل
+            if (typeof value === 'string' && value.includes(',')) {
+              value = `"${value}"`;
+            }
+            
+            return value;
+          }).join(',')
+        )
+      ].join('\n');
+      
+      const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      const url = URL.createObjectURL(blob);
+      link.setAttribute('href', url);
+      link.setAttribute('download', `palm_tree_rent_prediction_oman_${new Date().toISOString().split('T')[0]}.csv`);
+      link.style.visibility = 'hidden';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      
+      showToast('تم تصدير بيانات المنتجات بنجاح', 'success');
+    }
+
+    // ====== دوال إدارة طلبات الإيجار ======
+    let rentRequests = [];
+
+    // تحميل طلبات الإيجار الواردة للبائع
+    async function loadIncomingRentRequests() {
+      try {
+        if (!currentUser) return;
+        const res = await fetch(`http://localhost:3333/api/rent-requests/owner/${currentUser}`);
+        rentRequests = await res.json();
+        updateRentRequestsNotification();
+      } catch (err) {
+        console.error('Error loading rent requests:', err);
+      }
+    }
+
+    // تحديث إشعار الطلبات الجديدة
+    function updateRentRequestsNotification() {
+      const badge = document.getElementById('rentRequestsBadge');
+      const pendingCount = rentRequests.filter(r => r.status === 'pending').length;
+      
+      if (badge && pendingCount > 0) {
+        badge.textContent = pendingCount;
+        badge.style.display = 'inline-block';
+      } else if (badge) {
+        badge.style.display = 'none';
+      }
+    }
+
+    // عرض نموذج تقديم طلب إيجار
+    function showRentRequestModal(productId) {
+      if (!currentUser) {
+        showToast('يجب تسجيل الدخول لتقديم طلب إيجار', 'warning');
+        return;
+      }
+
+      const product = products.find(p => p.id === productId);
+      if (!product || product.category !== 'for-rent' || (product.type !== 'palm' && product.type !== 'tools')) {
+        showToast('هذا المنتج غير متاح للإيجار', 'danger');
+        return;
+      }
+
+      if (currentUser === product.owner) {
+        showToast('لا يمكنك تقديم طلب إيجار على منتجك الخاص', 'warning');
+        return;
+      }
+
+      document.getElementById('rentProductId').value = productId;
+      document.getElementById('rentProductName').textContent = product.name;
+      document.getElementById('rentProductPrice').textContent = product.rentPrediction || product.price;
+      
+      const modal = new bootstrap.Modal(document.getElementById('rentRequestModal'));
+      modal.show();
+    }
+
+    // تقديم طلب إيجار
+    async function submitRentRequest() {
+      const productId = document.getElementById('rentProductId').value;
+      const startDate = document.getElementById('rentStartDate').value;
+      const endDate = document.getElementById('rentEndDate').value;
+      const durationMonths = document.getElementById('rentDurationMonths').value;
+      const notes = document.getElementById('rentNotes').value;
+
+      const product = products.find(p => p.id === parseInt(productId));
+      if (!product) {
+        showToast('المنتج غير موجود', 'danger');
+        return;
+      }
+
+      if (!startDate || !endDate) {
+        showToast('يرجى تحديد تاريخ البدء والنهاية', 'warning');
+        return;
+      }
+
+      if (new Date(startDate) >= new Date(endDate)) {
+        showToast('تاريخ النهاية يجب أن يكون بعد تاريخ البدء', 'warning');
+        return;
+      }
+
+      try {
+        const res = await fetch('http://localhost:3333/api/rent-requests', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            product_id: parseInt(productId),
+            renter: currentUser,
+            owner: product.owner,
+            start_date: startDate,
+            end_date: endDate,
+            duration_months: parseInt(durationMonths),
+            notes: notes
+          })
+        });
+
+        if (res.ok) {
+          const currentLang = document.documentElement.lang;
+          showToast(currentLang === 'ar' ? '✅ تم تقديم طلب الإيجار بنجاح' : '✅ Rental request submitted successfully', 'success');
+          
+          const modal = bootstrap.Modal.getInstance(document.getElementById('rentRequestModal'));
+          modal.hide();
+          
+          // تنظيف الحقول
+          document.getElementById('rentRequestModal').querySelector('form').reset();
+          
+          // إعادة تحميل الطلبات للبائع
+          await loadIncomingRentRequests();
+          
+          // تحديث النافذة تلقائياً إذا كانت مفتوحة
+          if (document.getElementById('incomingRentRequestsModal').classList.contains('show')) {
+            showIncomingRentRequests();
+          }
+        } else {
+          const currentLang = document.documentElement.lang;
+          showToast(currentLang === 'ar' ? '❌ فشل في تقديم طلب الإيجار' : '❌ Failed to submit rental request', 'danger');
+        }
+      } catch (err) {
+        console.error('Error submitting rent request:', err);
+        const currentLang = document.documentElement.lang;
+        showToast(currentLang === 'ar' ? '❌ خطأ في الاتصال بالخادم' : '❌ Server connection error', 'danger');
+      }
+    }
+
+    // عرض طلبات الإيجار الواردة
+    function showIncomingRentRequests() {
+      const currentLang = document.documentElement.lang;
+      const container = document.getElementById('incomingRequestsContainer');
+      
+      if (rentRequests.length === 0) {
+        container.innerHTML = `
+          <div class="alert alert-info">
+            <i class="fas fa-info-circle me-2"></i>
+            ${currentLang === 'ar' ? 'لا توجد طلبات إيجار' : 'No rental requests'}
+          </div>
+        `;
+      } else {
+        const requestsHTML = rentRequests.map(req => {
+          const product = products.find(p => p.id === req.product_id);
+          const statusClass = req.status === 'pending' ? 'warning' : req.status === 'approved' ? 'success' : 'danger';
+          const statusText = req.status === 'pending' ? (currentLang === 'ar' ? 'قيد الانتظار' : 'Pending') 
+                            : req.status === 'approved' ? (currentLang === 'ar' ? 'مقبول' : 'Approved')
+                            : (currentLang === 'ar' ? 'مرفوض' : 'Rejected');
+
+          return `
+            <div class="card mb-3 border-left border-${statusClass}">
+              <div class="card-body">
+                <div class="row align-items-start">
+                  <div class="col-md-8">
+                    <h5 class="card-title mb-2">
+                      <i class="fas fa-tree me-2 text-primary"></i>${product?.name || (currentLang === 'ar' ? 'غير محدد' : 'Not specified')}
+                    </h5>
+                    <div class="request-details">
+                      <p class="mb-2"><strong>${currentLang === 'ar' ? '👤 المستأجر:' : '👤 Renter:'}</strong> <span class="text-primary fw-bold">${req.renter}</span></p>
+                      <p class="mb-2"><strong>${currentLang === 'ar' ? '📅 من:' : '📅 From:'}</strong> ${new Date(req.start_date).toLocaleDateString(currentLang === 'ar' ? 'ar-OM' : 'en-US')}</p>
+                      <p class="mb-2"><strong>${currentLang === 'ar' ? '📅 إلى:' : '📅 To:'}</strong> ${new Date(req.end_date).toLocaleDateString(currentLang === 'ar' ? 'ar-OM' : 'en-US')}</p>
+                      <p class="mb-2"><strong>${currentLang === 'ar' ? '⏱️ المدة:' : '⏱️ Duration:'}</strong> ${req.duration_months} ${currentLang === 'ar' ? 'شهر' : 'month(s)'}</p>
+                      ${req.notes ? `<p class="mb-2"><strong>${currentLang === 'ar' ? '📝 ملاحظات:' : '📝 Notes:'}</strong> ${req.notes}</p>` : ''}
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="mb-3">
+                      <span class="badge bg-${statusClass} p-2" style="font-size: 0.9rem;">
+                        <i class="fas fa-circle me-1"></i> ${statusText}
+                      </span>
+                    </div>
+                    ${req.status === 'pending' ? `
+                      <div class="d-grid gap-2">
+                        <button class="btn btn-sm btn-success" onclick="approveRentRequest(${req.id})">
+                          <i class="fas fa-check me-1"></i> ${currentLang === 'ar' ? 'قبول' : 'Approve'}
+                        </button>
+                        <button class="btn btn-sm btn-danger" onclick="rejectRentRequest(${req.id})">
+                          <i class="fas fa-times me-1"></i> ${currentLang === 'ar' ? 'رفض' : 'Reject'}
+                        </button>
+                      </div>
+                    ` : ''}
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        container.innerHTML = requestsHTML;
+      }
+      
+      const modal = new bootstrap.Modal(document.getElementById('incomingRentRequestsModal'));
+      modal.show();
+    }
+
+    // قبول طلب إيجار
+    async function approveRentRequest(requestId) {
+      const currentLang = document.documentElement.lang;
+      const confirmMsg = currentLang === 'ar' ? 'هل تريد قبول هذا الطلب؟' : 'Do you want to approve this request?';
+      
+      if (!confirm(confirmMsg)) return;
+
+      try {
+        const request = rentRequests.find(r => r.id === requestId);
+        if (!request) return;
+
+        const res = await fetch(`http://localhost:3333/api/rent-requests/${requestId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: 'approved' })
+        });
+
+        if (res.ok) {
+          const successMsg = currentLang === 'ar' ? '✅ تم قبول طلب الإيجار' : '✅ Rental request approved';
+          showToast(successMsg, 'success');
+          
+          // تحديث المنتج والإشعارات
+          await loadProducts();
+          await loadUserNotifications();
+          await loadIncomingRentRequests();
+          showIncomingRentRequests();
+          await fetch('http://localhost:3333/api/logs', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              user: currentUser,
+              type: 'other',
+              activity: currentLang === 'ar' ? 'قبول طلب إيجار' : 'Approved rental request',
+              details: `${currentLang === 'ar' ? 'قبول طلب من' : 'Approved request from'} ${request.renter}`
+            })
+          }).catch(e => console.error('Log error:', e));
+          
+          // Reload requests
+          await loadIncomingRentRequests();
+          showIncomingRentRequests();
+        } else {
+          const errorMsg = currentLang === 'ar' ? '❌ فشل في قبول الطلب' : '❌ Failed to approve request';
+          showToast(errorMsg, 'danger');
+        }
+      } catch (err) {
+        console.error('Error approving request:', err);
+        const errorMsg = currentLang === 'ar' ? '❌ خطأ في الاتصال بالخادم' : '❌ Server connection error';
+        showToast(errorMsg, 'danger');
+      }
+    }
+
+    // رفض طلب إيجار
+    async function rejectRentRequest(requestId) {
+      const currentLang = document.documentElement.lang;
+      const confirmMsg = currentLang === 'ar' ? 'هل تريد رفض هذا الطلب؟' : 'Do you want to reject this request?';
+      
+      if (!confirm(confirmMsg)) return;
+
+      try {
+        const request = rentRequests.find(r => r.id === requestId);
+        if (!request) return;
+
+        const res = await fetch(`http://localhost:3333/api/rent-requests/${requestId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: 'rejected' })
+        });
+
+        if (res.ok) {
+          const successMsg = currentLang === 'ar' ? '✅ تم رفض طلب الإيجار' : '✅ Rental request rejected';
+          showToast(successMsg, 'success');
+          
+          // Log the rejection action
+          await fetch('http://localhost:3333/api/logs', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              user: currentUser,
+              type: 'other',
+              activity: currentLang === 'ar' ? 'رفض طلب إيجار' : 'Rejected rental request',
+              details: `${currentLang === 'ar' ? 'رفض طلب من' : 'Rejected request from'} ${request.renter}`
+            })
+          }).catch(e => console.error('Log error:', e));
+          
+          // Reload requests
+          await loadIncomingRentRequests();
+          showIncomingRentRequests();
+        } else {
+          const errorMsg = currentLang === 'ar' ? '❌ فشل في رفض الطلب' : '❌ Failed to reject request';
+          showToast(errorMsg, 'danger');
+        }
+      } catch (err) {
+        console.error('Error rejecting request:', err);
+        const errorMsg = currentLang === 'ar' ? '❌ خطأ في الاتصال بالخادم' : '❌ Server connection error';
+        showToast(errorMsg, 'danger');
+      }
+    }
+
+    // أحداث الصفحة - تم التحديث لضمان معالجة الأخطاء بشكل صحيح
+    // متغير لتتبع طلبات الإيجار المقبولة التي تم إخطار المستخدم بها
+    let notifiedApprovedRequests = new Set();
+    let purchaseRequests = [];
+    let notifiedPurchaseApprovals = new Set();
+
+    // ====== نظام طلبات الشراء ======
+    
+    // تحميل طلبات الشراء الواردة للبائع
+    async function loadIncomingPurchaseRequests() {
+      if (!currentUser) return;
+      try {
+        const res = await fetch(`http://localhost:3333/api/purchase-requests/seller/${currentUser}`);
+        if (res.ok) {
+          purchaseRequests = await res.json();
+          updatePurchaseRequestsNotification();
+        }
+      } catch (err) {
+        console.error('Error loading purchase requests:', err);
+      }
+    }
+
+    // تحديث شارة طلبات الشراء
+    function updatePurchaseRequestsNotification() {
+      const badge = document.getElementById('purchaseRequestsBadge');
+      const pendingCount = purchaseRequests.filter(r => r.status === 'pending').length;
+      
+      if (badge && pendingCount > 0) {
+        badge.textContent = pendingCount;
+        badge.style.display = 'inline-block';
+      } else if (badge) {
+        badge.style.display = 'none';
+      }
+    }
+
+    // تقديم طلب شراء
+    async function submitPurchaseRequest(productId) {
+      const currentLang = document.documentElement.lang;
+      if (!currentUser) {
+        showToast(currentLang === 'ar' ? 'يجب تسجيل الدخول أولاً' : 'Please login first', 'warning');
+        return;
+      }
+
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      if (currentUser === product.owner) {
+        showToast(currentLang === 'ar' ? 'لا يمكنك شراء منتجك الخاص' : 'You cannot buy your own product', 'warning');
+        return;
+      }
+
+      const confirmMsg = currentLang === 'ar' 
+        ? `هل تريد تقديم طلب شراء لـ \"${product.name}\" بسعر ${product.price} ريال عماني؟`
+        : `Do you want to submit a purchase request for \"${product.name}\" at ${product.price} OMR?`;
+      
+      if (!confirm(confirmMsg)) return;
+
+      try {
+        const res = await fetch('http://localhost:3333/api/purchase-requests', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            product_id: productId,
+            buyer: currentUser,
+            seller: product.owner,
+            amount: product.price,
+            status: 'pending'
+          })
+        });
+
+        if (res.ok) {
+          const successMsg = currentLang === 'ar' 
+            ? '✅ تم تقديم طلب الشراء بنجاح'
+            : '✅ Purchase request submitted successfully';
+          showToast(successMsg, 'success');
+          
+          await loadIncomingPurchaseRequests();
+        } else {
+          showToast(currentLang === 'ar' ? '❌ فشل في تقديم الطلب' : '❌ Failed to submit request', 'danger');
+        }
+      } catch (err) {
+        console.error('Error submitting purchase request:', err);
+        showToast(currentLang === 'ar' ? '❌ خطأ في الاتصال' : '❌ Connection error', 'danger');
+      }
+    }
+
+    // عرض طلبات الشراء الواردة
+    function showIncomingPurchaseRequests() {
+      const currentLang = document.documentElement.lang;
+      const container = document.getElementById('incomingPurchaseRequestsContainer');
+      
+      if (!container) return;
+      
+      if (purchaseRequests.length === 0) {
+        container.innerHTML = `
+          <div class=\"alert alert-info\">
+            <i class=\"fas fa-info-circle me-2\"></i>
+            ${currentLang === 'ar' ? 'لا توجد طلبات شراء' : 'No purchase requests'}
+          </div>
+        `;
+      } else {
+        const requestsHTML = purchaseRequests.map(req => {
+          const product = products.find(p => p.id === req.product_id);
+          const statusClass = req.status === 'pending' ? 'warning' : req.status === 'approved' ? 'success' : 'danger';
+          const statusText = req.status === 'pending' ? (currentLang === 'ar' ? 'قيد الانتظار' : 'Pending') 
+                            : req.status === 'approved' ? (currentLang === 'ar' ? 'مقبول' : 'Approved')
+                            : (currentLang === 'ar' ? 'مرفوض' : 'Rejected');
+
+          return `
+            <div class=\"card mb-3 border-left border-${statusClass}\">
+              <div class=\"card-body\">
+                <div class=\"row align-items-start\">
+                  <div class=\"col-md-8\">
+                    <h5 class=\"card-title mb-2\">
+                      <i class=\"fas fa-shopping-cart me-2 text-primary\"></i>${product?.name || (currentLang === 'ar' ? 'غير محدد' : 'Not specified')}
+                    </h5>
+                    <div class=\"request-details\">
+                      <p class=\"mb-2\"><strong>${currentLang === 'ar' ? '👤 المشتري:' : '👤 Buyer:'}</strong> <span class=\"text-primary fw-bold\">${req.buyer}</span></p>
+                      <p class=\"mb-2\"><strong>${currentLang === 'ar' ? '💰 المبلغ:' : '💰 Amount:'}</strong> ${req.amount} ${currentLang === 'ar' ? 'ريال' : 'OMR'}</p>
+                      <p class=\"mb-2\"><strong>${currentLang === 'ar' ? '📅 التاريخ:' : '📅 Date:'}</strong> ${new Date(req.created_at).toLocaleDateString(currentLang === 'ar' ? 'ar-OM' : 'en-US')}</p>
+                    </div>
+                  </div>
+                  <div class=\"col-md-4\">
+                    <div class=\"mb-3\">
+                      <span class=\"badge bg-${statusClass} p-2\" style=\"font-size: 0.9rem;\">
+                        <i class=\"fas fa-circle me-1\"></i> ${statusText}
+                      </span>
+                    </div>
+                    ${req.status === 'pending' ? `
+                      <div class=\"d-grid gap-2\">
+                        <button class=\"btn btn-sm btn-success\" onclick=\"approvePurchaseRequest(${req.id})\">
+                          <i class=\"fas fa-check me-1\"></i> ${currentLang === 'ar' ? 'قبول' : 'Approve'}
+                        </button>
+                        <button class=\"btn btn-sm btn-danger\" onclick=\"rejectPurchaseRequest(${req.id})\">
+                          <i class=\"fas fa-times me-1\"></i> ${currentLang === 'ar' ? 'رفض' : 'Reject'}
+                        </button>
+                      </div>
+                    ` : ''}
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        container.innerHTML = requestsHTML;
+      }
+      
+      const modal = new bootstrap.Modal(document.getElementById('incomingPurchaseRequestsModal'));
+      modal.show();
+    }
+
+    // قبول طلب شراء
+    async function approvePurchaseRequest(requestId) {
+      const currentLang = document.documentElement.lang;
+      const confirmMsg = currentLang === 'ar' ? 'هل تريد قبول هذا الطلب؟' : 'Do you want to approve this request?';
+      
+      if (!confirm(confirmMsg)) return;
+
+      try {
+        const res = await fetch(`http://localhost:3333/api/purchase-requests/${requestId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: 'approved' })
+        });
+
+        if (res.ok) {
+          const successMsg = currentLang === 'ar' ? '✅ تم قبول طلب الشراء' : '✅ Purchase request approved';
+          showToast(successMsg, 'success');
+          
+          // تحديث المنتج والإشعارات
+          await loadProducts();
+          await loadUserNotifications();
+          await loadIncomingPurchaseRequests();
+          showIncomingPurchaseRequests();
+        } else {
+          showToast(currentLang === 'ar' ? '❌ فشل في قبول الطلب' : '❌ Failed to approve', 'danger');
+        }
+      } catch (err) {
+        console.error('Error approving:', err);
+        showToast(currentLang === 'ar' ? '❌ خطأ في الاتصال' : '❌ Connection error', 'danger');
+      }
+    }
+
+    // رفض طلب شراء
+    async function rejectPurchaseRequest(requestId) {
+      const currentLang = document.documentElement.lang;
+      const confirmMsg = currentLang === 'ar' ? 'هل تريد رفض هذا الطلب؟' : 'Do you want to reject this request?';
+      
+      if (!confirm(confirmMsg)) return;
+
+      try {
+        const res = await fetch(`http://localhost:3333/api/purchase-requests/${requestId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: 'rejected' })
+        });
+
+        if (res.ok) {
+          const successMsg = currentLang === 'ar' ? '✅ تم رفض طلب الشراء' : '✅ Purchase request rejected';
+          showToast(successMsg, 'success');
+          
+          await loadIncomingPurchaseRequests();
+          showIncomingPurchaseRequests();
+        } else {
+          showToast(currentLang === 'ar' ? '❌ فشل في رفض الطلب' : '❌ Failed to reject', 'danger');
+        }
+      } catch (err) {
+        console.error('Error rejecting:', err);
+        showToast(currentLang === 'ar' ? '❌ خطأ في الاتصال' : '❌ Connection error', 'danger');
+      }
+    }
+
+    // التحقق من طلبات الشراء المقبولة للمشتري
+    async function checkBuyerApprovedPurchaseRequests() {
+      if (!currentUser) return;
+
+      try {
+        const res = await fetch('http://localhost:3333/api/purchase-requests');
+        const allRequests = await res.json();
+        const currentLang = document.documentElement.lang;
+
+        allRequests.forEach(req => {
+          if (req.buyer === currentUser && req.status === 'approved' && !notifiedPurchaseApprovals.has(req.id)) {
+            const product = products.find(p => p.id === req.product_id);
+            const message = currentLang === 'ar' 
+              ? `✅ تم قبول طلب شرائك لـ \"${product?.name || 'المنتج'}\"`
+              : `✅ Your purchase request for \"${product?.name || 'the product'}\" has been approved`;
+            
+            showToast(message, 'success');
+            notifiedPurchaseApprovals.add(req.id);
+          }
+        });
+      } catch (err) {
+        console.error('Error checking approvals:', err);
+      }
+    }
+
+    // بدء الفحص الدوري لطلبات الشراء
+    function startCheckingApprovedPurchases() {
+      checkBuyerApprovedPurchaseRequests();
+      setInterval(checkBuyerApprovedPurchaseRequests, 10000);
+    }
+
+    // ====== دوال الإشعارات (Notifications) ======
+    let userNotifications = [];
+
+    // تحميل الإشعارات للمستخدم الحالي
+    async function loadUserNotifications() {
+      if (!currentUser) return;
+      
+      try {
+        const res = await fetch(`http://localhost:3333/api/notifications/user/${currentUser}`);
+        userNotifications = await res.json();
+        updateNotificationBadge();
+      } catch (err) {
+        console.error('Error loading notifications:', err);
+      }
+    }
+
+    // تحديث شارة الإشعارات
+    function updateNotificationBadge() {
+      const unreadCount = userNotifications.filter(n => !n.is_read).length;
+      const badge = document.getElementById('notificationBadge');
+      const headerBadge = document.getElementById('headerNotificationBadge');
+      const bellBtn = document.querySelector('.notification-bell-btn');
+      
+      // تحديث شارة رأس الصفحة
+      if (headerBadge && unreadCount > 0) {
+        headerBadge.textContent = unreadCount > 99 ? '99+' : unreadCount;
+        headerBadge.style.display = 'inline-block';
+      } else if (headerBadge) {
+        headerBadge.style.display = 'none';
+      }
+      
+      // إضافة تأثير على الجرس عند وجود إشعارات جديدة
+      if (bellBtn) {
+        if (unreadCount > 0) {
+          bellBtn.classList.add('has-unread');
+        } else {
+          bellBtn.classList.remove('has-unread');
+        }
+      }
+      
+      // تحديث الشارة القديمة
+      if (badge && unreadCount > 0) {
+        badge.textContent = unreadCount;
+        badge.style.display = 'inline-block';
+      } else if (badge) {
+        badge.style.display = 'none';
+      }
+    }
+
+    // عرض الإشعارات في modal
+    function showNotificationsModal() {
+      if (!currentUser) return;
+
+      const currentLang = document.documentElement.lang;
+      
+      // ✅ تأكد من وجود الـ modal قبل البحث عن container
+      let modal = document.getElementById('notificationsModal');
+      if (!modal) {
+        console.log('📝 Creating notifications modal...');
+        const modalHTML = `
+          <div class="modal fade" id="notificationsModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title">
+                    <i class="fas fa-bell me-2"></i>
+                    <span data-ar="الإشعارات" data-en="Notifications">${currentLang === 'ar' ? 'الإشعارات' : 'Notifications'}</span>
+                  </h5>
+                  <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body notifications-container" id="notificationsContainer"></div>
+                <div class="modal-footer" style="border-top: 1px solid #dee2e6; background-color: #f8f9fa;">
+                  <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">
+                    ${currentLang === 'ar' ? 'إغلاق' : 'Close'}
+                  </button>
+                  <button type="button" class="btn btn-sm btn-danger" id="deleteAllNotifBtn" onclick="deleteAllNotifications()">
+                    <i class="fas fa-trash me-1"></i>
+                    ${currentLang === 'ar' ? 'حذف الجميع' : 'Delete All'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        document.body.insertAdjacentHTML('beforeend', modalHTML);
+        modal = document.getElementById('notificationsModal');
+        console.log('✅ Notifications modal created successfully');
+      }
+      
+      let notificationsContainer = document.getElementById('notificationsContainer');
+      
+      if (!notificationsContainer) {
+        console.error('❌ Container not found even after creating modal');
+        showToast(currentLang === 'ar' ? 'لم يتم العثور على نافذة الإشعارات' : 'Notifications window not found', 'warning');
+        return;
+      }
+
+      // تعليم جميع الإشعارات غير المقروءة كمقروءة
+      markAllNotificationsAsRead();
+
+      let html = '';
+
+      if (userNotifications.length === 0) {
+        html = `
+          <div class="empty-notifications">
+            <i class="fas fa-bell"></i>
+            <h5>${currentLang === 'ar' ? 'لا توجد إشعارات' : 'No notifications'}</h5>
+            <p class="text-muted">${currentLang === 'ar' ? 'سيتم إخطارك هنا بالتحديثات الجديدة' : 'You will be notified here about new updates'}</p>
+          </div>
+        `;
+      } else {
+        // تحديد نوع الإشعار وأيقونته
+        const getNotificationIcon = (type) => {
+          switch(type) {
+            case 'rent_request':
+              return { icon: 'fas fa-home', class: 'info' };
+            case 'purchase_request':
+              return { icon: 'fas fa-shopping-cart', class: 'success' };
+            case 'bid_request':
+              return { icon: 'fas fa-gavel', class: 'warning' };
+            case 'system':
+              return { icon: 'fas fa-bell', class: 'danger' };
+            default:
+              return { icon: 'fas fa-envelope', class: 'info' };
+          }
+        };
+
+        html = userNotifications.map(notif => {
+          const iconData = getNotificationIcon(notif.type || 'system');
+          const isUnread = !notif.is_read;
+          
+          return `
+            <div class="notification-item card mb-3 p-3 ${isUnread ? 'unread' : 'read'}" style="border: none; border-left: 4px solid ${isUnread ? '#0d6efd' : '#dee2e6'};">
+              <div class="d-flex align-items-start">
+                <div class="notification-icon ${iconData.class}">
+                  <i class="${iconData.icon}"></i>
+                </div>
+                <div class="flex-grow-1">
+                  <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div class="d-flex align-items-center">
+                      ${isUnread ? '<span class="notification-badge"></span>' : ''}
+                      <h6 class="card-title mb-0" style="font-weight: 600; color: #212529;">
+                        ${notif.title}
+                      </h6>
+                    </div>
+                    <button class="btn btn-sm notification-delete-btn" 
+                            onclick="deleteNotification(${notif.id})" 
+                            title="${currentLang === 'ar' ? 'حذف الإشعار' : 'Delete notification'}"
+                            style="background: none; border: none; color: #dc3545; padding: 0; font-size: 20px;">
+                      <i class="fas fa-times"></i>
+                    </button>
+                  </div>
+                  <p class="notification-message">${notif.message}</p>
+                  <div class="notification-time">
+                    <i class="fas fa-clock me-1"></i>
+                    ${new Date(notif.created_at).toLocaleDateString(currentLang === 'ar' ? 'ar-OM' : 'en-US')} 
+                    ${new Date(notif.created_at).toLocaleTimeString(currentLang === 'ar' ? 'ar-OM' : 'en-US', { hour: '2-digit', minute: '2-digit' })}
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      notificationsContainer.innerHTML = html;
+
+      // عرض الـ modal
+      const bootstrapModal = new bootstrap.Modal(modal);
+      bootstrapModal.show();
+
+      // تحديث حالة الإشعارات إلى مقروءة
+      userNotifications.forEach(notif => {
+        if (!notif.is_read) {
+          fetch(`http://localhost:3333/api/notifications/${notif.id}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ is_read: true })
+          });
+          notif.is_read = 1;
+        }
+      });
+
+      updateNotificationBadge();
+    }
+
+    // تعليم جميع الإشعارات كمقروءة
+    async function markAllNotificationsAsRead() {
+      const unreadNotifications = userNotifications.filter(n => !n.is_read);
+      for (const notif of unreadNotifications) {
+        try {
+          await fetch(`http://localhost:3333/api/notifications/${notif.id}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ is_read: true })
+          });
+          notif.is_read = true;
+        } catch (err) {
+          console.error('Error marking notification as read:', err);
+        }
+      }
+      updateNotificationBadge();
+    }
+
+    // حذف إشعار واحد
+    async function deleteNotification(notifId) {
+      try {
+        const response = await fetch(`http://localhost:3333/api/notifications/${notifId}`, { 
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' }
+        });
+        
+        if (response.ok) {
+          userNotifications = userNotifications.filter(n => n.id !== notifId);
+          updateNotificationBadge();
+          showNotificationsModal(); // إعادة عرض الإشعارات
+          
+          const currentLang = document.documentElement.lang;
+          showToast(
+            currentLang === 'ar' ? 'تم حذف الإشعار بنجاح' : 'Notification deleted successfully',
+            'success'
+          );
+        } else {
+          throw new Error('Failed to delete');
+        }
+      } catch (err) {
+        console.error('Error deleting notification:', err);
+        const currentLang = document.documentElement.lang;
+        showToast(
+          currentLang === 'ar' ? 'فشل في حذف الإشعار' : 'Failed to delete notification',
+          'danger'
+        );
+      }
+    }
+
+    // حذف جميع الإشعارات
+    async function deleteAllNotifications() {
+      const currentLang = document.documentElement.lang;
+      const confirmMsg = currentLang === 'ar' 
+        ? 'هل أنت متأكد من حذف جميع الإشعارات؟' 
+        : 'Are you sure you want to delete all notifications?';
+      
+      if (!confirm(confirmMsg)) return;
+
+      try {
+        // حذف كل إشعار بشكل فردي أو يمكن إضافة endpoint للحذف الجماعي
+        for (const notif of userNotifications) {
+          await fetch(`http://localhost:3333/api/notifications/${notif.id}`, { 
+            method: 'DELETE',
+            headers: { 'Content-Type': 'application/json' }
+          });
+        }
+        
+        userNotifications = [];
+        updateNotificationBadge();
+        showNotificationsModal();
+        
+        showToast(
+          currentLang === 'ar' ? 'تم حذف جميع الإشعارات بنجاح' : 'All notifications deleted successfully',
+          'success'
+        );
+      } catch (err) {
+        console.error('Error deleting all notifications:', err);
+        showToast(
+          currentLang === 'ar' ? 'فشل في حذف الإشعارات' : 'Failed to delete notifications',
+          'danger'
+        );
+      }
+    }
+
+    // ✅ عرض إحصائيات وتوقعات المستخدم
+    function showUserStatistics() {
+      if (!currentUser || currentUser === 'admin') {
+        showToast('Please log in to view your statistics', 'warning');
+        return;
+      }
+
+      const userProducts = products.filter(p => p.owner === currentUser);
+      const currentLang = document.documentElement.lang;
+
+      // حساب الإحصائيات
+      const stats = calculateUserStatistics(userProducts);
+      const forecast = calculateForecast(userProducts, stats.averageRating);
+
+      let html = `
+        <div class="card mb-3">
+          <div class="card-header bg-primary text-white">
+            <h6 class="mb-0" data-ar="ملخص الإحصائيات" data-en="Statistics Summary">${currentLang === 'ar' ? 'ملخص الإحصائيات' : 'Statistics Summary'}</h6>
+          </div>
+          <div class="card-body">
+            <div class="row text-center">
+              <div class="col-md-4 mb-3">
+                <div class="stat-box">
+                  <h3 class="text-primary">${userProducts.length}</h3>
+                  <p class="text-muted mb-0" data-ar="إجمالي المنتجات" data-en="Total Products">${currentLang === 'ar' ? 'إجمالي المنتجات' : 'Total Products'}</p>
+                </div>
+              </div>
+              <div class="col-md-4 mb-3">
+                <div class="stat-box">
+                  <h3 class="text-success">${stats.activeListed}</h3>
+                  <p class="text-muted mb-0" data-ar="منتجات نشطة" data-en="Active Products">${currentLang === 'ar' ? 'منتجات نشطة' : 'Active Products'}</p>
+                </div>
+              </div>
+              <div class="col-md-4 mb-3">
+                <div class="stat-box">
+                  <h3 class="text-info">${stats.rentedCount}</h3>
+                  <p class="text-muted mb-0" data-ar="مؤجرة" data-en="Rented">${currentLang === 'ar' ? 'مؤجرة' : 'Rented'}</p>
+                </div>
+              </div>
+              <div class="col-md-4 mb-3">
+                <div class="stat-box">
+                  <h3 class="text-warning">${stats.soldCount}</h3>
+                  <p class="text-muted mb-0" data-ar="مباعة" data-en="Sold">${currentLang === 'ar' ? 'مباعة' : 'Sold'}</p>
+                </div>
+              </div>
+              <div class="col-md-4 mb-3">
+                <div class="stat-box">
+                  <h3 class="text-danger">${stats.auctionCount}</h3>
+                  <p class="text-muted mb-0" data-ar="مزادات" data-en="Auctions">${currentLang === 'ar' ? 'مزادات' : 'Auctions'}</p>
+                </div>
+              </div>
+              <div class="col-md-4 mb-3">
+                <div class="stat-box">
+                  <h3 class="text-secondary">${stats.totalValue.toFixed(2)} ر.ع</h3>
+                  <p class="text-muted mb-0" data-ar="القيمة الإجمالية" data-en="Total Value">${currentLang === 'ar' ? 'القيمة الإجمالية' : 'Total Value'}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- إحصائيات التقييمات -->
+        <div class="card mb-3">
+          <div class="card-header bg-info text-white">
+            <h6 class="mb-0" data-ar="إحصائيات التقييمات" data-en="Rating Statistics">${currentLang === 'ar' ? 'إحصائيات التقييمات' : 'Rating Statistics'}</h6>
+          </div>
+          <div class="card-body">
+            <div class="row">
+              <div class="col-md-6">
+                <p><strong>${currentLang === 'ar' ? 'متوسط التقييم:' : 'Average Rating:'}</strong> <span class="badge bg-success">${stats.averageRating.toFixed(2)} ⭐</span></p>
+              </div>
+              <div class="col-md-6">
+                <p><strong>${currentLang === 'ar' ? 'إجمالي التقييمات:' : 'Total Ratings:'}</strong> <span class="badge bg-primary">${stats.totalRatings}</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- التوقعات المستقبلية -->
+        <div class="card">
+          <div class="card-header bg-success text-white">
+            <h6 class="mb-0" data-ar="التوقعات المستقبلية" data-en="Future Forecasts">${currentLang === 'ar' ? 'التوقعات المستقبلية' : 'Future Forecasts'}</h6>
+          </div>
+          <div class="card-body">
+            <div class="alert alert-info">
+              <p><strong>📊 ${currentLang === 'ar' ? 'التوقع الشهري التالي:' : 'Next Month Forecast:'}</strong></p>
+              <ul class="list-unstyled">
+                <li>✓ ${currentLang === 'ar' ? 'الإيرادات المتوقعة:' : 'Expected Revenue:'} <span class="text-success">${forecast.expectedRevenue.toFixed(2)} ر.ع</span></li>
+                <li>✓ ${currentLang === 'ar' ? 'المنتجات المتوقع انتهاؤها:' : 'Expected To Complete:'} <span class="text-primary">${forecast.expiringSoon}</span></li>
+                <li>✓ ${currentLang === 'ar' ? 'نسبة النمو المتوقع:' : 'Expected Growth:'} <span class="text-warning">${forecast.growthRate.toFixed(1)}%</span></li>
+              </ul>
+            </div>
+            <div class="alert alert-warning">
+              <p><strong>💡 ${currentLang === 'ar' ? 'التوصيات:' : 'Recommendations:'}</strong></p>
+              <ul class="list-unstyled">
+                ${forecast.recommendations.map(rec => `<li>• ${rec}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const container = document.getElementById('statisticsContainer');
+      if (container) {
+        container.innerHTML = html;
+      }
+
+      const modal = new bootstrap.Modal(document.getElementById('statisticsModal'));
+      modal.show();
+    }
+
+    // ✅ حساب إحصائيات المستخدم
+    function calculateUserStatistics(userProducts) {
+      const activeListed = userProducts.filter(p => p.category === 'for-rent' || p.category === 'for-sale').length;
+      const rentedCount = userProducts.filter(p => p.category === 'rented').length;
+      const soldCount = userProducts.filter(p => p.category === 'sold').length;
+      const auctionCount = userProducts.filter(p => p.category === 'auction').length;
+      const totalValue = userProducts.reduce((sum, p) => sum + (parseFloat(p.price) || 0), 0);
+
+      // حساب متوسط التقييم
+      let totalRatingScore = 0;
+      let totalRatings = 0;
+      userProducts.forEach(p => {
+        const productRatings = ratings[p.id] || [];
+        if (productRatings.length > 0) {
+          productRatings.forEach(r => {
+            totalRatingScore += r.rating;
+            totalRatings++;
+          });
+        }
+      });
+
+      const averageRating = totalRatings > 0 ? totalRatingScore / totalRatings : 0;
+
+      return {
+        activeListed,
+        rentedCount,
+        soldCount,
+        auctionCount,
+        totalValue,
+        averageRating,
+        totalRatings
+      };
+    }
+
+    // ✅ حساب التوقعات المستقبلية
+    function calculateForecast(userProducts, averageRating = 0) {
+      const currentLang = document.documentElement.lang;
+      
+      // توقع الإيرادات بناءً على المنتجات النشطة
+      const activeProducts = userProducts.filter(p => p.category === 'for-rent' || p.category === 'for-sale');
+      const expectedRevenue = activeProducts.length > 0 
+        ? (activeProducts.reduce((sum, p) => sum + (parseFloat(p.price) || 0), 0) * 0.3)
+        : 0;
+
+      // عد المنتجات التي ستنتهي خلال 30 يوم
+      const now = new Date();
+      const nextMonth = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000);
+      const expiringSoon = userProducts.filter(p => {
+        if (p.end_date) {
+          const endDate = new Date(p.end_date);
+          return endDate <= nextMonth && endDate > now;
+        }
+        return false;
+      }).length;
+
+      // معدل النمو المتوقع بناءً على عدد المنتجات
+      const growthRate = Math.min(userProducts.length > 0 ? (userProducts.length * 5) : 0, 100);
+
+      // التوصيات
+      const recommendations = [];
+      if (userProducts.length < 5) {
+        recommendations.push(currentLang === 'ar' ? 'أضف المزيد من المنتجات لزيادة الفرص' : 'Add more products to increase opportunities');
+      }
+      if (activeProducts.length === 0) {
+        recommendations.push(currentLang === 'ar' ? 'ليس لديك منتجات نشطة حالياً' : 'You have no active products currently');
+      }
+      if (averageRating < 3) {
+        recommendations.push(currentLang === 'ar' ? 'حسّن جودة خدماتك لرفع التقييم' : 'Improve your service quality to boost ratings');
+      }
+      if (recommendations.length === 0) {
+        recommendations.push(currentLang === 'ar' ? 'استمر على المسار الحالي - أداؤك جيد!' : 'Keep up the good work - you\'re doing great!');
+      }
+
+      return {
+        expectedRevenue,
+        expiringSoon,
+        growthRate,
+        recommendations
+      };
+    }
+
+    // التحقق من طلبات الإيجار المقبولة للمشتري
+    async function checkBuyerApprovedRequests() {
+      if (!currentUser) return;
+
+      try {
+        const res = await fetch('http://localhost:3333/api/rent-requests');
+        const allRequests = await res.json();
+        const currentLang = document.documentElement.lang;
+
+        // البحث عن طلبات مقبولة حيث أكون المشتري (renter)
+        allRequests.forEach(req => {
+          if (req.renter === currentUser && req.status === 'approved' && !notifiedApprovedRequests.has(req.id)) {
+            const product = products.find(p => p.id === req.product_id);
+            const message = currentLang === 'ar' 
+              ? `✅ تم قبول طلب الإيجار لـ "${product?.name || 'المنتج'}"` 
+              : `✅ Your rental request for "${product?.name || 'the product'}" has been approved`;
+            
+            showToast(message, 'success');
+            notifiedApprovedRequests.add(req.id);
+          }
+        });
+      } catch (err) {
+        console.error('Error checking approved requests:', err);
+      }
+    }
+
+    // ابدأ التحقق الدوري من طلبات الإيجار المقبولة
+    function startCheckingApprovedRequests() {
+      // تحقق مرة واحدة في البداية
+      checkBuyerApprovedRequests();
+      
+      // ثم تحقق كل 10 ثوانٍ
+      setInterval(checkBuyerApprovedRequests, 10000);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      checkLoginState();
+      loadProducts();
+      loadIncomingRentRequests();
+      loadIncomingPurchaseRequests();
+      loadUserNotifications();
+      
+      // ابدأ التحقق من طلبات الإيجار المقبولة (للمشتري)
+      startCheckingApprovedRequests();
+      
+      // ابدأ التحقق من طلبات الشراء المقبولة (للمشتري)
+      startCheckingApprovedPurchases();
+      
+      // تحديث الإشعارات كل 10 ثوانٍ
+      setInterval(loadUserNotifications, 10000);
+      
+      document.getElementById('productForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const submitButton = e.target.querySelector('button[type="submit"]');
+        const originalText = submitButton.innerHTML;
+        
+        // تعطيل الزر أثناء الحفظ
+        submitButton.disabled = true;
+        submitButton.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> جاري الحفظ...';
+        
+        const fileInput = document.getElementById('inpImg');
+        
+        if (!fileInput.files[0]) {
+          showToast('يرجى اختيار صورة للمنتج', 'warning');
+          submitButton.disabled = false;
+          submitButton.innerHTML = originalText;
+          return;
+        }
+        
+        try {
+          const productType = document.getElementById('inpType').value;
+          const productCategory = document.getElementById('inpCategory').value;
+          const governorate = document.getElementById('inpGovernorate').value;
+          const wilayat = document.getElementById('inpWilayat').value;
+          
+          if (!governorate || !wilayat) {
+            showToast('يرجى اختيار المحافظة والولاية', 'warning');
+            submitButton.disabled = false;
+            submitButton.innerHTML = originalText;
+            return;
+          }
+          
+          // قراءة الصورة كـ base64
+          const imageBase64 = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = reject;
+            reader.readAsDataURL(fileInput.files[0]);
+          });
+          
+          const newProduct = {
+            name: document.getElementById('inpName').value,
+            description: document.getElementById('inpDesc').value,
+            type: productType,
+            category: productCategory,
+            price: productCategory === 'auction' ? document.getElementById('inpStartPrice').value : document.getElementById('inpPrice').value,
+            image: imageBase64,
+            owner: currentUser,
+            governorate: governorate,
+            wilayat: wilayat,
+            phone: document.getElementById('inpPhone').value || ''
+          };
+
+          // إضافة حقول المزاد إذا كان المنتج بالمزاد
+          if (productCategory === 'auction') {
+            newProduct.start_price = document.getElementById('inpStartPrice').value;
+            newProduct.end_date = new Date(document.getElementById('inpEndDate').value).getTime();
+            newProduct.min_bid_increment = document.getElementById('inpMinBidIncrement').value || 1;
+          }
+
+// Always save palm data when type = palm
+if (productType === 'palm') {
+
+  // Save palm health fields ALWAYS
+  newProduct.palm_age = document.getElementById('inpPalmAge').value;
+  newProduct.palm_health = document.getElementById('inpPalmHealth').value;
+  newProduct.palm_type = document.getElementById('inpPalmType').value;
+  newProduct.tree_count = document.getElementById('inpTreeCount').value;
+  newProduct.area = document.getElementById('inpArea').value;
+  newProduct.water_source = document.getElementById('inpWaterSource').value;
+
+  // Save prediction ONLY if calculated
+  const rentPredictionResult = document.getElementById('rentPredictionResult');
+  if (rentPredictionResult && rentPredictionResult.style.display !== 'none') {
+    const predictionValue = document.getElementById('predictionValue').textContent;
+    const predictionNumber = parseFloat(predictionValue);
+    
+    if (!isNaN(predictionNumber)) {
+        newProduct.rent_prediction = predictionNumber;
+    }
+  }
+}
+
+
+          
+          const success = await saveProductToServer(newProduct);
+          
+          if (success) {
+            // إغلاق النافذة المنبثقة
+            const modal = bootstrap.Modal.getInstance(document.getElementById('productModal'));
+            if (modal) modal.hide();
+            
+            // إعادة تعيين النموذج
+            e.target.reset();
+            populateGovernorates();
+            document.getElementById('inpWilayat').innerHTML = '<option value="">اختر الولاية</option>';
+          }
+          
+        } catch (error) {
+          console.error('خطأ في معالجة النموذج:', error);
+          showToast('حدث خطأ أثناء حفظ المنتج', 'danger');
+        } finally {
+          // إعادة تمكين الزر
+          submitButton.disabled = false;
+          submitButton.innerHTML = originalText;
+        }
+      });
+
+      // تسجيل الخروج
+      document.getElementById('logoutBtn')?.addEventListener('click', e => {
+        e.preventDefault();
+        localStorage.removeItem('loggedInUser');
+        clearInterval(auctionUpdateInterval);
+        showToast('تم تسجيل الخروج بنجاح', 'info');
+        setTimeout(() => {
+          location.reload();
+        }, 1000);
+      });
+
+      // البحث أثناء الكتابة
+      document.getElementById('searchFilter').addEventListener('input', () => {
+        clearTimeout(window.searchTimeout);
+        window.searchTimeout = setTimeout(() => {
+          applyFilters();
+        }, 500);
+      });
+      
+      // Mobile menu toggle من p1.html
+      document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+        document.querySelector('.main-nav').classList.toggle('active');
+      });
+
+      // Back to top button من p1.html
+      window.addEventListener('scroll', function() {
+        const backToTop = document.getElementById('backToTop');
+        if (window.pageYOffset > 300) {
+          backToTop.classList.add('show');
+        } else {
+          backToTop.classList.remove('show');
+        }
+      });
+
+      document.getElementById('backToTop').addEventListener('click', function() {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+
+      // Close mobile menu when clicking on a link من p1.html
+      document.querySelectorAll('.main-nav a').forEach(link => {
+        link.addEventListener('click', function() {
+          document.querySelector('.main-nav').classList.remove('active');
+        });
+      });
+
+      // Header scroll effect من p1.html
+      window.addEventListener('scroll', function() {
+        const header = document.querySelector('.main-header');
+        if (window.pageYOffset > 50) {
+          header.style.padding = '8px 0';
+          document.querySelector('.logo-container img').style.height = '40px';
+          document.querySelector('.logo-container img').style.width = '40px';
+        } else {
+          header.style.padding = '12px 0';
+          document.querySelector('.logo-container img').style.height = '55px';
+          document.querySelector('.logo-container img').style.width = '55px';
+        }
+      });
+    });
+
+    document.getElementById('productDetailsModal')
+      .addEventListener('hidden.bs.modal', () => {
+        // لما تغلق النافذة نحذف أي مؤقت أو عملية تحديث
+        clearInterval(auctionUpdateInterval);
+        startAuctionUpdates(); // نعيد تشغيل العدادات فقط بدون فتح النافذة من جديد
+      });
+
+    // تحديث عرض المستخدم
+    function updateUserDisplay(){
+      const loggedInUser = localStorage.getItem("loggedInUser");
+      const loginLink = document.getElementById("loginLink");
+      const userSection = document.getElementById('userSection');
+      
+      if(loggedInUser){
+        if(loginLink) loginLink.style.display = "none";
+        if(userSection) {
+          userSection.style.display = 'flex';
+          const displayUserEl = document.getElementById('displayUser');
+          if(displayUserEl) displayUserEl.textContent = loggedInUser;
+        }
+      } else {
+        if(loginLink) loginLink.style.display = "block";
+        if(userSection) userSection.style.display = 'none';
+      }
+    }
+
+    function logoutUser(){
+      localStorage.removeItem("loggedInUser");
+      window.location.href = "p1.html";
+    }
+
+    // ✅ فتح نموذج الإيجار
+    function openRentForm(productId, productName) {
+      const currentLang = document.documentElement.lang;
+      if (!currentUser) {
+        const msg = currentLang === 'ar' ? 'يجب تسجيل الدخول لطلب الإيجار' : 'You must be logged in to rent';
+        showToast(msg, 'warning');
+        return;
+      }
+
+      const product = products.find(p => p.id === productId);
+      const minPrice = product.price || 0;
+      const today = new Date().toISOString().split('T')[0];
+      
+      // إنشاء نموذج احترافي
+      const rentalHTML = `
+        <div class="modal fade" id="rentalModal" tabindex="-1">
+          <div class="modal-dialog">
+            <div class="modal-content">
+              <div class="modal-header bg-info text-white">
+                <h5 class="modal-title">${currentLang === 'ar' ? 'طلب إيجار منتج' : 'Rental Request Form'}</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+              </div>
+              <div class="modal-body">
+                <div class="mb-3">
+                  <label class="form-label fw-bold">${currentLang === 'ar' ? 'المنتج:' : 'Product:'}</label>
+                  <input type="text" class="form-control" value="${productName}" disabled style="background-color: #f8f9fa;">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label fw-bold">${currentLang === 'ar' ? 'تاريخ البداية:' : 'Start Date:'}</label>
+                  <input type="date" id="rentalStartDate" class="form-control" min="${today}" required>
+                  <small class="text-muted">${currentLang === 'ar' ? 'لا يمكن اختيار تاريخ مضى' : 'Cannot select past date'}</small>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label fw-bold">${currentLang === 'ar' ? 'تاريخ النهاية:' : 'End Date:'}</label>
+                  <input type="date" id="rentalEndDate" class="form-control" min="${today}" required>
+                  <small class="text-muted" id="endDateWarning"></small>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label fw-bold">${currentLang === 'ar' ? 'المبلغ الإجمالي (ريال عماني):' : 'Total Amount (OMR):'}</label>
+                  <div class="input-group">
+                    <input type="number" id="rentalAmount" class="form-control" min="${minPrice}" step="0.01" placeholder="${minPrice}" required>
+                    <span class="input-group-text">OMR</span>
+                  </div>
+                  <small class="text-muted">${currentLang === 'ar' ? 'الحد الأدنى: ' + minPrice + ' ريال عماني' : 'Minimum: ' + minPrice + ' OMR'}</small>
+                </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">${currentLang === 'ar' ? 'إلغاء' : 'Cancel'}</button>
+                <button type="button" class="btn btn-info" onclick="submitRentalRequest(${productId}, ${minPrice})">${currentLang === 'ar' ? 'إرسال الطلب' : 'Submit Request'}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      
+      // إضافة النموذج للصفحة
+      const container = document.body;
+      const existingModal = document.getElementById('rentalModal');
+      if (existingModal) existingModal.remove();
+      container.insertAdjacentHTML('beforeend', rentalHTML);
+      
+      // إضافة event listeners لتحديث التاريخ
+      const startDateInput = document.getElementById('rentalStartDate');
+      const endDateInput = document.getElementById('rentalEndDate');
+      const endDateWarning = document.getElementById('endDateWarning');
+      
+      if (startDateInput && endDateInput) {
+        endDateInput.min = today;
+        startDateInput.addEventListener('change', () => {
+          if (startDateInput.value) {
+            endDateInput.min = startDateInput.value;
+            if (endDateInput.value && endDateInput.value <= startDateInput.value) {
+              endDateInput.value = '';
+            }
+          }
+        });
+      }
+      
+      // عرض النموذج
+      const modal = new bootstrap.Modal(document.getElementById('rentalModal'));
+      modal.show();
+    }
+    
+    async function submitRentalRequest(productId, minPrice) {
+      const currentLang = document.documentElement.lang;
+      const startDate = document.getElementById('rentalStartDate').value;
+      const endDate = document.getElementById('rentalEndDate').value;
+      const amount = parseFloat(document.getElementById('rentalAmount').value);
+      
+      // التحقق من الصحة
+      if (!startDate || !endDate || !amount) {
+        const msg = currentLang === 'ar' ? 'الرجاء ملء جميع الحقول' : 'Please fill all fields';
+        showToast(msg, 'warning');
+        return;
+      }
+      
+      if (new Date(startDate) >= new Date(endDate)) {
+        const msg = currentLang === 'ar' ? 'تاريخ النهاية يجب أن يكون بعد تاريخ البداية' : 'End date must be after start date';
+        showToast(msg, 'warning');
+        return;
+      }
+      
+      if (amount < minPrice) {
+        const msg = currentLang === 'ar' ? `المبلغ يجب أن يكون ${minPrice} ريال عماني على الأقل` : `Amount must be at least ${minPrice} OMR`;
+        showToast(msg, 'warning');
+        return;
+      }
+      
+      // إغلاق النموذج
+      const modal = bootstrap.Modal.getInstance(document.getElementById('rentalModal'));
+      if (modal) modal.hide();
+      
+      try {
+        const product = products.find(p => p.id === productId);
+        const response = await fetch('http://localhost:3333/api/rent', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            product_id: productId,
+            renter: currentUser,
+            owner: product.owner,
+            start_date: startDate,
+            end_date: endDate,
+            total_amount: amount
+          })
+        });
+
+        if (response.ok) {
+          const successMsg = currentLang === 'ar' ? 'تم تقديم طلب الإيجار بنجاح' : 'Rental request submitted successfully';
+          showToast(successMsg, 'success');
+          const detailsModal = bootstrap.Modal.getInstance(document.getElementById('productDetailsModal'));
+          if (detailsModal) detailsModal.hide();
+          // تنظيف النموذج
+          setTimeout(() => {
+            const rentalModal = document.getElementById('rentalModal');
+            if (rentalModal) rentalModal.remove();
+          }, 500);
+        } else {
+          const failMsg = currentLang === 'ar' ? 'فشل تقديم طلب الإيجار' : 'Failed to submit rental request';
+          showToast(failMsg, 'danger');
+        }
+      } catch (error) {
+        console.error('Rental error:', error);
+        const errMsg = currentLang === 'ar' ? 'حدث خطأ أثناء تقديم طلب الإيجار' : 'Error submitting rental request';
+        showToast(errMsg, 'danger');
+      }
+    }
+
+    // ✅ فتح نموذج الشراء
+    async function openPurchaseForm(productId, productName, price) {
+      const currentLang = document.documentElement.lang;
+      if (!currentUser) {
+        const msg = currentLang === 'ar' ? 'يجب تسجيل الدخول لشراء المنتج' : 'You must be logged in to purchase';
+        showToast(msg, 'warning');
+        return;
+      }
+
+      const confirmMsg = currentLang === 'ar' 
+        ? `هل تريد شراء "${productName}" بسعر ${price} ريال عماني?`
+        : `Purchase "${productName}" for ${price} OMR?`;
+      
+      const confirmPurchase = window.confirm(confirmMsg);
+      if (!confirmPurchase) return;
+
+      try {
+        const product = products.find(p => p.id === productId);
+        const response = await fetch('http://localhost:3333/api/purchase', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            product_id: productId,
+            buyer: currentUser,
+            seller: product.owner,
+            amount: parseFloat(price)
+          })
+        });
+
+        if (response.ok) {
+          const successMsg = currentLang === 'ar' ? 'تمت عملية الشراء بنجاح' : 'Purchase completed successfully';
+          showToast(successMsg, 'success');
+          const modal = bootstrap.Modal.getInstance(document.getElementById('productDetailsModal'));
+          if (modal) modal.hide();
+          setTimeout(() => loadProducts(), 1000);
+        } else {
+          const failMsg = currentLang === 'ar' ? 'فشلت عملية الشراء' : 'Failed to complete purchase';
+          showToast(failMsg, 'danger');
+        }
+      } catch (error) {
+        console.error('Purchase error:', error);
+        const errMsg = currentLang === 'ar' ? 'حدث خطأ أثناء عملية الشراء' : 'Error completing purchase';
+        showToast(errMsg, 'danger');
+      }
+    }
+
+    // ✅ تحديث المستخدم عند العودة للصفحة من صفحة أخرى
+    window.addEventListener('focus', () => {
+      updateUserDisplay();
+      checkLoginState();
+    });
+
+    // Submit rating with optional comment
+    async function submitRating() {
+      const currentLang = document.documentElement.lang;
+      
+      if (!window.currentRatingData) {
+        const msg = currentLang === 'ar' ? 'خطأ: لم يتم تحديد التقييم' : 'Error: Rating not set';
+        showToast(msg, 'danger');
+        return;
+      }
+      
+      const { productId, rating } = window.currentRatingData;
+      const commentField = document.getElementById('ratingComment');
+      let comment = commentField ? commentField.value.trim() : '';
+      
+      // Limit comment to 500 characters
+      if (comment.length > 500) {
+        comment = comment.substring(0, 500);
+      }
+      
+      try {
+        // Close modal first
+        const modal = bootstrap.Modal.getInstance(document.getElementById('ratingCommentModal'));
+        if (modal) modal.hide();
+        
+        // Submit rating with comment
+        await addRating(productId, rating, comment);
+        
+        // Clear data
+        window.currentRatingData = null;
+      } catch (error) {
+        console.error('Error submitting rating:', error);
+        const msg = currentLang === 'ar' ? 'حدث خطأ أثناء تقديم التقييم' : 'Error submitting rating';
+        showToast(msg, 'danger');
+      }
+    }
+
+    // Update rating modal labels based on language
+    function updateRatingModalLabels() {
+      const currentLang = document.documentElement.lang;
+      const titleEl = document.getElementById('ratingCommentTitle');
+      const labelEl = document.getElementById('ratingCommentLabel');
+      const cancelBtn = document.getElementById('cancelRatingBtn');
+      const submitBtn = document.getElementById('submitRatingBtn');
+      
+      if (titleEl) titleEl.textContent = currentLang === 'ar' ? 'إضافة تعليق' : 'Add Comment';
+      if (labelEl) labelEl.textContent = currentLang === 'ar' ? 'تعليقك (اختياري):' : 'Your Comment (Optional):';
+      if (cancelBtn) cancelBtn.textContent = currentLang === 'ar' ? 'إلغاء' : 'Cancel';
+      if (submitBtn) submitBtn.textContent = currentLang === 'ar' ? 'تقديم التقييم' : 'Submit Rating';
+      
+      const textarea = document.getElementById('ratingComment');
+      if (textarea) textarea.placeholder = currentLang === 'ar' ? 'شارك تجربتك مع هذا المنتج...' : 'Share your experience with this product...';
+    }
+
+    // تحديث اسم المستخدم عند تحميل الصفحة
+    window.addEventListener('load', () => {
+      updateUserDisplay();
+      updateRatingModalLabels();
+    });
+
+    // ✅ دالة تهيئة Google Translate
+    function googleTranslateElementInit() {
+      try {
+        new google.translate.TranslateElement({
+          pageLanguage: 'ar',
+          includedLanguages: 'ar,en',
+          layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+          autoDisplay: false,
+          gaTrack: true,
+          gaId: 'UA-XXXXX-X'
+        }, 'google_translate_element');
+        console.log('✅ Google Translate initialized successfully');
+      } catch (error) {
+        console.warn('⚠️ Error initializing Google Translate:', error);
+      }
+    }
+
+    // ✅ تطبيق اللغة المحفوظة عند التحميل
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedLang = localStorage.getItem('preferredLanguage') || 'ar';
+      if (savedLang !== document.documentElement.lang) {
+        document.documentElement.lang = savedLang;
+        document.documentElement.dir = savedLang === 'ar' ? 'rtl' : 'ltr';
+      }
+    });
+
+    // ✅ الاستماع لحدث تغيير اللغة من النظام الموحد
+    window.addEventListener('languageChanged', (e) => {
+      console.log('🌍 Language changed event received:', e.detail);
+      const lang = e.detail.lang;
+      
+      // إعادة تحميل قائمة المنتجات
+      if (typeof loadProducts === 'function') {
+        loadProducts();
+      }
+      
+      // ✅ تحديث تفاصيل المنتج إذا كان Modal مفتوحاً
+      setTimeout(() => {
+        const modal = document.getElementById('productDetailsModal');
+        if (modal && modal.classList.contains('show')) {
+          updateProductDetailsLanguage();
+        }
+      }, 100);
+    });
+  </script>
+
+  <!-- ✅ نظام اللغة الموحد -->
+  <script src="./js/language-switcher.js"></script>
+</body>
+</html>
